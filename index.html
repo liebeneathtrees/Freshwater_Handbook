@@ -283,6 +283,81 @@ td.off{color:var(--bad);font-weight:700}
 label.ck{display:flex;align-items:center;gap:8px;font-weight:600}
 textarea{font:inherit;font-size:16px}
 @media print{.fh-tankbar,.fh-cmpbar{display:none!important}.fh-shop a{display:none}}
+
+/* Aquarium Quiz */
+.qz-tile{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;margin:0 0 18px;border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(135deg,var(--pri-pale),var(--card) 70%);color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.qz-tile:hover{border-color:var(--pri)}
+.qz-tile-art{display:flex;gap:2px}
+.qz-tile>span:nth-child(2){flex:1 1 200px;min-width:0}
+.qz-tile b{display:block;font:700 1.12rem var(--f-head)}.qz-tile small{display:block;color:var(--ink3)}
+.qz-tile .fh-dbgo{margin:0}
+.qz-status{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.qz-me{display:flex;gap:12px;align-items:center}
+.qz-avatar{font-size:2rem;width:58px;height:58px;border-radius:50%;background:var(--pri-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qz-me small,.qz-prog small{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+.qz-me b{display:block;font:700 1.25rem var(--f-head)}
+.qz-pick{display:flex;align-items:center;gap:6px;font-size:.86rem;margin-top:4px}.qz-pick select{width:auto;min-height:36px;padding:4px 8px}
+.qz-prog{flex:1 1 220px;max-width:420px}.qz-prog .fh-meter{margin-top:6px}
+.qz-levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:0 0 18px}
+.qz-level{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.qz-level.done{border-color:var(--leaf)}
+.qz-level.locked{background:var(--card2);box-shadow:none}
+.qz-level.locked b,.qz-level.locked p{color:var(--ink3)}
+.qz-lh{display:flex;align-items:center;gap:10px}
+.qz-lh small{display:block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+.qz-lh b{display:block;font:700 1.12rem var(--f-head)}
+.qz-licon{font-size:1.6rem;width:52px;height:52px;border-radius:50%;background:var(--pri-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qz-level.locked .qz-licon{background:var(--bg2)}
+.qz-level p{margin:0;font-size:.93rem}
+.qz-meta{color:var(--ink3);font-size:.86rem!important}
+.qz-level .btn{align-self:flex-start;margin-top:4px}
+.qz-lock{cursor:not-allowed;color:var(--ink3)}
+.qz-row{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0 12px}
+.qz-row figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;text-align:center}
+.qz-row figcaption{font-size:.76rem;line-height:1.25;color:var(--ink2)}
+.qz-medal.off,.qz-badge.off{opacity:.8}
+.qz-titles{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.qz-titles li{margin:0;padding:5px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--ink3);font-weight:600;font-size:.9rem}
+.qz-titles li.on{background:var(--leaf-pale);color:var(--ink);border-color:var(--leaf)}
+.qz-titles small{font-weight:400}
+.qz-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:600;color:var(--ink2);font-size:.92rem;margin:0 0 6px}
+.qz-bar{margin:0 0 14px}
+.qz-q h2{font-size:1.3rem;margin-bottom:14px}
+.qz-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.qz-opt{display:flex;align-items:center;flex-wrap:wrap;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line2);border-radius:12px;background:var(--card2);color:var(--ink);text-align:left;cursor:pointer;font-size:1rem}
+.qz-opt:hover:not(:disabled){border-color:var(--pri);background:var(--pri-pale)}
+.qz-opt:disabled{cursor:default}
+.qz-l{width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.qz-opt>span:nth-child(2){flex:1 1 200px;min-width:0}
+.qz-opt.right{border-color:var(--leaf);background:var(--leaf-pale)}
+.qz-opt.wrong{border-color:var(--bad);background:var(--bad-pale)}
+.qz-mark{font-size:.84rem;font-weight:700;margin-left:auto}
+.qz-opt.right .qz-mark{color:var(--leaf)}.qz-opt.wrong .qz-mark{color:var(--bad)}
+.qz-result{text-align:center}
+.qz-result h1{margin:6px 0}
+.qz-big{display:flex;justify-content:center}
+.qz-big svg{animation:qzPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes qzPop{from{transform:scale(.3) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qz-big svg{animation:none}}
+.qz-unlock{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px auto;max-width:520px;padding:12px 14px;border-radius:12px;background:var(--leaf-pale);border:1px solid var(--leaf)}
+.qz-unlock span{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.qz-unlock.gold{background:var(--warn-pale);border-color:var(--warn)}
+.qz-review{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.qz-review li{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);display:flex;flex-direction:column;gap:3px}
+.qz-yours{color:var(--bad);font-weight:600}.qz-right{color:var(--leaf);font-weight:600}
+.qz-review small{color:var(--ink2)}
+.qz-cert{background:#fffdf6;color:#1d2a2c;border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.qz-cert-in{border:3px double #a87b05;border-radius:10px;padding:28px 18px;text-align:center}
+.qz-cert-logo{width:64px;height:64px}
+.qz-cert h1{color:#1d2a2c;font-size:clamp(1.5rem,5vw,2.3rem);margin:6px 0 12px}
+.qz-cert p{margin:4px 0;color:#2c3a3c}
+.qz-cert-k{font-size:.8rem!important;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#0d5c6e!important}
+.qz-cert-name{font:700 clamp(1.4rem,5vw,2rem) var(--f-head);border-bottom:1px solid #a87b05;display:inline-block;padding:2px 24px;margin:10px 0!important;color:#1d2a2c!important}
+.qz-cert-title{font:700 1.3rem var(--f-head);color:#0d5c6e!important}
+.qz-cert-medals{justify-content:center;margin-top:16px}
+.qz-cert-medals figcaption{color:#2c3a3c}
+.qz-cert-foot{font-size:.85rem;color:#4a5a5c!important;margin-top:14px!important}
+@media print{.qz-cert{box-shadow:none;padding:0}.qz-cert-in{min-height:90vh;display:flex;flex-direction:column;justify-content:center}}
 /* tools */
 .fh-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px 14px;align-items:end}
 .fh-form label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;color:var(--ink2);min-width:0}
@@ -365,6 +440,7 @@ textarea{font:inherit;font-size:16px}
 </nav>
 <div id="fh-more" class="fh-sheet-wrap" onclick="if(event.target===this)fhMore(false)"><div class="fh-sheet" role="dialog" aria-modal="true" aria-label="More"><div class="fh-sheet-grab"></div>
   <button type="button" onclick="fhMore(false);nav('#/tanks')"><span>🐠</span>My tanks</button>
+  <button type="button" onclick="fhMore(false);nav('#/quiz')"><span>🎓</span>Aquarium Quiz</button>
   <button type="button" onclick="fhMore(false);nav('#/setup')"><span>🧰</span>Setup and cycling</button>
   <button type="button" onclick="fhMore(false);nav('#/water')"><span>🧪</span>Water testing</button>
   <button type="button" onclick="fhMore(false);nav('#/filters')"><span>🌀</span>Filters and media</button>
@@ -385,7 +461,7 @@ textarea{font:inherit;font-size:16px}
 <script data-file="data/content.js">
 // The Freshwater Handbook content and databases. Generated by gen_content.py; edit there, not here.
 var FH = {
-"version": "1.2.0",
+"version": "1.3.0",
 "built": "2026-12-16",
 "pages": {
 "setup": {
@@ -3821,6 +3897,1149 @@ var FH = {
 "mlg": ""
 }
 ],
+"quiz": {
+"levels": [
+{
+"n": 1,
+"name": "First Splash",
+"diff": "Easy",
+"icon": "💧",
+"title": "Tank Rookie",
+"prize": "Water droplet badge",
+"blurb": "The basics every new fishkeeper needs."
+},
+{
+"n": 2,
+"name": "Cycle Keeper",
+"diff": "Easy",
+"icon": "🔄",
+"title": "Cycle Keeper",
+"prize": "Nitrogen cycle badge",
+"blurb": "Setting up a tank and growing the bacteria that keep fish alive."
+},
+{
+"n": 3,
+"name": "Water Whisperer",
+"diff": "Medium",
+"icon": "🧪",
+"title": "Water Whisperer",
+"prize": "Test tube badge",
+"blurb": "pH, KH, GH and what your test strip is telling you."
+},
+{
+"n": 4,
+"name": "Green Thumb",
+"diff": "Medium",
+"icon": "🌿",
+"title": "Green Thumb",
+"prize": "Leaf badge",
+"blurb": "Light, fertilizer, CO2 and keeping plants thriving."
+},
+{
+"n": 5,
+"name": "Community Builder",
+"diff": "Hard",
+"icon": "🐠",
+"title": "Community Builder",
+"prize": "Tropical fish badge",
+"blurb": "Choosing fish, shrimp and snails that suit each other."
+},
+{
+"n": 6,
+"name": "Master Aquarist",
+"diff": "Expert",
+"icon": "🏆",
+"title": "Master Aquarist",
+"prize": "Master Aquarist certificate",
+"blurb": "Cloudy water, algae, disease and the numbers behind them."
+}
+],
+"bonus": "Legendary Aquascaper",
+"questions": [
+{
+"level": 1,
+"q": "What does a water conditioner do?",
+"a": "Makes chlorine and chloramine in tap water safe",
+"w": [
+"Removes nitrate from the tank",
+"Kills algae",
+"Raises the pH"
+],
+"why": "Tap water is treated with chlorine or chloramine, which harm fish and filter bacteria. Use conditioner every time tap water goes in.",
+"link": "#/water/chlorine"
+},
+{
+"level": 1,
+"q": "Which of these is the most dangerous to fish?",
+"a": "Ammonia",
+"w": [
+"Nitrate",
+"Calcium",
+"Oxygen"
+],
+"why": "Ammonia from waste burns gills even at low levels. It should read 0 in a cycled tank.",
+"link": "#/water/ammonia"
+},
+{
+"level": 1,
+"q": "In the nitrogen cycle, which order is right?",
+"a": "Ammonia, then nitrite, then nitrate",
+"w": [
+"Nitrate, then nitrite, then ammonia",
+"Nitrite, then ammonia, then nitrate",
+"Ammonia, then nitrate, then nitrite"
+],
+"why": "Bacteria turn ammonia into nitrite, and other bacteria turn nitrite into the much less harmful nitrate.",
+"link": "#/setup/nitrogen"
+},
+{
+"level": 1,
+"q": "Where do most of the helpful bacteria in a tank live?",
+"a": "In the filter and on surfaces",
+"w": [
+"Floating in the water",
+"Inside the fish",
+"In the light fixture"
+],
+"why": "Nitrifying bacteria grow on filter media and surfaces, which is why you never clean the filter with tap water.",
+"link": "#/setup/nitrogen"
+},
+{
+"level": 1,
+"q": "What does it mean to cycle a tank?",
+"a": "Grow helpful bacteria before adding fish",
+"w": [
+"Change all the water every day",
+"Turn the light on and off",
+"Move the tank around the room"
+],
+"why": "Cycling grows the bacteria that remove ammonia, so fish are safe when they arrive.",
+"link": "#/setup/nitrogen"
+},
+{
+"level": 1,
+"q": "How much should you feed at one time?",
+"a": "Only what is eaten in a minute or two",
+"w": [
+"As much as the fish will take all day",
+"A full pinch every hour",
+"Enough to leave some for later"
+],
+"why": "Overfeeding is the most common cause of poor water quality.",
+"link": "#/fish/feed"
+},
+{
+"level": 1,
+"q": "About how much water do most tanks need changed each week?",
+"a": "About 25%",
+"w": [
+"None, ever",
+"All of it",
+"About 1%"
+],
+"why": "Weekly 25% changes keep most tanks in good shape. Let your nitrate readings fine-tune it.",
+"link": "#/maintenance/weekly"
+},
+{
+"level": 1,
+"q": "What should you rinse filter sponges in?",
+"a": "Old tank water from a water change",
+"w": [
+"Hot tap water",
+"Soapy water",
+"Bleach"
+],
+"why": "Chlorine in tap water and any cleaner kill the bacteria living in the sponge.",
+"link": "#/filters/clean"
+},
+{
+"level": 1,
+"q": "Why is a bigger tank easier for beginners?",
+"a": "More water dilutes mistakes",
+"w": [
+"Fish grow faster in it",
+"It never needs cleaning",
+"It needs no filter"
+],
+"why": "Small tanks swing in temperature and water quality quickly; bigger ones are more forgiving.",
+"link": "#/setup/choose"
+},
+{
+"level": 1,
+"q": "About how much does one gallon of water weigh?",
+"a": "About 8.3 pounds",
+"w": [
+"About 1 pound",
+"About 20 pounds",
+"About half a pound"
+],
+"why": "A 29 gallon tank with gravel and rock is well over 300 pounds, so use a proper stand.",
+"link": "#/setup/choose"
+},
+{
+"level": 1,
+"q": "What temperature suits most tropical aquarium fish?",
+"a": "75 to 80°F (24 to 27°C)",
+"w": [
+"50 to 55°F",
+"90 to 95°F",
+"Any temperature at all"
+],
+"why": "Most tropical fish need a heater set around 75 to 80°F. Goldfish and other coldwater fish like it cooler.",
+"link": "#/water/temp"
+},
+{
+"level": 1,
+"q": "Why do you float a new fish’s bag in the tank first?",
+"a": "To match the water temperature",
+"w": [
+"To let the fish see its new home",
+"To add oxygen to the bag",
+"To clean the bag"
+],
+"why": "Floating for about 15 minutes brings the bag to tank temperature before you mix waters.",
+"link": "#/setup/stocking"
+},
+{
+"level": 1,
+"q": "What is a drip loop?",
+"a": "A dip in a power cord below the outlet so water cannot run into the socket",
+"w": [
+"A type of filter",
+"A way to add water slowly",
+"A loop of airline tubing"
+],
+"why": "Every cord near a tank should dip below the outlet before it rises to it.",
+"link": "#/setup/steps"
+},
+{
+"level": 1,
+"q": "Schooling fish like neon tetras should be kept in groups of at least…",
+"a": "Six",
+"w": [
+"One",
+"Two",
+"A hundred"
+],
+"why": "In groups of 6 or more they feel safe, show color and behave naturally.",
+"link": "#/fish/choose"
+},
+{
+"level": 1,
+"q": "What should you do with fish or plants you no longer want?",
+"a": "Rehome them; never release them into the wild",
+"w": [
+"Release them into a pond or stream",
+"Flush them",
+"Put plants in a drain"
+],
+"why": "Released aquarium fish and plants can become invasive. Several aquarium plants are illegal for this reason.",
+"link": "#/plants/rules"
+},
+{
+"level": 2,
+"q": "In fishless cycling, what level of ammonia do you add?",
+"a": "About 2 ppm",
+"w": [
+"About 20 ppm",
+"About 0.01 ppm",
+"As much as possible"
+],
+"why": "Dose to about 2 ppm, and top it back up when it drops near zero.",
+"link": "#/setup/fishless"
+},
+{
+"level": 2,
+"q": "How do you know the tank is cycled?",
+"a": "2 ppm ammonia becomes 0 ammonia and 0 nitrite within 24 hours",
+"w": [
+"The water looks clear",
+"A week has passed",
+"Nitrate reads 0"
+],
+"why": "When the bacteria can process a full dose in a day, the tank is ready for fish.",
+"link": "#/setup/fishless"
+},
+{
+"level": 2,
+"q": "How long does cycling usually take?",
+"a": "About 3 to 8 weeks",
+"w": [
+"About an hour",
+"About a day",
+"About a year"
+],
+"why": "Seeded media and bottled bacteria can shorten it a lot.",
+"link": "#/setup/fishless"
+},
+{
+"level": 2,
+"q": "What is the fastest way to start a new tank’s bacteria?",
+"a": "Add mature filter media from a healthy tank",
+"w": [
+"Add extra fish",
+"Leave the light on all day",
+"Change all the water daily"
+],
+"why": "Used media already carries the bacteria, so the new tank starts partly cycled.",
+"link": "#/setup/fishless"
+},
+{
+"level": 2,
+"q": "A cycle has stalled and pH is below about 6.5 with KH near zero. What helps?",
+"a": "Raise KH a little with crushed coral or baking soda",
+"w": [
+"Add a lot more ammonia",
+"Turn off the filter",
+"Lower the pH further"
+],
+"why": "The bacteria slow down a lot in acidic water with no carbonate buffer.",
+"link": "#/setup/fishless"
+},
+{
+"level": 2,
+"q": "After a fishless cycle finishes, what should you do before adding fish?",
+"a": "A large water change to bring nitrate down",
+"w": [
+"Clean the filter thoroughly",
+"Add a full tank of fish at once",
+"Stop the filter for a day"
+],
+"why": "Cycling leaves high nitrate behind; a 50 to 75% change resets it.",
+"link": "#/setup/fishless"
+},
+{
+"level": 2,
+"q": "Fish are already in an uncycled tank. When should you change water?",
+"a": "When ammonia or nitrite reaches about 0.5 ppm",
+"w": [
+"Only once a month",
+"Never, it slows the cycle",
+"Only when the water looks dirty"
+],
+"why": "Test daily and change 25 to 50% of the water to keep the fish safe while bacteria grow.",
+"link": "#/setup/fishin"
+},
+{
+"level": 2,
+"q": "How long should new fish ideally be quarantined?",
+"a": "Two to four weeks",
+"w": [
+"A few minutes",
+"One day",
+"Six months"
+],
+"why": "A separate quarantine tank is the best protection against bringing disease into an established tank.",
+"link": "#/setup/stocking"
+},
+{
+"level": 2,
+"q": "How deep should substrate be for rooted plants?",
+"a": "About 2 to 3 inches",
+"w": [
+"About a quarter inch",
+"About a foot",
+"None at all"
+],
+"why": "Slope it from about 1.5 inches at the front to 3 inches at the back.",
+"link": "#/substrate/depth"
+},
+{
+"level": 2,
+"q": "What do you do with aquasoil before adding it?",
+"a": "Do not rinse it",
+"w": [
+"Boil it",
+"Scrub it with soap",
+"Rinse until the water runs clear"
+],
+"why": "Gravel and sand get rinsed; aquasoil breaks down and loses nutrients if you rinse it.",
+"link": "#/substrate/depth"
+},
+{
+"level": 2,
+"q": "Why pour water onto a plate or bag when filling a new tank?",
+"a": "So the substrate is not stirred up",
+"w": [
+"To cool the water",
+"To add oxygen",
+"To measure the water"
+],
+"why": "It keeps the slope and plants in place and the water clearer.",
+"link": "#/setup/steps"
+},
+{
+"level": 2,
+"q": "A common rule of thumb for heater size is…",
+"a": "3 to 5 watts per gallon",
+"w": [
+"1 watt per tank",
+"50 watts per gallon",
+"Heaters are the same for every tank"
+],
+"why": "More in a cold room; an adjustable heater with a thermometer is best.",
+"link": "#/setup/equipment"
+},
+{
+"level": 2,
+"q": "Why unplug a heater before lifting it out of the water?",
+"a": "A hot heater can crack when it meets air or cold water",
+"w": [
+"It saves electricity",
+"It resets the thermostat",
+"It is the only way to clean it"
+],
+"why": "Unplug it about 15 minutes before it leaves the water during water changes.",
+"link": "#/filters/extras"
+},
+{
+"level": 2,
+"q": "What is the best way to add fish to a newly cycled tank?",
+"a": "A few at a time, a couple of weeks apart",
+"w": [
+"All of them on the first day",
+"One per day for a month",
+"Only at night"
+],
+"why": "Adding slowly lets the bacteria keep up with the extra waste.",
+"link": "#/setup/stocking"
+},
+{
+"level": 2,
+"q": "What does a bottle of nitrifying bacteria do?",
+"a": "Can shorten the time a tank takes to cycle",
+"w": [
+"Removes all nitrate",
+"Replaces water changes forever",
+"Kills algae"
+],
+"why": "Bottled bacteria and seeded media both speed up cycling.",
+"link": "#/setup/fishless"
+},
+{
+"level": 3,
+"q": "One degree of hardness (1 dGH or 1 dKH) equals about…",
+"a": "17.9 ppm",
+"w": [
+"1 ppm",
+"100 ppm",
+"0.5 ppm"
+],
+"why": "So 4 dKH is about 72 ppm and 8 dGH about 143 ppm.",
+"link": "#/water/units"
+},
+{
+"level": 3,
+"q": "What does KH do in an aquarium?",
+"a": "Buffers the water so pH stays steady",
+"w": [
+"Feeds plants",
+"Kills bacteria",
+"Removes chlorine"
+],
+"why": "KH is carbonate hardness. Nitrifying bacteria also use it.",
+"link": "#/water/kh"
+},
+{
+"level": 3,
+"q": "pH keeps dropping over several weeks. What is the usual cause?",
+"a": "KH has run out",
+"w": [
+"Too much light",
+"Too few fish",
+"The heater is broken"
+],
+"why": "Without a buffer, acids build up and pH falls, sometimes suddenly.",
+"link": "#/water/ph"
+},
+{
+"level": 3,
+"q": "The same ammonia reading is MORE dangerous when…",
+"a": "pH and temperature are higher",
+"w": [
+"pH and temperature are lower",
+"The light is off",
+"The tank is bigger"
+],
+"why": "More of the total ammonia is in the toxic free form (NH3) in warm, alkaline water.",
+"link": "#/water/units"
+},
+{
+"level": 3,
+"q": "ppm is the same as…",
+"a": "mg/L",
+"w": [
+"Gallons per hour",
+"Degrees Fahrenheit",
+"Grams per tank"
+],
+"why": "Parts per million and milligrams per liter are the same thing.",
+"link": "#/water/units"
+},
+{
+"level": 3,
+"q": "Why avoid “pH down” chemicals?",
+"a": "They fight the buffer and pH bounces back, causing swings",
+"w": [
+"They are illegal",
+"They raise pH instead",
+"They remove all minerals forever"
+],
+"why": "Stability matters more than an exact number; change pH slowly with natural methods if at all.",
+"link": "#/water/ph"
+},
+{
+"level": 3,
+"q": "What do driftwood and catappa leaves do to water?",
+"a": "Gently lower pH and tint it tea-colored",
+"w": [
+"Raise pH sharply",
+"Make it cloudy white",
+"Add chlorine"
+],
+"why": "They release tannins, which many soft-water fish like.",
+"link": "#/water/ph"
+},
+{
+"level": 3,
+"q": "Crushed coral in the filter slowly…",
+"a": "Raises KH, GH and pH",
+"w": [
+"Lowers pH",
+"Removes nitrate",
+"Adds CO2"
+],
+"why": "It dissolves calcium carbonate into the water.",
+"link": "#/water/kh"
+},
+{
+"level": 3,
+"q": "How does nitrite harm fish?",
+"a": "It stops their blood carrying oxygen",
+"w": [
+"It feeds algae",
+"It turns the water green",
+"It makes fish grow too fast"
+],
+"why": "Sometimes called brown blood disease. It should read 0 in a cycled tank.",
+"link": "#/water/nitrite"
+},
+{
+"level": 3,
+"q": "Can you remove chloramine by letting tap water sit out?",
+"a": "No; it needs a conditioner that handles chloramine",
+"w": [
+"Yes, after an hour",
+"Yes, overnight",
+"Only in the sun"
+],
+"why": "Chlorine can gas off; chloramine does not. Check your water utility report.",
+"link": "#/water/chlorine"
+},
+{
+"level": 3,
+"q": "For most tanks, nitrate should stay under about…",
+"a": "20 to 40 ppm",
+"w": [
+"500 ppm",
+"1,000 ppm",
+"It should always read 0"
+],
+"why": "Planted tanks often aim for about 5 to 20 ppm so plants have some nitrogen.",
+"link": "#/water/nitrate"
+},
+{
+"level": 3,
+"q": "GH measures which minerals?",
+"a": "Calcium and magnesium",
+"w": [
+"Chlorine and ammonia",
+"Iron and copper",
+"Nitrate and phosphate"
+],
+"why": "Fish, shrimp and snails need some for bones, shells and molting.",
+"link": "#/water/gh"
+},
+{
+"level": 3,
+"q": "When should you read a test strip?",
+"a": "At the exact time on the package",
+"w": [
+"Whenever you remember",
+"After an hour",
+"Before dipping it"
+],
+"why": "Pads keep changing color, so a late reading is a wrong reading.",
+"link": "#/water/how"
+},
+{
+"level": 3,
+"q": "Why not fill an aquarium with water from a salt-based water softener?",
+"a": "It swaps calcium for sodium",
+"w": [
+"It is too cold",
+"It contains ammonia",
+"It is too acidic"
+],
+"why": "To soften water, mix in RO or distilled water instead.",
+"link": "#/water/gh"
+},
+{
+"level": 3,
+"q": "About how much baking soda raises KH by 1 degree in 50 gallons?",
+"a": "About 1 teaspoon",
+"w": [
+"About 1 cup",
+"About 1 pound",
+"A single grain"
+],
+"why": "Dissolve it in tank water and add it over a day or two, testing as you go.",
+"link": "#/water/kh"
+},
+{
+"level": 4,
+"q": "Plants need three things in balance. Which three?",
+"a": "Light, carbon (CO2) and nutrients",
+"w": [
+"Light, salt and sugar",
+"Heat, sand and soap",
+"Music, light and gravel"
+],
+"why": "Growth is set by whichever is shortest; the extra feeds algae.",
+"link": "#/plants/balance"
+},
+{
+"level": 4,
+"q": "How do you plant Anubias and Java fern?",
+"a": "Attach them to wood or rock; never bury the rhizome",
+"w": [
+"Bury them deep in gravel",
+"Float them in a cup",
+"Plant only the leaves"
+],
+"why": "A buried rhizome rots.",
+"link": "#/plants/planting"
+},
+{
+"level": 4,
+"q": "How many hours a day should a new planted tank’s light be on?",
+"a": "Start around 6, working up to 7 or 8",
+"w": [
+"24 hours",
+"1 hour",
+"15 hours"
+],
+"why": "Longer days rarely help plants and often grow algae. Use a timer.",
+"link": "#/plants/light"
+},
+{
+"level": 4,
+"q": "Your new Cryptocoryne lost its leaves after planting. What now?",
+"a": "Leave the roots in place; it usually regrows",
+"w": [
+"Throw it away",
+"Add salt",
+"Move it every day"
+],
+"why": "Crypt melt is the plant adjusting to underwater life.",
+"link": "#/plants/planting"
+},
+{
+"level": 4,
+"q": "Root tabs are most important for…",
+"a": "Root feeders like swords and crypts in gravel or sand",
+"w": [
+"Floating plants",
+"Moss on driftwood",
+"Plastic plants"
+],
+"why": "Gravel and sand hold no food; push tabs in near the roots every 2 to 3 months.",
+"link": "#/plants/fert"
+},
+{
+"level": 4,
+"q": "Why do floating plants like frogbit sometimes rot?",
+"a": "Their leaves stay wet from splashing or condensation",
+"w": [
+"They get too much light",
+"The water is too clean",
+"They need to be buried"
+],
+"why": "Keep the tops dry with a calm surface and a little air gap under the lid.",
+"link": "#/plants/trouble"
+},
+{
+"level": 4,
+"q": "New leaves are pale with green veins. What is usually short?",
+"a": "Iron",
+"w": [
+"Nitrate",
+"Sand",
+"Oxygen"
+],
+"why": "Old leaves yellowing all over points to nitrogen instead.",
+"link": "#/plants/fert"
+},
+{
+"level": 4,
+"q": "A drop checker showing green means…",
+"a": "CO2 is about right",
+"w": [
+"CO2 is far too high",
+"There is no CO2",
+"The light is too strong"
+],
+"why": "Blue means too little; yellow means too much.",
+"link": "#/plants/co2"
+},
+{
+"level": 4,
+"q": "Fish gasp at the surface after you turn up the CO2. What is happening?",
+"a": "There is too much CO2",
+"w": [
+"They are hungry",
+"The water is too cold",
+"They want more light"
+],
+"why": "Turn it off and increase surface movement.",
+"link": "#/plants/co2"
+},
+{
+"level": 4,
+"q": "Liquid carbon products can melt which plant?",
+"a": "Vallisneria",
+"w": [
+"Java fern",
+"Anubias",
+"Plastic plants"
+],
+"why": "Some mosses are sensitive too; start low with shrimp.",
+"link": "#/plants/co2"
+},
+{
+"level": 4,
+"q": "Strong light without enough CO2 and nutrients usually leads to…",
+"a": "Algae",
+"w": [
+"Faster plant growth",
+"Clearer water",
+"Lower nitrate"
+],
+"why": "The plants cannot use the light, but algae can.",
+"link": "#/plants/balance"
+},
+{
+"level": 4,
+"q": "Why should you never buy Hygrophila polysperma in the US?",
+"a": "It is a federal noxious weed",
+"w": [
+"It is poisonous to fish",
+"It only grows in salt water",
+"It needs no light"
+],
+"why": "It is illegal to buy, sell or move in the United States.",
+"link": "#/plants/rules"
+},
+{
+"level": 4,
+"q": "Which plant is easiest in low light without CO2?",
+"a": "Java fern",
+"w": [
+"Glossostigma",
+"Alternanthera reineckii mini",
+"Monte Carlo"
+],
+"why": "Java fern, Anubias and mosses forgive low light and mistakes.",
+"link": "#/plants/easy"
+},
+{
+"level": 4,
+"q": "About how long does new aquasoil keep feeding plant roots?",
+"a": "About 6 to 12 months",
+"w": [
+"About a day",
+"About ten years",
+"It never does"
+],
+"why": "After that, add root tabs.",
+"link": "#/plants/fert"
+},
+{
+"level": 4,
+"q": "Why inspect new marimo moss balls carefully?",
+"a": "They have carried invasive zebra mussels",
+"w": [
+"They can explode",
+"They are always fake",
+"They eat fish"
+],
+"why": "Zebra mussels were found in moss balls in 2021 and again in 2024.",
+"link": "#/plants/rules"
+},
+{
+"level": 5,
+"q": "How do you tell a cardinal tetra from a neon tetra?",
+"a": "On the cardinal, red runs the full length of the body",
+"w": [
+"Cardinals are green",
+"Cardinals have no blue stripe",
+"Neons are always larger"
+],
+"why": "Neons have red only on the rear half.",
+"link": "#/fish/db/cardinal-tetra"
+},
+{
+"level": 5,
+"q": "Why not keep tiger barbs with a betta?",
+"a": "Tiger barbs nip long fins",
+"w": [
+"Bettas eat tiger barbs",
+"They need different light",
+"Tiger barbs need salt"
+],
+"why": "Fin-nippers and long-finned fish do not mix.",
+"link": "#/fish/db/tiger-barb"
+},
+{
+"level": 5,
+"q": "Why is the common pleco a poor choice for most home tanks?",
+"a": "It grows to 18 inches or more with heavy waste",
+"w": [
+"It stays under an inch",
+"It only eats shrimp",
+"It needs salt water"
+],
+"why": "A bristlenose pleco stays around 5 inches and eats algae.",
+"link": "#/fish/db/common-pleco"
+},
+{
+"level": 5,
+"q": "Is it safe to keep neon tetras with adult angelfish?",
+"a": "No; angelfish can eat small fish like neons",
+"w": [
+"Yes, always",
+"Only at night",
+"Only with a heater"
+],
+"why": "Any fish will eat what fits in its mouth.",
+"link": "#/fish/db/angelfish"
+},
+{
+"level": 5,
+"q": "How do bettas and gouramis breathe from the surface?",
+"a": "With a labyrinth organ",
+"w": [
+"With gills only",
+"Through their skin",
+"They do not breathe"
+],
+"why": "Leave a gap under the lid so they can reach warm, humid air.",
+"link": "#/fish/db/betta"
+},
+{
+"level": 5,
+"q": "What do corydoras catfish need?",
+"a": "A group of 6 or more, on sand or smooth gravel",
+"w": [
+"To live alone on sharp gravel",
+"Salt water",
+"No food at all"
+],
+"why": "Sharp gravel wears down their barbels; feed sinking foods.",
+"link": "#/fish/db/bronze-cory"
+},
+{
+"level": 5,
+"q": "Should goldfish share a tank with tropical fish?",
+"a": "No; goldfish are coldwater fish with heavy waste",
+"w": [
+"Yes, they need the same water",
+"Only small goldfish",
+"Only if fed twice a day"
+],
+"why": "Their temperature needs do not overlap well, and they need much more space.",
+"link": "#/fish/db/fancy-goldfish"
+},
+{
+"level": 5,
+"q": "Why don’t Amano shrimp breed in a freshwater tank?",
+"a": "Their larvae need brackish water",
+"w": [
+"They are all males",
+"They lay eggs on land",
+"They need total darkness"
+],
+"why": "Cherry shrimp, by contrast, breed readily in freshwater.",
+"link": "#/fish/db/amano"
+},
+{
+"level": 5,
+"q": "Nerite snails lay eggs in your tank. Will you get babies?",
+"a": "No; the eggs do not hatch in freshwater",
+"w": [
+"Yes, hundreds",
+"Only if the light is off",
+"Only in winter"
+],
+"why": "That is why nerites are a favorite algae eater that never overruns a tank.",
+"link": "#/fish/db/nerite"
+},
+{
+"level": 5,
+"q": "Guppies, platies and mollies generally prefer water that is…",
+"a": "Harder and more alkaline",
+"w": [
+"Very soft and acidic",
+"Salt free and distilled",
+"Near freezing"
+],
+"why": "Many tetras and rasboras prefer softer water instead.",
+"link": "#/fish/choose"
+},
+{
+"level": 5,
+"q": "How many male bettas can share one tank?",
+"a": "One",
+"w": [
+"Two",
+"Five",
+"As many as fit"
+],
+"why": "Males fight. Never keep two together.",
+"link": "#/fish/db/betta"
+},
+{
+"level": 5,
+"q": "Medicines containing copper are especially dangerous to…",
+"a": "Shrimp and snails",
+"w": [
+"Plastic plants",
+"Gravel",
+"Heaters"
+],
+"why": "Read every medicine label for invertebrate safety.",
+"link": "#/trouble/first"
+},
+{
+"level": 5,
+"q": "What do otocinclus need to thrive?",
+"a": "A mature tank with algae and biofilm, plus extra food",
+"w": [
+"A brand-new empty tank",
+"Strong salt",
+"Live fish to eat"
+],
+"why": "Many arrive starved; feed algae wafers and blanched vegetables.",
+"link": "#/fish/db/otocinclus"
+},
+{
+"level": 5,
+"q": "How big do clown loaches eventually grow?",
+"a": "Around 12 inches",
+"w": [
+"Under 2 inches",
+"About 4 feet",
+"They never grow"
+],
+"why": "They are sold small but need a group and a very large tank over time.",
+"link": "#/fish/db/clown-loach"
+},
+{
+"level": 5,
+"q": "Kuhli loaches are best kept…",
+"a": "In a group, with soft sand and hiding places",
+"w": [
+"Alone on sharp gravel",
+"In bright open water only",
+"With no lid and no cover"
+],
+"why": "They are nocturnal and squeeze into gaps, so cover filter intakes.",
+"link": "#/fish/db/kuhli"
+},
+{
+"level": 6,
+"q": "A new tank turns milky white. What is it and what do you do?",
+"a": "A bacterial bloom; feed lightly and wait",
+"w": [
+"Ich; add salt",
+"Green water; add fertilizer",
+"Chlorine; remove the filter"
+],
+"why": "It usually clears in days to a couple of weeks. Avoid huge water changes and chemicals.",
+"link": "#/trouble/cloudy"
+},
+{
+"level": 6,
+"q": "The water looks like green pea soup. What clears it?",
+"a": "Shorter light, a 3 to 4 day blackout, or a UV sterilizer",
+"w": [
+"More fertilizer",
+"Longer light periods",
+"Removing all plants"
+],
+"why": "Free-floating algae need light and nutrients; floating plants help too.",
+"link": "#/trouble/cloudy"
+},
+{
+"level": 6,
+"q": "Black beard algae is most linked to…",
+"a": "Unsteady CO2 and poor flow",
+"w": [
+"Too few fish",
+"Cold water only",
+"Using sand"
+],
+"why": "Steady CO2 and flow help; spot-treat with liquid carbon.",
+"link": "#/trouble/algae"
+},
+{
+"level": 6,
+"q": "What is \"blue-green algae\" really?",
+"a": "Cyanobacteria (bacteria, not true algae)",
+"w": [
+"A kind of moss",
+"Fish waste",
+"A plant fertilizer"
+],
+"why": "It is linked to low flow, dirty substrate and very low nitrate.",
+"link": "#/critters/cyano"
+},
+{
+"level": 6,
+"q": "White salt-like spots on fish that rub against objects usually mean…",
+"a": "Ich (white spot)",
+"w": [
+"Dropsy",
+"Fin rot",
+"Swim bladder trouble"
+],
+"why": "Treat the whole tank, and check the medicine’s safety for invertebrates.",
+"link": "#/trouble/disease"
+},
+{
+"level": 6,
+"q": "Scales sticking out like a pinecone are a sign of…",
+"a": "Dropsy",
+"w": [
+"Ich",
+"Velvet",
+"Healthy growth"
+],
+"why": "Dropsy signals organ failure and is often hard to treat. Check water and isolate.",
+"link": "#/trouble/disease"
+},
+{
+"level": 6,
+"q": "Before treating a tank with medicine, what should you remove?",
+"a": "Activated carbon from the filter",
+"w": [
+"All the water",
+"The heater",
+"The substrate"
+],
+"why": "Carbon absorbs medication.",
+"link": "#/trouble/first"
+},
+{
+"level": 6,
+"q": "Brown dust on everything in a new tank is usually…",
+"a": "Diatoms",
+"w": [
+"Rust",
+"Hair algae",
+"Ich"
+],
+"why": "It usually fades on its own; otocinclus and nerites eat it.",
+"link": "#/critters/diatoms"
+},
+{
+"level": 6,
+"q": "Why are hydra a problem in a shrimp tank?",
+"a": "They sting and eat baby shrimp and fry",
+"w": [
+"They eat glass",
+"They raise pH",
+"They clog the heater"
+],
+"why": "Feeding less helps; fenbendazole-based treatments are used in shrimp tanks.",
+"link": "#/critters/hydra"
+},
+{
+"level": 6,
+"q": "How do you recognize planaria?",
+"a": "A flat worm with an arrow-shaped head and two eye spots",
+"w": [
+"A round shell",
+"A tiny jumping shrimp",
+"A green thread"
+],
+"why": "They come with overfeeding and prey on shrimp eggs and weak shrimp.",
+"link": "#/critters/planaria"
+},
+{
+"level": 6,
+"q": "A good filter flow for a community tank turns the tank over about…",
+"a": "4 to 6 times an hour",
+"w": [
+"Once a day",
+"100 times an hour",
+"Never; still water is best"
+],
+"why": "Bettas, long-finned fish and shrimp prefer gentler flow.",
+"link": "#/filters/jobs"
+},
+{
+"level": 6,
+"q": "Why do several smaller water changes beat one huge change for high nitrate?",
+"a": "A huge change can shock fish if temperature or chemistry differ",
+"w": [
+"Small changes add more nitrate",
+"Large changes kill all plants",
+"There is no difference"
+],
+"why": "Do several 30 to 50% changes over a few days.",
+"link": "#/water/nitrate"
+},
+{
+"level": 6,
+"q": "Fish are gasping at the surface. What do you do first?",
+"a": "Test the water and add surface movement",
+"w": [
+"Feed them more",
+"Turn off the filter",
+"Add more fish"
+],
+"why": "Low oxygen, ammonia, nitrite or too much CO2 can all cause gasping.",
+"link": "#/trouble/disease"
+},
+{
+"level": 6,
+"q": "In what order should water flow through filter media?",
+"a": "Mechanical, then biological, then chemical",
+"w": [
+"Chemical, then mechanical, then biological",
+"Biological, then chemical, then mechanical",
+"The order never matters"
+],
+"why": "Coarse sponge catches debris so the bacteria get clean water and chemical media lasts longer.",
+"link": "#/filters/media"
+},
+{
+"level": 6,
+"q": "At pH 8 and 77°F, about how much of total ammonia is the toxic free form (NH3)?",
+"a": "About 5%",
+"w": [
+"About 0.001%",
+"About 50%",
+"About 100%"
+],
+"why": "The share rises fast with pH and temperature; the test strip helper works it out for you.",
+"link": "#/tools/strip"
+}
+],
+"per": 10,
+"pass_": 8
+},
 "gear": [
 {
 "cat": "Water testing",
@@ -4356,7 +5575,7 @@ var FH = {
 ]
 ]
 };
-FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v2', gallery: 'fh.gallery.v1', picks: 'fh.photopicks.v1', tanks: 'fh.tanks.v1', compare: 'fh.compare.v1' };
+FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v2', gallery: 'fh.gallery.v1', picks: 'fh.photopicks.v1', tanks: 'fh.tanks.v1', compare: 'fh.compare.v1', quiz: 'fh.quiz.v1' };
 // To earn Amazon Associates commission on Gear links, set your tracking ID here (for example 'yourtag-20'). Leave blank for plain links.
 var AMAZON_TAG = '';
 </script>
@@ -4741,6 +5960,7 @@ function route() {
     if (v === 'home') viewHome();
     else if (v === 'learn') viewLearn();
     else if ((v === 'plants' || v === 'fish') && parts[1] === 'db') { if (parts[2]) (v === 'plants' ? viewPlant(parts[2]) : viewAnimal(parts[2])); else (v === 'plants' ? viewPlantDB() : viewFishDB()); }
+    else if (v === 'quiz') { if (parts[1] === 'certificate') viewCertificate(); else if (parts[1]) viewQuizLevel(+parts[1]); else viewQuiz(); }
     else if (v === 'tanks') { if (parts[1]) viewTank(parts[1], parts[2]); else viewTanks(); }
     else if (v === 'critters') { if (parts[1]) viewCritter(parts[1]); else viewCritters(); }
     else if (FH.pages[v]) viewPage(v, parts[1]);
@@ -4780,7 +6000,7 @@ function viewHome() {
     '<section class="fh-sec"><h2>Search the handbook</h2><label class="sr" for="fh-q">Search</label><input id="fh-q" class="fh-search" type="search" placeholder="Try: cloudy water, nitrite, Java fern, betta" autocomplete="off" oninput="doSearch(this.value)"><div id="fh-results" aria-live="polite"></div></section>' +
     '<h2>New to aquariums? Follow the path</h2><div class="fh-tiles">' + path.map(function (p, i) { return '<a class="fh-tile" href="#/' + p[0] + '"><span class="ic">' + (i + 1) + '</span><span><b>' + p[1] + '</b><small>' + p[2] + '</small></span></a>'; }).join('') + '</div>' +
     '<h2>Tools</h2><div class="fh-tiles">' + TOOLS.map(function (t) { return '<a class="fh-tile" href="' + (t.href || '#/tools/' + t.id) + '"><span class="ic">' + t.icon + '</span><span><b>' + t.name + '</b><small>' + t.blurb + '</small></span></a>'; }).join('') + '</div>' +
-    '<h2>Picture databases</h2>' + dbButtons() + '<h2>Browse</h2><div class="fh-tiles"><a class="fh-tile" href="#/trouble"><span class="ic">🩺</span><span><b>Troubleshooting</b><small>Cloudy water, algae and sick fish</small></span></a><a class="fh-tile" href="#/gear"><span class="ic">🛒</span><span><b>Gear</b><small>Test kits, filters, lights and more</small></span></a></div>' +
+    '<h2>Test yourself</h2>' + quizTile() + '<h2>Picture databases</h2>' + dbButtons() + '<h2>Browse</h2><div class="fh-tiles"><a class="fh-tile" href="#/trouble"><span class="ic">🩺</span><span><b>Troubleshooting</b><small>Cloudy water, algae and sick fish</small></span></a><a class="fh-tile" href="#/gear"><span class="ic">🛒</span><span><b>Gear</b><small>Test kits, filters, lights and more</small></span></a></div>' +
     '<div class="fh-callout ok"><b>Going deeper?</b>Two sister guides cover special kinds of tanks: <a href="https://beneathtrees.org/Living_Water/" target="_blank" rel="noopener">Living Water ↗</a> for soil-based Walstad tanks without filters, and <a href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a> for keeping and breeding shrimp.</div>';
   show(html, '');
 }
@@ -4789,6 +6009,10 @@ function homeTank() {
   if (!used) return '<section class="fh-sec fh-hometank"><h2>🐠 My tanks</h2><p>Save your tank once: its fish, plants, water tests and maintenance stay together, and every tool fills itself in. Nothing leaves this device.</p><div class="fh-row"><a class="btn btn-pri" href="#/tanks/' + t.id + '/edit">Set up my tank</a><a class="btn" href="#/tanks">What is this?</a></div></section>';
   var f = analyzeTests(t), due = t.log.tasks.filter(function (x) { return x.last && logDue(x).d <= 0; }).length;
   return '<section class="fh-sec fh-hometank"><h2>🐠 ' + esc(t.name) + '</h2>' + latestGrid(t) + (f.length ? adviceList(f.slice(0, 2)) : '') + '<div class="fh-row"><a class="btn btn-pri" href="#/tanks/' + t.id + '">Open tank page</a><a class="btn" href="#/tools/tests">🧪 Add a test</a>' + (due ? '<a class="btn" href="#/tools/log">' + due + ' task' + (due > 1 ? 's' : '') + ' due</a>' : '') + (TANKS.list.length > 1 ? '<a class="btn" href="#/tanks">All ' + TANKS.list.length + ' tanks</a>' : '') + '</div></section>';
+}
+function quizTile() {
+  var passed = FH.quiz.levels.filter(function (l) { return qzPassed(l.n); }).length, medals = FH.quiz.levels.filter(function (l) { return QZ.levels[l.n] && QZ.levels[l.n].medal; });
+  return '<a class="qz-tile" href="#/quiz"><span class="qz-tile-art" aria-hidden="true">' + (medals.length ? medals.slice(-3).map(function (l) { return medalSVG(QZ.levels[l.n].medal, l.n, 46); }).join('') : medalSVG('gold', 1, 46) + medalSVG('silver', 2, 46) + medalSVG('bronze', 3, 46)) + '</span><span><b>🎓 Aquarium Quiz</b><small>' + (passed ? passed + ' of 6 levels passed' + (QZ.title ? ' · ' + esc(QZ.title) : '') : 'Six levels from easy to expert. Earn medals, badges and titles.') + '</small></span><span class="fh-dbgo">' + (QZ.run && !QZ.run.done ? 'Resume' : passed ? 'Continue' : 'Play') + ' <span aria-hidden="true">→</span></span></a>';
 }
 function heroArt() {
   return '<svg viewBox="0 0 380 220" aria-hidden="true" focusable="false"><path d="M0 170 C60 150 110 185 190 165 C260 148 320 170 380 160 V220 H0Z" style="fill:var(--pri-pale)"/>' +
@@ -4808,6 +6032,7 @@ function buildSearch() {
   FH.plants.forEach(function (p) { SEARCH.push({ t: p.name, sub: 'Plants', href: '#/plants/db/' + p.id, text: (p.name + ' ' + p.sci + ' ' + p.type + ' ' + p.note + ' ' + p.about).toLowerCase(), boost: 1 }); });
   FH.critters.forEach(function (c) { SEARCH.push({ t: c.name, sub: 'Hitchhikers and algae', href: '#/critters/' + c.id, text: (c.name + ' ' + c.sci + ' ' + c.what + ' ' + c.todo).toLowerCase(), boost: 1 }); });
   FH.glossary.forEach(function (g) { SEARCH.push({ t: g[0], sub: 'Glossary', href: '#/glossary', text: (g[0] + ' ' + g[1]).toLowerCase() }); });
+  SEARCH.push({ t: 'Aquarium Quiz', sub: 'Learn', href: '#/quiz', text: 'quiz test yourself questions medals levels titles certificate', boost: 2 });
   TOOLS.forEach(function (t) { SEARCH.push({ t: t.name, sub: 'Tool', href: '#/tools/' + t.id, text: (t.name + ' ' + t.blurb).toLowerCase() }); });
 }
 function doSearch(q) {
@@ -4824,7 +6049,7 @@ function doSearch(q) {
 function viewLearn() {
   var html = '<h1>Learn</h1><p class="fh-lead">Eight guides, in the order most people need them. Each one is short enough to read in a sitting.</p><div class="fh-tiles">' +
     PAGE_ORDER.map(function (k) { var p = FH.pages[k]; return '<a class="fh-tile" href="#/' + k + '"><span class="ic">' + p.icon + '</span><span><b>' + esc(p.title) + '</b><small>' + esc(p.lead) + '</small></span></a>'; }).join('') + '</div>' +
-    '<h2>Picture databases</h2>' + dbButtons() + '<div class="fh-row"><a class="btn" href="#/glossary">📖 Glossary</a><a class="btn" href="#/sources">📚 Sources</a></div>';
+    '<h2>Test yourself</h2>' + quizTile() + '<h2>Picture databases</h2>' + dbButtons() + '<div class="fh-row"><a class="btn" href="#/glossary">📖 Glossary</a><a class="btn" href="#/sources">📚 Sources</a></div>';
   show(html, 'Learn');
 }
 function srcLinks(ids) { return (ids || []).map(function (id) { var s = byId(FH.sources, id); return s ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a> (' + esc(s.publisher.split(',')[0]) + ')' : ''; }).filter(Boolean).join('; '); }
@@ -5691,6 +6916,128 @@ TOOLS.push({ id: 'tests', icon: '📊', name: 'Water test log', blurb: 'Every te
   { id: 'shop', icon: '🛒', name: 'Shopping list', blurb: 'Gear, food, fish and plants for a tank, ready to tick off.' });
 TOOL_VIEWS.tests = viewTests; TOOL_VIEWS.dose = viewDose; TOOL_VIEWS.compare = viewCompare; TOOL_VIEWS.shop = viewShop; TOOL_VIEWS.tanks = viewTanks;
 NAVMAP.tanks = 'tanks';
+</script>
+<script data-file="js/quiz.js">
+// ═══ Aquarium Quiz (v1.3.0): six levels, unlocked in order. 10 questions a round drawn from 15; 8 correct passes.
+// Medals: 8 bronze, 9 silver, 10 gold. Each passed level earns a title and a badge; all six earn the certificate; all gold earns a bonus title.
+// Progress (best scores, medals, chosen title, certificate name and any round in progress) lives in fh.quiz.v1.
+var QZ = sget(FH.store.quiz, null) || { levels: {}, run: null, title: '', name: '' };
+function qzSave() { sset(FH.store.quiz, QZ); }
+var QL = FH.quiz.levels, QQ = FH.quiz.questions;
+function qzLevel(n) { return QL.filter(function (l) { return l.n === n; })[0]; }
+function qzPassed(n) { return !!(QZ.levels[n] && QZ.levels[n].best >= FH.quiz.pass_); }
+function qzUnlocked(n) { return n === 1 || qzPassed(n - 1); }
+function qzMedal(score) { return score >= 10 ? 'gold' : score >= 9 ? 'silver' : score >= FH.quiz.pass_ ? 'bronze' : ''; }
+var MEDAL_RANK = { '': 0, bronze: 1, silver: 2, gold: 3 }, MEDAL_NAME = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold' };
+function qzAllGold() { return QL.every(function (l) { return QZ.levels[l.n] && QZ.levels[l.n].medal === 'gold'; }); }
+function qzAllPassed() { return QL.every(function (l) { return qzPassed(l.n); }); }
+function qzTitles() { var t = QL.filter(function (l) { return qzPassed(l.n); }).map(function (l) { return l.title; }); if (qzAllGold()) t.push(FH.quiz.bonus); return t; }
+function qzShuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+
+// Medal and badge drawings (no images needed; they print too)
+var MEDAL_COL = { gold: ['#f2c94c', '#a87b05'], silver: ['#d9dee3', '#7b8794'], bronze: ['#e0a070', '#8a4b20'] };
+function medalSVG(kind, n, size) {
+  size = size || 64;
+  if (!kind) return '<svg class="qz-medal off" width="' + size + '" height="' + size + '" viewBox="0 0 64 64" role="img" aria-label="No medal yet for level ' + n + '"><circle cx="32" cy="36" r="22" style="fill:none;stroke:var(--line2);stroke-width:3;stroke-dasharray:5 4"/><text x="32" y="42" text-anchor="middle" style="fill:var(--ink3);font:700 17px var(--f-body)">' + n + '</text></svg>';
+  var c = MEDAL_COL[kind];
+  return '<svg class="qz-medal" width="' + size + '" height="' + size + '" viewBox="0 0 64 64" role="img" aria-label="' + MEDAL_NAME[kind] + ' medal, level ' + n + '"><path d="M20 2h10l6 16H26z" fill="#2b6f39"/><path d="M44 2H34l-6 16h10z" fill="#0d5c6e"/><circle cx="32" cy="38" r="22" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="3"/><circle cx="32" cy="38" r="15" fill="none" stroke="' + c[1] + '" stroke-width="1.5" stroke-dasharray="2 3"/><text x="32" y="44" text-anchor="middle" fill="#1d1d1d" style="font:800 17px var(--f-body)">' + n + '</text></svg>';
+}
+function badgeSVG(l, earned, size) {
+  size = size || 56;
+  return '<svg class="qz-badge' + (earned ? '' : ' off') + '" width="' + size + '" height="' + size + '" viewBox="0 0 56 56" role="img" aria-label="' + esc(l.prize) + (earned ? '' : ' (locked)') + '"><path d="M28 3l21 12v26L28 53 7 41V15z" style="fill:' + (earned ? 'var(--pri-pale)' : 'var(--bg2)') + ';stroke:' + (earned ? 'var(--pri)' : 'var(--line2)') + ';stroke-width:2.5"/><text x="28" y="36" text-anchor="middle" style="font-size:22px">' + (earned ? l.icon : '🔒') + '</text></svg>';
+}
+
+// ── Quiz home: level map, trophy case, title, reset ──
+function viewQuiz() {
+  var passed = QL.filter(function (l) { return qzPassed(l.n); }).length, titles = qzTitles(), shown = titles.indexOf(QZ.title) >= 0 ? QZ.title : titles[titles.length - 1] || '';
+  var html = crumb([['Learn', '#/learn'], ['Aquarium Quiz', '']]) + '<h1>🎓 Aquarium Quiz</h1><p class="fh-lead">Six levels from easy to expert. Score 8 out of 10 to earn a medal and unlock the next level. Every answer explains why, with a link to the page that covers it.</p>' +
+    '<section class="fh-sec qz-status"><div class="qz-me"><span class="qz-avatar" aria-hidden="true">' + (passed ? QL[passed - 1].icon : '🐟') + '</span><div><small>Your title</small><b>' + (shown ? esc(shown) : 'Not earned yet') + '</b>' +
+    (titles.length > 1 ? '<label class="qz-pick">Show title<select onchange="QZ.title=this.value;qzSave();viewQuiz()">' + titles.map(function (t) { return '<option' + (t === shown ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label>' : '') + '</div></div>' +
+    '<div class="qz-prog"><small>' + passed + ' of ' + QL.length + ' levels passed</small><div class="fh-meter" role="img" aria-label="' + passed + ' of ' + QL.length + ' levels passed"><i style="width:' + Math.round(passed / QL.length * 100) + '%;background:var(--leaf)"></i></div></div></section>' +
+    '<h2>Levels</h2><div class="qz-levels">' + QL.map(qzLevelCard).join('') + '</div>' +
+    '<section class="fh-sec"><h2>🏅 Trophy case</h2><h3>Medals</h3><div class="qz-row">' + QL.map(function (l) { var r = QZ.levels[l.n]; return '<figure>' + medalSVG(r && r.medal, l.n, 60) + '<figcaption>' + (r && r.medal ? MEDAL_NAME[r.medal] : 'Level ' + l.n) + '</figcaption></figure>'; }).join('') + '</div>' +
+    '<h3>Badges</h3><div class="qz-row">' + QL.map(function (l) { return '<figure>' + badgeSVG(l, qzPassed(l.n), 56) + '<figcaption>' + esc(l.prize) + '</figcaption></figure>'; }).join('') + '</div>' +
+    '<h3>Titles</h3><ul class="qz-titles">' + QL.map(function (l) { var on = qzPassed(l.n); return '<li class="' + (on ? 'on' : '') + '">' + (on ? '✓ ' : '🔒 ') + esc(l.title) + ' <small>(' + (on ? 'earned' : 'pass level ' + l.n) + ')</small></li>'; }).join('') + '<li class="' + (qzAllGold() ? 'on' : '') + '">' + (qzAllGold() ? '✓ ' : '🔒 ') + esc(FH.quiz.bonus) + ' <small>(' + (qzAllGold() ? 'earned' : 'gold on every level') + ')</small></li></ul>' +
+    (qzAllPassed() ? '<div class="fh-callout ok"><b>🏆 You passed every level!</b>Your Master Aquarist certificate is ready. <a href="#/quiz/certificate">Open the certificate</a></div>' : '<p class="fh-note">Pass all six levels to earn a printable Master Aquarist certificate.</p>') + '</section>' +
+    '<section class="fh-sec fh-noprint"><h2>Your progress</h2><p>Progress saves automatically in this browser, including a round you leave halfway. Starting over clears every score, medal and title.</p><button type="button" class="btn" onclick="confirmTap(this,\'Tap again to erase all quiz progress\',qzReset)">↺ Reset all progress</button></section>';
+  show(html, 'Aquarium Quiz');
+}
+function qzLevelCard(l) {
+  var r = QZ.levels[l.n], open = qzUnlocked(l.n), run = QZ.run && QZ.run.n === l.n && !QZ.run.done;
+  return '<div class="qz-level' + (open ? '' : ' locked') + (qzPassed(l.n) ? ' done' : '') + '"><div class="qz-lh">' + (r && r.medal ? medalSVG(r.medal, l.n, 52) : '<span class="qz-licon" aria-hidden="true">' + (open ? l.icon : '🔒') + '</span>') + '<div><small>Level ' + l.n + ' · ' + l.diff + '</small><b>' + esc(l.name) + '</b></div></div>' +
+    '<p>' + esc(l.blurb) + '</p><p class="qz-meta">' + (r ? 'Best: ' + r.best + ' of ' + FH.quiz.per + (r.medal ? ' · ' + MEDAL_NAME[r.medal] + ' medal' : '') + ' · ' + r.attempts + ' round' + (r.attempts === 1 ? '' : 's') : open ? 'Title to earn: ' + esc(l.title) : 'Pass level ' + (l.n - 1) + ' to unlock') + '</p>' +
+    (open ? '<a class="btn ' + (r && r.medal === 'gold' ? '' : 'btn-pri') + '" href="#/quiz/' + l.n + '">' + (run ? '▶ Resume (question ' + (QZ.run.i + 1) + ')' : r ? '↻ Play again' : '▶ Start') + '</a>' : '<span class="btn qz-lock" aria-disabled="true">🔒 Locked</span>') + '</div>';
+}
+function qzReset() { QZ = { levels: {}, run: null, title: '', name: QZ.name || '' }; qzSave(); toast('Quiz progress erased'); viewQuiz(); }
+
+// ── A round ──
+function qzStart(n) {
+  var pool = []; QQ.forEach(function (q, i) { if (q.level === n) pool.push(i); });
+  var ids = qzShuffle(pool).slice(0, FH.quiz.per);
+  QZ.run = { n: n, ids: ids, opts: ids.map(function (i) { return qzShuffle([QQ[i].a].concat(QQ[i].w)); }), picks: [], i: 0, done: false };
+  qzSave();
+}
+function viewQuizLevel(n) {
+  var l = qzLevel(n); if (!l) { viewQuiz(); return; }
+  if (!qzUnlocked(n)) { show(crumb([['Aquarium Quiz', '#/quiz'], [l.name, '']]) + '<h1>🔒 ' + esc(l.name) + '</h1><p>Pass level ' + (n - 1) + ' (' + esc(qzLevel(n - 1).name) + ') with 8 out of 10 to unlock this level.</p><a class="btn btn-pri" href="#/quiz/' + (n - 1) + '">Go to level ' + (n - 1) + '</a>', l.name); return; }
+  if (!QZ.run || QZ.run.n !== n || QZ.run.done) qzStart(n);
+  qzQuestion();
+}
+function qzHead(l) { var R = QZ.run, right = R.picks.filter(function (p, k) { return p === QQ[R.ids[k]].a; }).length;
+  return crumb([['Aquarium Quiz', '#/quiz'], ['Level ' + l.n + ': ' + l.name, '']]) + '<div class="qz-top"><span>' + l.icon + ' Level ' + l.n + ' · ' + l.diff + '</span><span>Question ' + Math.min(R.i + 1, R.ids.length) + ' of ' + R.ids.length + ' · ' + right + ' correct</span></div><div class="fh-meter qz-bar" role="img" aria-label="Question ' + (R.i + 1) + ' of ' + R.ids.length + '"><i style="width:' + Math.round(R.picks.length / R.ids.length * 100) + '%;background:var(--pri)"></i></div>'; }
+function qzQuestion() {
+  var R = QZ.run, l = qzLevel(R.n);
+  if (R.i >= R.ids.length) { qzFinish(); return; }
+  var q = QQ[R.ids[R.i]], opts = R.opts[R.i], answered = R.picks.length > R.i;
+  var html = qzHead(l) + '<section class="fh-sec qz-q"><h2 id="qz-qtext">' + esc(q.q) + '</h2><div class="qz-opts" role="group" aria-labelledby="qz-qtext">' + opts.map(function (o, k) { return '<button type="button" class="qz-opt" data-k="' + k + '" onclick="qzPick(' + k + ')"><span class="qz-l" aria-hidden="true">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div><div id="qz-fb" aria-live="assertive"></div></section>' +
+    '<p class="fh-note fh-noprint">Your place is saved: you can leave and <a href="#/quiz">come back to the quiz</a> any time.</p>';
+  show(html, l.name + ' quiz');
+  if (answered) qzShowAnswer(); else { var b = $('.qz-opt'); if (b) b.focus(); }
+}
+function qzPick(k) { var R = QZ.run; if (R.picks.length > R.i) return; R.picks.push(R.opts[R.i][k]); qzSave(); qzShowAnswer(); }
+function qzShowAnswer() {
+  var R = QZ.run, q = QQ[R.ids[R.i]], pick = R.picks[R.i], ok = pick === q.a, last = R.i + 1 >= R.ids.length;
+  $$('.qz-opt').forEach(function (b) { var t = R.opts[R.i][+b.getAttribute('data-k')]; b.disabled = true; if (t === q.a) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<span class="qz-mark">✓ Correct answer</span>'); } else if (t === pick) { b.classList.add('wrong'); b.insertAdjacentHTML('beforeend', '<span class="qz-mark">✗ Your answer</span>'); } });
+  $('#qz-fb').innerHTML = '<div class="fh-callout ' + (ok ? 'ok' : 'warn') + '"><b>' + (ok ? '✓ Correct!' : '✗ Not quite. The answer is: ' + esc(q.a)) + '</b>' + esc(q.why) + ' <a href="' + q.link + '">Read more in the guide</a></div><button type="button" class="btn btn-pri" id="qz-next" onclick="qzNext()">' + (last ? 'See my score' : 'Next question →') + '</button>';
+  $('.qz-top span:last-child').textContent = 'Question ' + (R.i + 1) + ' of ' + R.ids.length + ' · ' + R.picks.filter(function (p, k) { return p === QQ[R.ids[k]].a; }).length + ' correct';
+  $('#qz-next').focus();
+}
+function qzNext() { QZ.run.i++; qzSave(); if (QZ.run.i >= QZ.run.ids.length) qzFinish(); else qzQuestion(); window.scrollTo(0, 0); }
+function qzFinish() {
+  var R = QZ.run, l = qzLevel(R.n), score = R.picks.filter(function (p, k) { return p === QQ[R.ids[k]].a; }).length, medal = qzMedal(score);
+  var had = QZ.levels[R.n] || { best: 0, medal: '', attempts: 0 }, wasPassed = qzPassed(R.n), hadGold = qzAllGold(), hadAll = qzAllPassed();
+  if (!R.done) {
+    R.done = true;
+    QZ.levels[R.n] = { best: Math.max(had.best, score), medal: MEDAL_RANK[medal] > MEDAL_RANK[had.medal || ''] ? medal : had.medal, attempts: had.attempts + 1, passed: had.passed || (medal ? today() : '') };
+    R.score = score; R.newTitle = !wasPassed && !!medal; R.better = MEDAL_RANK[medal] > MEDAL_RANK[had.medal || ''];
+    R.newBonus = !hadGold && qzAllGold(); R.newCert = !hadAll && qzAllPassed();
+    if (R.newTitle) QZ.title = R.newBonus ? FH.quiz.bonus : l.title; else if (R.newBonus) QZ.title = FH.quiz.bonus;
+    qzSave();
+  }
+  score = R.score; medal = qzMedal(score);
+  var next = qzLevel(R.n + 1), missed = R.ids.map(function (id, k) { return { q: QQ[id], p: R.picks[k] }; }).filter(function (x) { return x.p !== x.q.a; });
+  var html = crumb([['Aquarium Quiz', '#/quiz'], ['Level ' + l.n + ': ' + l.name, '']]) + '<section class="fh-sec qz-result"><div class="qz-big">' + medalSVG(medal, l.n, 120) + '</div><h1>' + score + ' out of ' + R.ids.length + '</h1>' +
+    '<p class="fh-lead">' + (medal === 'gold' ? 'A perfect round! Gold medal.' : medal ? MEDAL_NAME[medal] + ' medal. ' + (medal === 'bronze' ? 'Score 9 for silver, 10 for gold.' : 'One more for gold!') : 'You need 8 to pass. Each round asks a new mix of questions, so try again.') + '</p>' +
+    (R.newTitle ? '<div class="qz-unlock"><b>🎉 New title: ' + esc(l.title) + '</b><span>' + badgeSVG(l, true, 48) + ' Prize: ' + esc(l.prize) + (next ? '. Level ' + next.n + ', ' + esc(next.name) + ', is unlocked.' : '.') + '</span></div>' : R.better && medal && !R.newTitle ? '<div class="qz-unlock"><b>⬆️ Medal upgraded to ' + MEDAL_NAME[medal] + '</b></div>' : '') +
+    (R.newBonus ? '<div class="qz-unlock gold"><b>🌟 Bonus title: ' + esc(FH.quiz.bonus) + '</b><span>Gold on every level. Remarkable.</span></div>' : '') +
+    (R.newCert ? '<div class="qz-unlock"><b>🏆 Every level passed!</b><span>Your Master Aquarist certificate is ready. <a href="#/quiz/certificate">Open the certificate</a></span></div>' : '') +
+    '<div class="fh-row" style="justify-content:center">' + (medal && next ? '<a class="btn btn-pri" href="#/quiz/' + next.n + '">Next level: ' + esc(next.name) + ' →</a>' : '') + '<button type="button" class="btn' + (medal ? '' : ' btn-pri') + '" onclick="qzStart(' + l.n + ');qzQuestion()">↻ Play level ' + l.n + ' again</button><a class="btn" href="#/quiz">All levels</a></div></section>' +
+    (missed.length ? '<section class="fh-sec"><h2>Review the ones you missed</h2><ul class="qz-review">' + missed.map(function (x) { return '<li><b>' + esc(x.q.q) + '</b><span class="qz-yours">Your answer: ' + esc(x.p) + '</span><span class="qz-right">Correct: ' + esc(x.q.a) + '</span><small>' + esc(x.q.why) + ' <a href="' + x.q.link + '">Read more</a></small></li>'; }).join('') + '</ul></section>' : '');
+  show(html, l.name + ' result');
+}
+
+// ── Certificate ──
+function viewCertificate() {
+  if (!qzAllPassed()) { show(crumb([['Aquarium Quiz', '#/quiz'], ['Certificate', '']]) + '<h1>🏆 Certificate</h1><p>Pass all six levels to unlock your Master Aquarist certificate.</p><a class="btn btn-pri" href="#/quiz">Back to the quiz</a>', 'Certificate'); return; }
+  var html = crumb([['Aquarium Quiz', '#/quiz'], ['Certificate', '']]) + '<section class="fh-sec fh-noprint"><div class="fh-form"><label>Name on the certificate<input id="qz-name" value="' + esc(QZ.name) + '" placeholder="Your name" oninput="QZ.name=this.value;qzSave();$(\'#qz-cname\').textContent=this.value||\'Your name\'"></label><button type="button" class="btn btn-pri" onclick="window.print()">🖨️ Print or save as PDF</button></div></section>' +
+    '<div class="qz-cert"><div class="qz-cert-in">' + ICON_SVG + '<p class="qz-cert-k">The Freshwater Handbook</p><h1>Certificate of achievement</h1><p>This certifies that</p><p class="qz-cert-name" id="qz-cname">' + esc(QZ.name || 'Your name') + '</p><p>has passed all six levels of the Aquarium Quiz and earned the title</p><p class="qz-cert-title">' + esc(qzAllGold() ? FH.quiz.bonus : 'Master Aquarist') + '</p>' +
+    '<div class="qz-row qz-cert-medals">' + QL.map(function (l) { return '<figure>' + medalSVG(QZ.levels[l.n].medal, l.n, 54) + '<figcaption>' + esc(l.name) + '</figcaption></figure>'; }).join('') + '</div><p class="qz-cert-foot">' + nice(today()) + ' · beneathtrees.org/Freshwater_Handbook</p></div></div>';
+  show(html, 'Master Aquarist certificate');
+}
+
+// ── wire into the app ──
+NAVMAP.quiz = 'learn';
+var ICON_SVG = (document.querySelector('.fh-brand svg') || { outerHTML: '' }).outerHTML.replace('<svg', '<svg class="qz-cert-logo"');
 </script>
 <script data-file="js/start.js">
 // ─── start (after every module has loaded) ───
