@@ -55,7 +55,8 @@ h1,h2,h3{font-family:var(--f-head);color:var(--ink);line-height:1.2;margin:0 0 .
 h1{font-size:clamp(1.75rem,4vw,2.4rem)}h2{font-size:1.38rem}h3{font-size:1.1rem}
 p{margin:0 0 .8em}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{background:var(--card2);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;min-height:42px;max-width:100%;width:100%}
+input,select,textarea{background:var(--card2);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;min-height:42px;max-width:100%;width:100%;font-size:16px}
+/* 16px is the floor: iPhones zoom the page when a smaller text box is tapped, and the zoom pulls the fixed bottom bar off the bottom of the screen. */
 input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--pri)}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -166,10 +167,45 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
 .fh-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px;align-items:end}
 .fh-filters label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;color:var(--ink2)}
 .fh-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
-.fh-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--ink);box-shadow:var(--shadow)}
+.fh-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
 .fh-card:hover{border-color:var(--pri)}
-.fh-ph{aspect-ratio:4/3;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:2.4rem;width:100%;object-fit:cover}
-.fh-card .bd{padding:10px 12px 12px}
+.fh-card-main{display:flex;flex-direction:column;flex:1;color:var(--ink);text-decoration:none}
+.fh-card .bd{padding:10px 12px 8px;display:block}
+/* photos: emoji placeholder until a credited photo arrives */
+.fh-ph{position:relative;aspect-ratio:4/3;width:100%;background:var(--bg2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fh-ph::after{content:attr(data-e);font-size:2.4rem;opacity:.45}
+.fh-ph.has::after{display:none}
+.fh-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fh-ph-big{border-radius:var(--r);border:1px solid var(--line)}
+.fh-credit{position:absolute;left:0;right:0;bottom:0;font-size:.72rem;line-height:1.3;padding:3px 7px;background:rgba(8,22,26,.8);color:#f2f7f6;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-credit:hover,.fh-credit:focus{white-space:normal}
+.fh-refs{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.fh-refs a{display:inline-flex;align-items:center;gap:4px;font-size:.84rem;font-weight:600;padding:6px 9px;min-height:36px;border:1px solid var(--line2);border-radius:8px;text-decoration:none;background:var(--card2);color:var(--ink)}
+.fh-refs a:hover{border-color:var(--pri)}
+.fh-refs-top{padding:0;margin:0 0 10px}
+.fh-top{margin-bottom:16px}
+.fh-avoid li{margin:0 0 .3em}
+.fh-gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:10px;margin:10px 0}
+.fh-gi{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.fh-gi button{display:block;width:100%;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg2);cursor:zoom-in}
+.fh-gi button:hover{border-color:var(--pri)}
+.fh-gi img{width:100%;height:100%;object-fit:cover;display:block}
+.fh-gi figcaption{font-size:.76rem;line-height:1.3;color:var(--ink3);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fh-gi figcaption a{color:var(--ink2)}
+#fh-lb{display:none;position:fixed;inset:0;z-index:200;background:rgba(4,14,16,.9);align-items:center;justify-content:center;padding:16px}
+#fh-lb.open{display:flex}
+#fh-lb .lb-box{background:var(--card);color:var(--ink);border-radius:var(--r);max-width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#fh-lb img{display:block;max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;margin:0 auto;background:#000}
+#fh-lb .lb-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 14px;font-size:.88rem}
+#fh-lb .lb-bar i{color:var(--ink3)}
+#fh-lb .lb-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pc-tbl td{overflow-wrap:anywhere}
+@media (max-width:640px){.pc-tbl thead{display:none}.pc-tbl table,.pc-tbl tbody,.pc-tbl tr,.pc-tbl td{display:block;width:auto}.pc-tbl tr{border-bottom:1px solid var(--line);padding:8px 0}.pc-tbl td{border:0;padding:2px 10px}}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pf-c{margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:6px;display:flex;flex-direction:column;gap:6px}
+.pf-c.on{border-color:var(--leaf);box-shadow:0 0 0 2px var(--leaf-pale) inset}
+.pf-c img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--bg2)}
+.pf-c figcaption{font-size:.8rem;line-height:1.35;color:var(--ink2);word-break:break-word}
 .fh-card b{display:block;font-family:var(--f-head);font-size:1.05rem}
 .fh-card i{display:block;color:var(--ink3);font-size:.85rem}
 .fh-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
@@ -177,7 +213,7 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
 .fh-tag.leaf{background:var(--leaf-pale)}.fh-tag.warn{background:var(--warn-pale)}.fh-tag.bad{background:var(--bad-pale)}
 .fh-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
 @media (max-width:760px){.fh-detail{grid-template-columns:1fr}}
-.fh-detail figure{margin:0}.fh-detail img,.fh-detail .fh-ph{border-radius:var(--r);width:100%}
+.fh-detail figure{margin:0}
 .fh-credit{font-size:.8rem;color:var(--ink3);margin-top:4px}
 .fh-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
 .fh-fact{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -232,7 +268,7 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
 .fh-search{max-width:420px}
 .fh-foot{max-width:1180px;margin:0 auto;padding:18px 16px 30px;font-size:.88rem;color:var(--ink3);text-align:center}
 #fh-toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:99;font-size:.92rem;display:none}
-@media print{#fh-head,#fh-bottom,.fh-foot,.fh-noprint,.fh-pn{display:none!important}body{background:#fff;color:#000}.fh-sec{box-shadow:none;break-inside:avoid}}
+@media print{#fh-head,#fh-bottom,.fh-foot,.fh-noprint,.fh-pn,.fh-gal-sec,.fh-refs,#fh-lb{display:none!important}body{background:#fff;color:#000}.fh-sec{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -270,6 +306,7 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
   <button type="button" onclick="fhMore(false);nav('#/substrate')"><span>🪨</span>Substrate</button>
   <button type="button" onclick="fhMore(false);nav('#/maintenance')"><span>🧽</span>Maintenance 101</button>
   <button type="button" onclick="fhMore(false);nav('#/trouble')"><span>🩺</span>Troubleshooting</button>
+  <button type="button" onclick="fhMore(false);nav('#/critters')"><span>🔬</span>Hitchhikers and algae</button>
   <button type="button" onclick="fhMore(false);nav('#/gear')"><span>🛒</span>Gear</button>
   <button type="button" onclick="fhMore(false);nav('#/glossary')"><span>📖</span>Glossary</button>
   <button type="button" onclick="fhMore(false);nav('#/sources')"><span>📚</span>Sources</button>
@@ -281,7 +318,7 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
 <script data-file="data/content.js">
 // The Freshwater Handbook content and databases. Generated by gen_content.py; edit there, not here.
 var FH = {
-"version": "1.0.0",
+"version": "1.1.0",
 "built": "2026-12-16",
 "pages": {
 "setup": {
@@ -722,7 +759,12 @@ var FH = {
 "diet": "Omnivore: small flakes, micro pellets, frozen foods",
 "note": "A classic. Add only to a mature, cycled tank; best in groups of 8 or more.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Blackwater and clearwater streams of the upper Amazon basin in Peru, Colombia and Brazil. Nearly all aquarium neons are now farm-bred.",
+"life": "About 5 years",
+"about": "A slim blue-and-red tetra: a glowing blue stripe runs from eye to adipose fin, with red on the rear half of the body only (the red reaches the head on the cardinal tetra).",
+"care": "Add to a tank that has been running for a few months; new tanks are hard on them. Dim light, plants and a dark substrate bring out the color. Keep at the cooler end of tropical, 72 to 76°F.",
+"breed": "Egg scatterers that need very soft, acidic water and darkness; eggs and fry are sensitive to light. Females are rounder, which bends the blue stripe slightly."
 },
 {
 "id": "cardinal-tetra",
@@ -749,7 +791,12 @@ var FH = {
 "diet": "Omnivore: small foods, frozen foods",
 "note": "Like a bigger neon with red along the whole belly; prefers warmer, softer water.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Slow, soft, acidic blackwater streams of the Rio Negro and Orinoco basins in Brazil, Colombia and Venezuela. Many are still wild caught, a fishery that supports local communities.",
+"life": "About 5 years, sometimes much longer",
+"about": "Like a neon tetra, but the red covers the whole lower body from head to tail.",
+"care": "Needs warmer water than neons (78 to 82°F, a good match for discus and rams) and soft water for best health. Keep a large group in a planted tank with gentle flow.",
+"breed": "Rarely bred at home; needs very soft, acidic water. Females are deeper bodied."
 },
 {
 "id": "ember-tetra",
@@ -776,7 +823,12 @@ var FH = {
 "diet": "Micro predator: crushed flakes, baby brine shrimp",
 "note": "Tiny and glowing orange; great for planted nano tanks and usually fine with adult shrimp.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Tributaries of the Araguaia River in central Brazil.",
+"life": "2 to 4 years",
+"about": "A tiny, translucent orange-red tetra under an inch long, most intense in males.",
+"care": "Ideal for planted nano tanks. Feed small foods. Peaceful enough for shrimp tanks, though baby shrimp may be eaten.",
+"breed": "Scatters eggs in fine plants or moss; fry sometimes appear in mature planted tanks without help."
 },
 {
 "id": "black-skirt",
@@ -805,7 +857,12 @@ var FH = {
 "beginner": true,
 "flags": [
 "nipper"
-]
+],
+"origin": "River basins of Paraguay, Bolivia, Brazil and Argentina.",
+"life": "3 to 5 years",
+"about": "A deep-bodied silver tetra with two black bars and a black rear half and fins. Lab-bred GloFish versions are the same species.",
+"care": "Very hardy. In a group of 6 or more they behave better; in smaller groups they may nip long fins.",
+"breed": "Easy egg scatterers; adults eat the eggs, so a breeding tank with a mesh or moss is used. Females are fuller."
 },
 {
 "id": "serpae",
@@ -834,7 +891,12 @@ var FH = {
 "beginner": true,
 "flags": [
 "nipper"
-]
+],
+"origin": "The Amazon and Guaporé basins of Brazil, Bolivia and Paraguay.",
+"life": "5 to 7 years",
+"about": "A deep red tetra with a black shoulder spot and black dorsal fin.",
+"care": "Keep at least 6 with fast, short-finned tankmates such as other tetras, danios or barbs. Nipping is worst when the group is small or crowded.",
+"breed": "Egg scatterers in fine-leaved plants; parents eat eggs."
 },
 {
 "id": "rummynose",
@@ -861,7 +923,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Tight-schooling; the red nose fades when water quality slips, a useful early warning.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "The lower Amazon basin in Brazil, in soft, acidic water.",
+"life": "5 to 6 years",
+"about": "Silver with a bright red head and a black-and-white striped tail; schools very tightly.",
+"care": "Needs a mature tank with soft water and good flow. The red nose fading is a reliable early sign of stress or poor water.",
+"breed": "Difficult at home; needs very soft water."
 },
 {
 "id": "lemon-tetra",
@@ -888,7 +955,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Pale yellow with a red eye; colors best over dark substrate and plants.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "The Tapajós River basin in Brazil.",
+"life": "5 to 8 years",
+"about": "Translucent pale yellow with a red upper eye and black-and-yellow fin edges, strongest in males.",
+"care": "Hardy and peaceful. Colors best with plants, a dark background and a varied diet.",
+"breed": "Egg scatterers among fine plants. Males have broader black edging on the anal fin."
 },
 {
 "id": "congo-tetra",
@@ -915,7 +987,12 @@ var FH = {
 "diet": "Omnivore; may nibble soft plants",
 "note": "Iridescent with flowing fins; needs room to swim.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "The Congo River basin in the Democratic Republic of the Congo.",
+"life": "3 to 5 years",
+"about": "A large tetra with rainbow sheen and long, flowing fins in males.",
+"care": "Needs a long tank with open swimming space and plants. Peaceful but large enough to eat very small fish and shrimp. Soft, slightly acidic water.",
+"breed": "Scatters large eggs over gravel; males are bigger with longer fins."
 },
 {
 "id": "harlequin",
@@ -942,7 +1019,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Peaceful and hardy; a great first schooling fish.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Peat swamp forests and streams of Malaysia, Singapore, Sumatra, Borneo and southern Thailand.",
+"life": "5 to 8 years",
+"about": "Copper-pink with a black triangular patch on the rear half of the body.",
+"care": "Hardy, peaceful and easy; a good first schooling fish. Plants and dim spots make them more confident.",
+"breed": "Unusual for a rasbora: lays eggs on the underside of broad leaves such as Cryptocoryne. Males have a sharper, more extended black wedge."
 },
 {
 "id": "chili-rasbora",
@@ -969,7 +1051,12 @@ var FH = {
 "diet": "Micro foods: crushed flakes, baby brine shrimp",
 "note": "Tiny and red; ideal for nano planted tanks with shrimp.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Blackwater peat swamps of southwestern Borneo.",
+"life": "4 to 8 years",
+"about": "One of the smallest aquarium fish, under an inch, with deep red coloring and a dark stripe.",
+"care": "Best in a planted nano with gentle flow and no large tankmates. Feed crushed flakes and tiny live or frozen foods. Shrimp-safe for adults.",
+"breed": "Scatters eggs in moss; fry survive in heavily planted tanks without fish predators."
 },
 {
 "id": "galaxy",
@@ -996,7 +1083,12 @@ var FH = {
 "diet": "Micro foods, frozen foods",
 "note": "Shy, spotted jewel; needs dense plants to come out.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Small, shallow, densely vegetated ponds in Shan State, Myanmar, first described in 2007.",
+"life": "3 to 5 years",
+"about": "Dark blue-gray body covered in gold spots, with red-orange striped fins.",
+"care": "Shy: needs dense plants and calm tankmates. Males spar but rarely harm each other. Cooler tropical temperatures suit them.",
+"breed": "Scatters eggs in moss; parents eat eggs, so remove moss to a separate tub. Males are brighter red."
 },
 {
 "id": "zebra-danio",
@@ -1025,7 +1117,12 @@ var FH = {
 "beginner": true,
 "flags": [
 "nipper"
-]
+],
+"origin": "Streams, ditches and rice paddies of India, Bangladesh and Nepal. One of the most studied animals in biology labs.",
+"life": "3 to 5 years",
+"about": "A slim, fast fish with horizontal blue and gold stripes. GloFish danios are a genetically modified form.",
+"care": "Very hardy and active; give a long tank and a lid. Handles cooler, unheated rooms (around 65 to 75°F).",
+"breed": "Easy egg scatterers; a layer of marbles or mesh protects the eggs from the parents. Females are rounder."
 },
 {
 "id": "wcmm",
@@ -1052,7 +1149,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "A coldwater-friendly schooling fish; can live without a heater in a heated home.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Streams around Baiyun (White Cloud) Mountain near Guangzhou, China, and Hong Kong and Vietnam. Now rare in the wild.",
+"life": "3 to 5 years",
+"about": "Bronze body with a glowing stripe and red-tipped fins.",
+"care": "Prefers cool water: does well unheated in a room-temperature home. Too warm (above about 77°F) shortens its life. A good choice for a coldwater nano.",
+"breed": "Breeds readily in planted tanks; adults rarely hunt the fry if well fed."
 },
 {
 "id": "kubotai",
@@ -1079,7 +1181,12 @@ var FH = {
 "diet": "Micro foods",
 "note": "Glowing green nano schooler.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Streams in Thailand and Myanmar.",
+"life": "4 to 5 years",
+"about": "A tiny rasbora-like fish with a neon green sheen that changes with the light.",
+"care": "Nano-friendly and peaceful; best in a group of 8 or more with plants and some open water. Feed small foods.",
+"breed": "Scatters eggs among fine plants."
 },
 {
 "id": "guppy",
@@ -1108,7 +1215,12 @@ var FH = {
 "beginner": true,
 "flags": [
 "longfin"
-]
+],
+"origin": "Northeastern South America and Caribbean islands, in streams and ponds. Introduced widely, sometimes to control mosquitoes, and now invasive in many places.",
+"life": "2 to 3 years",
+"about": "Males are small and bright with large decorated tails; females are larger, plainer and gray.",
+"care": "Hardy and active. Fancy males have long fins: avoid fin-nippers. Prefers medium to hard water. Keep two or three females per male.",
+"breed": "Livebearer: females give birth to 20 or more fry about every month. Floating plants such as frogbit give fry cover. Expect a population boom."
 },
 {
 "id": "endler",
@@ -1135,7 +1247,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Smaller, hardier relative of the guppy; great with shrimp in a nano.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Coastal lagoons and streams of northeastern Venezuela, around Laguna de Patos near Cumaná.",
+"life": "2 to 3 years",
+"about": "Smaller and hardier than the guppy, with neon orange, green and black patterns on males.",
+"care": "Perfect for nano and shrimp tanks. Hardier than fancy guppies and rarely bothered by fin problems.",
+"breed": "Livebearer that breeds constantly. Crosses easily with guppies, so keep them apart if you want pure Endlers."
 },
 {
 "id": "platy",
@@ -1162,7 +1279,12 @@ var FH = {
 "diet": "Omnivore with vegetables",
 "note": "Colorful, hardy and easy; keep more females than males.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Atlantic slope of Mexico, Guatemala and Belize.",
+"life": "3 to 4 years",
+"about": "Chunky, peaceful livebearer in many colors: red, orange, blue, tuxedo and mickey mouse patterns.",
+"care": "Very hardy; one of the best beginner fish. Likes harder water and vegetable foods.",
+"breed": "Livebearer; males have a gonopodium (a rod-shaped anal fin). Fry are born every month or so."
 },
 {
 "id": "molly",
@@ -1189,7 +1311,12 @@ var FH = {
 "diet": "Omnivore; grazes algae",
 "note": "Likes hard, alkaline water; some keepers add a little aquarium salt.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Fresh and brackish coastal waters from Mexico to Colombia (the sailfin and black mollies sold are mostly hybrids).",
+"life": "3 to 5 years",
+"about": "Larger livebearer with a broad body; forms include black, dalmatian, balloon and sailfin.",
+"care": "Needs hard, alkaline water and plenty of room; does poorly in soft water. Grazes algae. Some keepers add a little salt, but mollies do fine in hard fresh water.",
+"breed": "Livebearer; large broods. Males have a gonopodium."
 },
 {
 "id": "swordtail",
@@ -1216,7 +1343,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Active; males can squabble, so keep one male or several with plenty of females.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Atlantic slope of Mexico, Guatemala and Honduras, in streams with current.",
+"life": "3 to 5 years",
+"about": "Males have a long sword extension on the lower tail; common in red, green and black forms.",
+"care": "Active swimmers that need a long tank and a lid. Keep one male, or several with many females, as males squabble.",
+"breed": "Livebearer. Older females occasionally develop male features, a well-known quirk of the species."
 },
 {
 "id": "betta",
@@ -1246,7 +1378,12 @@ var FH = {
 "flags": [
 "longfin",
 "solitaryMale"
-]
+],
+"origin": "Shallow, warm, still water in rice paddies, marshes and canals of Thailand and Cambodia. Wild bettas are short-finned; the long fins are bred.",
+"life": "3 to 5 years",
+"about": "Males have long, colorful fins and flare at rivals; females are smaller with shorter fins.",
+"care": "A heated, filtered tank of at least 5 gallons, kept at 78 to 82°F, with gentle flow, plants and resting spots near the surface. Breathes air through a labyrinth organ, so leave a gap under the lid. Never keep two males together.",
+"breed": "Males build bubble nests under floating plants. Breeding needs care and a separate tank, since males can hurt females."
 },
 {
 "id": "honey-gourami",
@@ -1273,7 +1410,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "A gentle centerpiece fish for small community tanks.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Rivers, lakes and ponds of northern India and Bangladesh.",
+"life": "4 to 8 years",
+"about": "A small golden gourami; breeding males turn deep honey orange with a dark throat.",
+"care": "Very peaceful; keep singly, in a pair or in a small group with calm tankmates. Floating plants make it feel safe.",
+"breed": "Males build small bubble nests; females are paler."
 },
 {
 "id": "dwarf-gourami",
@@ -1300,7 +1442,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Stunning, but males can be territorial, and the species is prone to an untreatable iridovirus; buy from a healthy-looking source.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Slow, vegetated waters in India, Bangladesh and Pakistan.",
+"life": "3 to 4 years",
+"about": "Males have red-and-blue stripes (bred forms include powder blue and flame red); females are silver.",
+"care": "Keep one male per tank. Prone to dwarf gourami iridovirus, which has no cure; buy healthy fish and quarantine.",
+"breed": "Males build bubble nests with plant bits."
 },
 {
 "id": "pearl-gourami",
@@ -1327,7 +1474,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Graceful and calm; one of the most peaceful larger gouramis.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Swamps and slow rivers of Thailand, Malaysia, Sumatra and Borneo.",
+"life": "4 to 8 years",
+"about": "Covered in pearly white dots over a dark line; males develop an orange-red throat.",
+"care": "Peaceful and graceful; prefers warm, soft water, plants and floating cover. Usually leaves other fish alone.",
+"breed": "Bubble nest builder; males have longer dorsal fins and the red throat."
 },
 {
 "id": "sparkling-gourami",
@@ -1354,7 +1506,12 @@ var FH = {
 "diet": "Micro foods",
 "note": "Tiny, makes clicking sounds; for quiet planted nanos.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Paddies, ditches and slow streams in Southeast Asia.",
+"life": "4 to 5 years",
+"about": "A tiny gourami with iridescent blue spots and red-edged fins; makes audible croaking or clicking sounds.",
+"care": "Best in a quiet planted nano with floating plants and warm, humid air above the water (keep a lid).",
+"breed": "Builds small bubble nests under leaves."
 },
 {
 "id": "bronze-cory",
@@ -1381,7 +1538,12 @@ var FH = {
 "diet": "Sinking pellets and wafers, frozen foods",
 "note": "Cheerful bottom sifters; use sand or smooth gravel to protect their barbels.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Widespread in South America, including Trinidad and the Amazon and La Plata basins.",
+"life": "5 to 10 years or more",
+"about": "Bronze-green body armored with bony plates; an albino form is common.",
+"care": "Keep a group of 6 or more on sand or smooth gravel; sharp gravel wears down their barbels. Feed sinking foods; they are not just cleaners.",
+"breed": "Lay sticky eggs on the glass in a T-position courtship. A cool water change often triggers spawning."
 },
 {
 "id": "panda-cory",
@@ -1408,7 +1570,12 @@ var FH = {
 "diet": "Sinking foods",
 "note": "Prefers slightly cooler water than many corys.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Streams in Peru, especially the Ucayali basin.",
+"life": "5 to 10 years",
+"about": "White body with black eye patch, dorsal patch and tail spot.",
+"care": "Prefers slightly cooler, soft water. Keep a group on sand with hiding spots.",
+"breed": "Like other corydoras; females are larger and broader."
 },
 {
 "id": "pygmy-cory",
@@ -1435,7 +1602,12 @@ var FH = {
 "diet": "Micro sinking foods",
 "note": "Swims in midwater schools unlike most corys; nano-friendly.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Tributaries of the Madeira River in Brazil.",
+"life": "3 years",
+"about": "A tiny cory with a black horizontal stripe; swims in midwater schools.",
+"care": "Good for nano and shrimp tanks. Feed small sinking foods. Keep 8 or more.",
+"breed": "Scatter eggs on plants and glass."
 },
 {
 "id": "bristlenose",
@@ -1462,7 +1634,12 @@ var FH = {
 "diet": "Algae wafers, vegetables, driftwood",
 "note": "The best pleco for most home tanks: stays small, eats algae. Needs driftwood to rasp.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "South American rivers; the common aquarium bristlenose is a long-domesticated Ancistrus whose exact species is uncertain.",
+"life": "5 to 10 years or more",
+"about": "A small, brown pleco; mature males grow fleshy bristles on the snout. Albino and longfin forms are common.",
+"care": "Needs driftwood to rasp and algae wafers plus blanched vegetables. Stays around 5 inches, unlike the common pleco. Good water flow and oxygen.",
+"breed": "Males guard eggs in caves. Breeds readily."
 },
 {
 "id": "otocinclus",
@@ -1489,7 +1666,12 @@ var FH = {
 "diet": "Algae, biofilm, vegetables",
 "note": "Gentle algae eaters for mature planted tanks; often arrive thin, so feed them well.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Streams in South America.",
+"life": "3 to 5 years",
+"about": "A tiny, slender sucker-mouth catfish that grazes algae film.",
+"care": "Add only to mature planted tanks with algae and biofilm, and supplement with algae wafers and blanched zucchini. Many arrive starved, so quarantine and feed well.",
+"breed": "Rare in home aquaria."
 },
 {
 "id": "common-pleco",
@@ -1516,7 +1698,12 @@ var FH = {
 "diet": "Vegetables, wafers",
 "note": "Sold small but grows to 18 inches or more with heavy waste. Not for typical home tanks.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Native to South America; now invasive in rivers and springs in Florida, Texas, Hawaii and many other places after release.",
+"life": "10 to 20 years",
+"about": "A large, armored sucker-mouth catfish with a sail-like dorsal fin.",
+"care": "Grows to 18 inches or more and produces heavy waste: needs a very large tank. A bristlenose is the better choice for home tanks. Never release one.",
+"breed": "Breeds in burrows in the wild; not bred in home tanks."
 },
 {
 "id": "clown-pleco",
@@ -1543,7 +1730,12 @@ var FH = {
 "diet": "Wood, vegetables, wafers",
 "note": "Small, striped wood-eater; must have driftwood.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "The Orinoco basin in Venezuela and Colombia.",
+"life": "8 to 10 years",
+"about": "A small pleco with tan or orange bands on a dark body.",
+"care": "Eats wood: must have driftwood, plus vegetables. Stays around 4 inches; can be territorial with other wood-eaters.",
+"breed": "Cave spawner; occasionally bred in aquaria."
 },
 {
 "id": "glass-cat",
@@ -1570,7 +1762,12 @@ var FH = {
 "diet": "Small frozen and live foods",
 "note": "See-through and shy; needs a group and calm tankmates.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Slow rivers in Thailand.",
+"life": "7 to 8 years",
+"about": "Completely transparent body showing the skeleton; long whiskers.",
+"care": "Very shy: keep a group of 6 or more in a quiet planted tank with gentle flow and peaceful tankmates. Sensitive to poor water.",
+"breed": "Rarely bred in aquaria."
 },
 {
 "id": "kuhli",
@@ -1597,7 +1794,12 @@ var FH = {
 "diet": "Sinking foods, frozen foods",
 "note": "Eel-like and nocturnal; soft sand and hiding places bring them out.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Streams in Indonesia and Malaysia.",
+"life": "10 years or more",
+"about": "An eel-like loach with orange and dark brown bands.",
+"care": "Active at night. Needs soft sand to burrow, caves and a group to feel safe. Cover filter intakes; they squeeze into small gaps.",
+"breed": "Occasionally spawns in planted tanks; eggs are green."
 },
 {
 "id": "clown-loach",
@@ -1626,7 +1828,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "snailEater"
-]
+],
+"origin": "Rivers of Borneo and Sumatra.",
+"life": "Can live 20 years or more",
+"about": "Bright orange with three thick black bands; sold at 2 to 3 inches.",
+"care": "Grows to around 12 inches over years and needs a group of 5 or more, so a 125-gallon or larger tank in the long run. Prone to ich. Eats snails.",
+"breed": "Not bred in home aquaria; nearly all are wild caught or farm raised with hormones."
 },
 {
 "id": "yoyo-loach",
@@ -1655,7 +1862,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "snailEater"
-]
+],
+"origin": "Rivers of India and Nepal.",
+"life": "10 to 15 years",
+"about": "Silver with dark markings that spell out patterns like Y-O-Y-O.",
+"care": "Playful, busy and noisy (clicks); needs a group, hiding places and a larger tank. Good snail control.",
+"breed": "Not bred in home aquaria."
 },
 {
 "id": "angelfish",
@@ -1685,7 +1897,12 @@ var FH = {
 "flags": [
 "longfin",
 "eatsSmall"
-]
+],
+"origin": "Slow, vegetated waters of the Amazon basin in Brazil, Colombia and Peru.",
+"life": "10 years or more",
+"about": "A tall, disc-shaped cichlid with long fins; many color forms from silver to black and marble.",
+"care": "Needs a tall tank (at least 55 gallons for a group). Eats small fish such as neons as it grows. Avoid fin-nipping tankmates.",
+"breed": "Pairs lay eggs on leaves or slate and guard them. Pairs can become aggressive to tankmates while breeding."
 },
 {
 "id": "bolivian-ram",
@@ -1712,7 +1929,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "A hardy, peaceful dwarf cichlid; easier than the German blue ram.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Rivers in Bolivia and Brazil.",
+"life": "4 to 6 years",
+"about": "Golden-tan dwarf cichlid with red-edged fins and a dark spot on the side.",
+"care": "Hardier than the German blue ram and tolerates a wider range of water. Peaceful in a community.",
+"breed": "Pairs spawn on flat stones and guard fry."
 },
 {
 "id": "gbr",
@@ -1739,7 +1961,12 @@ var FH = {
 "diet": "Omnivore: frozen foods",
 "note": "Beautiful but sensitive; needs warm, soft, very clean water.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Seasonal savanna waters of the Orinoco basin in Venezuela and Colombia.",
+"life": "2 to 3 years",
+"about": "A small, very colorful dwarf cichlid with blue spangles and a black eye bar.",
+"care": "Needs warm water (around 80 to 86°F), soft and clean. Add only to a mature tank. Many store fish are weak; buy from good sources.",
+"breed": "Pairs spawn on flat stones."
 },
 {
 "id": "apisto",
@@ -1766,7 +1993,12 @@ var FH = {
 "diet": "Carnivore: frozen and live foods",
 "note": "Colorful dwarf cichlid; territorial when breeding; caves and leaf litter.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Streams and leaf-litter pools in Peru, Colombia and Brazil.",
+"life": "5 years",
+"about": "Males have tall, comb-like dorsal fins and red-and-orange tails.",
+"care": "Give caves, leaf litter and plants. One male with one or more females. Territorial but rarely a problem with midwater fish.",
+"breed": "Females lay eggs in caves and guard fry; the male defends the territory."
 },
 {
 "id": "krib",
@@ -1793,7 +2025,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Hardy dwarf cichlid; very protective when breeding. Digs a little.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Streams in Nigeria and Cameroon.",
+"life": "5 years",
+"about": "Females have a bright pink-red belly; both sexes have patterned fins.",
+"care": "Hardy. Give caves. Very protective of fry: tankmates may be chased.",
+"breed": "Easy; pairs spawn in caves and herd fry in a cloud."
 },
 {
 "id": "convict",
@@ -1822,7 +2059,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "eatsSmall"
-]
+],
+"origin": "Streams of Central America.",
+"life": "8 to 10 years",
+"about": "Gray-white with black vertical bars; females have orange on the belly.",
+"care": "Tough and aggressive, especially when breeding. Best alone or with large, robust fish.",
+"breed": "Breeds very easily; one of the classic first cichlids to breed."
 },
 {
 "id": "oscar",
@@ -1851,7 +2093,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "eatsSmall"
-]
+],
+"origin": "The Amazon basin.",
+"life": "10 to 15 years or more",
+"about": "Large cichlid with an orange eye spot near the tail; tiger, red and albino forms.",
+"care": "Grows over a foot and is messy; needs 75 gallons or more and strong filtration. Eats any fish that fits in its mouth. Recognizes its keeper.",
+"breed": "Large pairs spawn on flat stones."
 },
 {
 "id": "cherry-barb",
@@ -1878,7 +2125,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "A peaceful barb; males turn deep red.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Shaded streams in Sri Lanka.",
+"life": "5 to 7 years",
+"about": "Males turn deep cherry red; females are tan with a dark stripe.",
+"care": "One of the gentlest barbs; does well in planted community tanks. Groups of 6 or more.",
+"breed": "Scatters eggs in plants."
 },
 {
 "id": "tiger-barb",
@@ -1907,7 +2159,12 @@ var FH = {
 "beginner": true,
 "flags": [
 "nipper"
-]
+],
+"origin": "Streams in Indonesia and Malaysia.",
+"life": "5 to 7 years",
+"about": "Golden with four black vertical bars and red fins; green and albino forms.",
+"care": "Keep 6 or more with fast, short-finned fish. In small groups, fin nipping gets worse.",
+"breed": "Scatters eggs; parents eat them."
 },
 {
 "id": "odessa",
@@ -1934,7 +2191,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Males show a bright red stripe; peaceful in a group.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Central Myanmar.",
+"life": "5 years",
+"about": "Males have a vivid red stripe along the body and black-spotted fins.",
+"care": "Peaceful, active barb for medium community tanks.",
+"breed": "Scatters eggs in plants."
 },
 {
 "id": "rosy-barb",
@@ -1961,7 +2223,12 @@ var FH = {
 "diet": "Omnivore; nibbles soft plants",
 "note": "Hardy, cooler-water barb; active and large in a group.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Northern India, Nepal and Bangladesh.",
+"life": "5 years",
+"about": "Males turn rosy red; females are golden.",
+"care": "Cooler water barb (64 to 77°F). Grows up to 5 inches and is very active, needs space.",
+"breed": "Easy egg scatterer."
 },
 {
 "id": "boesemani",
@@ -1988,7 +2255,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Blue front and orange back; colors develop with age. Needs swimming room.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Lakes of the Bird's Head Peninsula of West Papua, Indonesia.",
+"life": "5 to 8 years",
+"about": "Front half blue, rear half orange; colors develop as males mature.",
+"care": "Needs a long tank and hard, alkaline water. Active and peaceful.",
+"breed": "Lays eggs on fine plants or a spawning mop over several days."
 },
 {
 "id": "praecox",
@@ -2015,7 +2287,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Small rainbowfish with red fins; lively schooling.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Rivers of West Papua, Indonesia.",
+"life": "5 years",
+"about": "Blue-silver with red fins in males and yellow-orange in females.",
+"care": "Smaller rainbowfish that suits planted community tanks.",
+"breed": "Lays eggs on fine plants or a spawning mop."
 },
 {
 "id": "hatchet",
@@ -2044,7 +2321,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "jumper"
-]
+],
+"origin": "Rivers in the Amazon basin.",
+"life": "5 years",
+"about": "Deep keel-shaped chest; lives at the very surface.",
+"care": "Keep a group under a tight lid: they jump. Feed floating foods and small insects.",
+"breed": "Rarely bred in aquaria."
 },
 {
 "id": "pea-puffer",
@@ -2074,7 +2356,12 @@ var FH = {
 "flags": [
 "nipper",
 "snailEater"
-]
+],
+"origin": "Rivers and lakes of Kerala and Karnataka in southwest India.",
+"life": "4 to 5 years",
+"about": "A tiny puffer with green-yellow body and dark spots.",
+"care": "Best in a species tank; nips fins and eats shrimp and snails. Needs live or frozen foods and snails to keep teeth worn down.",
+"breed": "Possible at home; males have a dark belly stripe."
 },
 {
 "id": "paradise",
@@ -2103,7 +2390,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "solitaryMale"
-]
+],
+"origin": "Paddies and ponds in China, Taiwan, Korea and Vietnam.",
+"life": "8 to 10 years",
+"about": "Bands of red and blue with long fins in males.",
+"care": "Hardy and tolerant of unheated rooms. Males fight each other and may bully small fish.",
+"breed": "Bubble nest builder."
 },
 {
 "id": "fancy-goldfish",
@@ -2132,7 +2424,16 @@ var FH = {
 "beginner": true,
 "flags": [
 "longfin"
-]
+],
+"origin": "Bred in China from wild carp over a thousand years; no wild population.",
+"life": "10 to 15 years",
+"photo": {
+"wiki": "Fancy goldfish",
+"inat": "Carassius auratus"
+},
+"about": "Round-bodied goldfish with doubled tails; forms include oranda, ryukin and fantail.",
+"care": "Coldwater fish with heavy waste. Needs at least 30 gallons for one, strong filtration and frequent water changes. Not with tropical fish.",
+"breed": "Spawns in spring; males get white spots on gill covers."
 },
 {
 "id": "common-goldfish",
@@ -2159,7 +2460,16 @@ var FH = {
 "diet": "Omnivore",
 "note": "Grows to a foot or more and lives for decades; really a pond fish.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Domesticated in China; feral populations live in many countries, where they are invasive.",
+"life": "15 to 25 years or more",
+"photo": {
+"wiki": "Common goldfish",
+"inat": "Carassius auratus"
+},
+"about": "A long, single-tailed goldfish; comet goldfish have long tails.",
+"care": "Grows to a foot or more; really a pond fish. Never release one.",
+"breed": "Spawns in ponds in spring."
 },
 {
 "id": "cherry-shrimp",
@@ -2186,7 +2496,12 @@ var FH = {
 "diet": "Biofilm, algae, shrimp foods",
 "note": "Hardy, colorful and they breed readily in planted tanks. See The Shrimp Shelf.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Wild Neocaridina davidi live in streams of China, Taiwan, Korea and Vietnam; the red cherry form was bred in Taiwan.",
+"life": "1 to 2 years",
+"about": "Small shrimp about an inch and a half long; bred in red, yellow, blue, orange and many other colors.",
+"care": "Hardy; needs mature, planted water and stable parameters. Extremely sensitive to copper. For everything shrimp, see The Shrimp Shelf.",
+"breed": "Females carry eggs under the tail; babies hatch fully formed. Breeds readily in planted tanks."
 },
 {
 "id": "amano",
@@ -2213,7 +2528,12 @@ var FH = {
 "diet": "Algae, leftovers",
 "note": "The algae-eating champion; does not breed in freshwater.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Streams in Japan and Taiwan.",
+"life": "2 to 3 years",
+"about": "Clear gray to greenish shrimp with dotted lines along the side; about 2 inches.",
+"care": "The best algae-eating shrimp. Escapes through small gaps, so keep a lid. Bold with fish.",
+"breed": "Larvae need brackish water; not bred in freshwater tanks."
 },
 {
 "id": "ghost-shrimp",
@@ -2240,7 +2560,16 @@ var FH = {
 "diet": "Scavenger",
 "note": "Cheap, clear scavengers; often sold as feeders, so quality varies.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Fresh and brackish waters of the southeastern United States.",
+"life": "About 1 year",
+"photo": {
+"wiki": "Palaemonetes paludosus",
+"inat": "Palaemonetes paludosus"
+},
+"about": "Transparent body; you can watch food move through the gut.",
+"care": "Cheap scavengers, often sold as feeders, so quality varies. Larger ones can catch tiny fry.",
+"breed": "Larvae are tiny and hard to raise."
 },
 {
 "id": "nerite",
@@ -2267,7 +2596,16 @@ var FH = {
 "diet": "Algae, biofilm",
 "note": "Excellent algae eater that cannot breed in freshwater (it may leave small white eggs on wood). Needs hard enough water for its shell.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Coastal rivers and estuaries of East Africa and the Indo-Pacific.",
+"life": "1 to 2 years",
+"photo": {
+"wiki": "Neritina natalensis",
+"inat": "Neritina natalensis"
+},
+"about": "Hard, thick shells patterned with stripes, zebra bands, dots or horns depending on species.",
+"care": "Excellent algae eaters that do not overrun a tank. Need hard enough water (GH and KH) for shell growth. Can climb out; keep a lid. Acclimate slowly.",
+"breed": "Lays small white eggs on hard surfaces, but larvae need brackish or salt water, so they do not hatch in freshwater."
 },
 {
 "id": "mystery-snail",
@@ -2294,7 +2632,12 @@ var FH = {
 "diet": "Algae, leftovers, vegetables",
 "note": "Large and peaceful; lays egg clutches above the waterline.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "Freshwater in South America.",
+"life": "1 to 2 years",
+"about": "Large, round shell in gold, blue, ivory, purple and other colors; a long siphon tube for breathing air.",
+"care": "Peaceful scavenger. Feed blanched vegetables or wafers, and make sure there is calcium. Keep a gap at the top for breathing and laying.",
+"breed": "Lays pink egg clutches above the waterline; remove them if you do not want babies."
 },
 {
 "id": "ramshorn",
@@ -2321,7 +2664,16 @@ var FH = {
 "diet": "Leftovers, algae",
 "note": "Harmless cleaner that breeds quickly when there is excess food.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "North America; widely kept and spread.",
+"life": "About 1 year",
+"photo": {
+"wiki": "Planorbella duryi",
+"inat": "Planorbella duryi"
+},
+"about": "Flat, coiled shell; red, pink and blue color forms.",
+"care": "A harmless cleaner that eats leftovers and soft algae. A population boom means too much food.",
+"breed": "Lays clear jelly egg patches; breeds readily."
 },
 {
 "id": "mts",
@@ -2348,7 +2700,12 @@ var FH = {
 "diet": "Leftovers",
 "note": "Burrows and turns over the substrate; breeds steadily.",
 "beginner": true,
-"flags": []
+"flags": [],
+"origin": "North Africa to Southeast Asia; introduced widely.",
+"life": "1 to 2 years",
+"about": "Tall, cone-shaped shell; spends the day buried in substrate.",
+"care": "Stirs the substrate, preventing gas pockets in sand. Breeds steadily; numbers follow food supply.",
+"breed": "Livebearing snail; can reproduce without a mate."
 },
 {
 "id": "assassin",
@@ -2377,7 +2734,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "snailEater"
-]
+],
+"origin": "Southeast Asia.",
+"life": "About 2 years",
+"about": "Yellow and brown striped cone-shaped shell.",
+"care": "Controls pest snails. Also eats nerites and mystery snails, so keep them apart.",
+"breed": "Slow breeding; lays single eggs."
 },
 {
 "id": "cpo",
@@ -2404,7 +2766,12 @@ var FH = {
 "diet": "Omnivore",
 "note": "Bright orange and small, but will snip plants and catch shrimp and sleepy fish.",
 "beginner": false,
-"flags": []
+"flags": [],
+"origin": "Lake Pátzcuaro, Mexico (critically endangered in the wild).",
+"life": "1 to 2 years",
+"about": "A small, bright orange crayfish about an inch and a half long.",
+"care": "Will snip plants and catch shrimp and sleeping fish. Give caves and hiding places, especially for molting.",
+"breed": "Females carry eggs under the tail; babies hatch as tiny crayfish."
 },
 {
 "id": "adf",
@@ -2433,7 +2800,12 @@ var FH = {
 "beginner": false,
 "flags": [
 "jumper"
-]
+],
+"origin": "Shallow ponds and streams in Central Africa.",
+"life": "5 years or more",
+"about": "A small, fully aquatic frog with webbed hind feet; floats at the surface with legs spread.",
+"care": "Slow eaters: target-feed frozen foods with tongs so fish do not steal it. Needs a lid. Do not confuse with African clawed frogs, which have claws and grow much larger.",
+"breed": "Males hum at night and develop small glands behind the front legs."
 }
 ],
 "plants": [
@@ -2453,7 +2825,11 @@ var FH = {
 84
 ],
 "note": "Round floating leaves with long dangling roots that shelter fry and shrimp. Soaks up nitrate fast and shades algae. Keep the tops dry and thin it regularly.",
-"warn": "Restricted in some states (for example California); check local rules and never release it."
+"warn": "Restricted in some states (for example California); check local rules and never release it.",
+"origin": "Fresh water in Central and South America; naturalized in parts of California and elsewhere, where it is regulated.",
+"about": "Round, glossy, spongy leaves float flat on the surface; long feathery roots hang below. Older plants send up taller leaves and spread by runners.",
+"care": "Keep the tops dry: strong splashing or condensation dripping from a tight lid rots the leaves. Calm surface, bright light and some iron keep it green. Thin it weekly so lower plants still get light. It can strip nitrate fast and starve other plants of nutrients in a lean tank.",
+"prop": "Spreads by runners on its own; snip daughter plants off to share or sell."
 },
 {
 "id": "salvinia",
@@ -2471,7 +2847,11 @@ var FH = {
 82
 ],
 "note": "Small fuzzy floating fern; covers the surface quickly.",
-"warn": "Regulated in several states; giant salvinia (Salvinia molesta) is a federal noxious weed."
+"warn": "Regulated in several states; giant salvinia (Salvinia molesta) is a federal noxious weed.",
+"origin": "Native from the southern United States to South America.",
+"about": "Small floating fern; leaves covered in water-repelling hairs that make water bead up.",
+"care": "Grows fast on calm water. Thin regularly. Same care as frogbit.",
+"prop": "Breaks apart into new plants."
 },
 {
 "id": "rrf",
@@ -2489,7 +2869,11 @@ var FH = {
 84
 ],
 "note": "Leaves and roots turn red with good light and some iron.",
-"warn": ""
+"warn": "",
+"origin": "South America, in the Amazon basin.",
+"about": "Small round floating leaves that turn red under strong light, with red roots.",
+"care": "Needs good light and some iron to color up; turns green when light is low. Keep leaves dry and the surface calm.",
+"prop": "Spreads quickly by side shoots."
 },
 {
 "id": "duckweed",
@@ -2507,7 +2891,11 @@ var FH = {
 86
 ],
 "note": "Extremely fast and hard to get rid of once in a tank; great nutrient sponge, loved by goldfish as food.",
-"warn": ""
+"warn": "",
+"origin": "Worldwide in calm fresh water.",
+"about": "Tiny floating leaves, each with a single root.",
+"care": "Grows explosively and is nearly impossible to remove once it is in a tank; skim often. A good food for goldfish.",
+"prop": "Divides constantly."
 },
 {
 "id": "water-lettuce",
@@ -2525,7 +2913,11 @@ var FH = {
 84
 ],
 "note": "Large rosettes with big roots; best in open-top tanks.",
-"warn": "Prohibited or restricted in several states; check before buying."
+"warn": "Prohibited or restricted in several states; check before buying.",
+"origin": "Tropical and subtropical regions worldwide; invasive in many US waterways.",
+"about": "Velvety rosettes of ridged leaves with large, bushy roots.",
+"care": "Needs an open-top tank with good light and humidity. Check whether your state restricts it.",
+"prop": "Spreads by runners."
 },
 {
 "id": "water-sprite",
@@ -2543,7 +2935,11 @@ var FH = {
 82
 ],
 "note": "Lacy fern that can be planted or left floating; grows new plants from its leaves.",
-"warn": ""
+"warn": "",
+"origin": "Tropical Asia, Africa and the Americas.",
+"about": "A fern with lacy, finely divided leaves; floating leaves are broader.",
+"care": "Fast and adaptable: plant it or float it. Great for new tanks.",
+"prop": "Baby plants grow on the leaves; detach and replant."
 },
 {
 "id": "java-fern",
@@ -2561,7 +2957,18 @@ var FH = {
 82
 ],
 "note": "Tie or glue to wood or rock; never bury the rhizome. Most fish leave it alone.",
-"warn": ""
+"warn": "",
+"origin": "Streams and waterfalls in Southeast Asia.",
+"photo": {
+"wiki": "Microsorum pteropus",
+"inat": "Leptochilus pteropus",
+"alt": [
+"Microsorum pteropus"
+]
+},
+"about": "Tough, dark green, leathery leaves growing from a creeping rhizome. Varieties include narrow, needle and Windelov (with fringed tips).",
+"care": "Attach to wood or rock. Low light is fine. Brown spots on older leaves are often baby plants forming.",
+"prop": "Cut the rhizome into pieces or detach the baby plants that grow on old leaves."
 },
 {
 "id": "anubias",
@@ -2579,7 +2986,11 @@ var FH = {
 82
 ],
 "note": "Nearly indestructible. Attach the rhizome to hardscape; keep it out of strong light or algae spots its leaves.",
-"warn": ""
+"warn": "",
+"origin": "Riverbanks and streams of West Africa.",
+"about": "Thick, dark green, waxy leaves on a creeping rhizome.",
+"care": "Attach to wood or rock. Shade it from strong light, or algae grows on the leaves.",
+"prop": "Cut the rhizome with a few leaves on each piece."
 },
 {
 "id": "buce",
@@ -2597,7 +3008,11 @@ var FH = {
 82
 ],
 "note": "Small, often shimmering leaves; attach like Anubias.",
-"warn": ""
+"warn": "",
+"origin": "Streams on Borneo; many forms are collected from single locations.",
+"about": "Small leaves, often with blue or purple sheen or speckling.",
+"care": "Like Anubias: attach to hardscape, low light, slow growth.",
+"prop": "Divide the rhizome."
 },
 {
 "id": "java-moss",
@@ -2615,7 +3030,11 @@ var FH = {
 82
 ],
 "note": "Grows on anything; perfect cover for baby shrimp and fry. Trim to keep it neat.",
-"warn": ""
+"warn": "",
+"origin": "Southeast Asia.",
+"about": "Fine, irregularly branching green moss.",
+"care": "Attach to wood or rock with thread or glue, or use loose. Trim to keep neat; shelter for baby shrimp and fry.",
+"prop": "Any piece grows into new moss."
 },
 {
 "id": "christmas-moss",
@@ -2633,7 +3052,11 @@ var FH = {
 82
 ],
 "note": "Neater, triangular fronds than Java moss.",
-"warn": ""
+"warn": "",
+"origin": "Asia.",
+"about": "Neat, triangular fronds that look like little fir trees.",
+"care": "Grows more slowly than Java moss; benefits from CO2 and good flow.",
+"prop": "Divide pieces and attach."
 },
 {
 "id": "marimo",
@@ -2651,7 +3074,11 @@ var FH = {
 77
 ],
 "note": "A slow green alga that forms balls; likes cool water. Roll it now and then.",
-"warn": "Inspect for zebra mussels; follow US Fish and Wildlife Service guidance."
+"warn": "Inspect for zebra mussels; follow US Fish and Wildlife Service guidance.",
+"origin": "Cold lakes in Japan, Iceland, Scotland and elsewhere.",
+"about": "A slow-growing green alga that forms dense velvety balls.",
+"care": "Likes cool water and lower light. Roll it occasionally to keep it round. Inspect new balls for zebra mussels.",
+"prop": "Split a large ball carefully and roll the pieces."
 },
 {
 "id": "crypt-wendtii",
@@ -2669,7 +3096,11 @@ var FH = {
 82
 ],
 "note": "Hardy root feeder in green, brown and red forms. Often melts after planting, then regrows.",
-"warn": ""
+"warn": "",
+"origin": "Streams in Sri Lanka.",
+"about": "Rosettes of wavy-edged leaves in green, brown, bronze or red forms.",
+"care": "Root feeder: use root tabs in gravel or sand. Melts back after moving, then regrows.",
+"prop": "Spreads by runners; separate young plants."
 },
 {
 "id": "crypt-parva",
@@ -2687,7 +3118,11 @@ var FH = {
 82
 ],
 "note": "The smallest crypt; a slow foreground carpet.",
-"warn": ""
+"warn": "",
+"origin": "Sri Lanka.",
+"about": "The smallest Cryptocoryne, with narrow grass-like leaves.",
+"care": "Very slow; plant many small pieces to form a carpet. Root tabs help.",
+"prop": "Runners."
 },
 {
 "id": "amazon-sword",
@@ -2705,7 +3140,15 @@ var FH = {
 82
 ],
 "note": "Large centerpiece plant; a heavy root feeder that needs root tabs in gravel or sand.",
-"warn": ""
+"warn": "",
+"origin": "Tropical South America.",
+"photo": {
+"wiki": "Echinodorus grisebachii",
+"inat": "Echinodorus grisebachii"
+},
+"about": "Large rosette of long sword-shaped leaves.",
+"care": "Heavy root feeder: root tabs are essential in gravel or sand. Needs space.",
+"prop": "Grows new plantlets on flower stalks."
 },
 {
 "id": "vallisneria",
@@ -2723,7 +3166,11 @@ var FH = {
 82
 ],
 "note": "Ribbon leaves that spread by runners. Sensitive to liquid carbon products.",
-"warn": ""
+"warn": "",
+"origin": "Fresh water in warm regions worldwide; V. americana is native to North America.",
+"about": "Long, flat, ribbon-like leaves that grow to the surface and trail along it. Corkscrew and giant forms exist.",
+"care": "Plant in the back or along the sides, with the crown just above the substrate. A strong root feeder, so add root tabs in gravel or sand. Liquid carbon products melt it.",
+"prop": "Sends out runners with new plants every few inches; cut and replant them or let them form a curtain."
 },
 {
 "id": "dwarf-sag",
@@ -2741,7 +3188,11 @@ var FH = {
 82
 ],
 "note": "Grass-like foreground plant that spreads by runners; an easy alternative to hairgrass.",
-"warn": ""
+"warn": "",
+"origin": "Fresh and brackish waters along the Atlantic coast of the Americas.",
+"about": "Short, stiff, grass-like bright green leaves, 2 to 6 inches tall depending on light.",
+"care": "An easy, low-tech foreground grass. Brighter light keeps it short; root tabs speed spreading.",
+"prop": "Spreads by runners; separate young plants and space them an inch or two apart."
 },
 {
 "id": "aponogeton",
@@ -2759,7 +3210,11 @@ var FH = {
 82
 ],
 "note": "Grows from a bulb with long wavy leaves; may rest for a few months, then regrow.",
-"warn": ""
+"warn": "",
+"origin": "Sri Lanka.",
+"about": "Long, wavy-edged translucent green leaves growing from a round bulb; sends up white flower spikes.",
+"care": "Rest the bulb half buried with the growing tip up. It may rest for a few months after a strong growing season; leave the bulb in place and growth returns.",
+"prop": "Flowers can set seed in aquaria if pollinated with a soft brush."
 },
 {
 "id": "tiger-lotus",
@@ -2777,7 +3232,18 @@ var FH = {
 82
 ],
 "note": "Bold red leaves; trim floating pads to keep it bushy underwater.",
-"warn": ""
+"warn": "",
+"origin": "West Africa.",
+"photo": {
+"wiki": "Nymphaea zenkeri",
+"inat": "Nymphaea zenkeri",
+"alt": [
+"Nymphaea lotus"
+]
+},
+"about": "Broad, arrow-shaped red leaves with darker blotches; mature plants send up lily pads.",
+"care": "A bold centerpiece. Trim floating pads at the base to keep growth underwater and bushy. Root tabs near the bulb help.",
+"prop": "Grows daughter plants from runners near the bulb."
 },
 {
 "id": "banana",
@@ -2795,7 +3261,11 @@ var FH = {
 82
 ],
 "note": "Banana-shaped roots on the surface; sends up lily pads.",
-"warn": ""
+"warn": "",
+"origin": "Southeastern United States.",
+"about": "Small, round, lily-pad leaves above a cluster of swollen, banana-shaped storage roots.",
+"care": "Rest the bananas on the substrate rather than burying them. Leaves reach for the surface; trim to keep low.",
+"prop": "New plants form at the base of leaves."
 },
 {
 "id": "hornwort",
@@ -2813,7 +3283,11 @@ var FH = {
 86
 ],
 "note": "Rootless; float it or tuck it in. A fast nutrient sponge, though it sheds needles when moved.",
-"warn": ""
+"warn": "",
+"origin": "Still and slow water on every continent but Antarctica.",
+"about": "Rootless stems with whorls of stiff, forked, needle-like leaves.",
+"care": "Float it or tuck the ends into the substrate. A fast nutrient sponge that helps new tanks; sheds needles when moved or when conditions change.",
+"prop": "Every cut piece keeps growing."
 },
 {
 "id": "anacharis",
@@ -2831,7 +3305,11 @@ var FH = {
 77
 ],
 "note": "Fast and good for cooler tanks and goldfish; struggles in very warm water.",
-"warn": "Restricted in several states; never release it."
+"warn": "Restricted in several states; never release it.",
+"origin": "South America; invasive in many US states.",
+"about": "Bright green stems with whorls of small strap-shaped leaves.",
+"care": "Grows best in cooler water and suits goldfish tanks. Struggles above about 77°F. Check state rules; never release or dump it.",
+"prop": "Cut stems keep growing."
 },
 {
 "id": "wisteria",
@@ -2849,7 +3327,11 @@ var FH = {
 82
 ],
 "note": "Lacy leaves; very forgiving, fast background filler.",
-"warn": ""
+"warn": "",
+"origin": "India, Bangladesh and Southeast Asia.",
+"about": "Lacy, deeply cut leaves underwater; rounder, toothed leaves when grown out of water.",
+"care": "One of the easiest fast growers. Trim tops and replant them; plant cut stems separately.",
+"prop": "Stem cuttings; also forms plantlets on detached leaves."
 },
 {
 "id": "hygro-poly",
@@ -2867,7 +3349,11 @@ var FH = {
 82
 ],
 "note": "Very easy stem plant.",
-"warn": "On the US Federal Noxious Weed List; illegal to buy, sell or move in the United States."
+"warn": "On the US Federal Noxious Weed List; illegal to buy, sell or move in the United States.",
+"origin": "Southern Asia; invasive in Florida and Texas waterways.",
+"about": "Small oval leaves in pairs on fast-growing stems.",
+"care": "On the US Federal Noxious Weed List: illegal to buy, sell or move in the United States. Listed so you can recognize and avoid it.",
+"prop": "Grows from any piece, which is why it spreads in the wild."
 },
 {
 "id": "bacopa",
@@ -2885,7 +3371,11 @@ var FH = {
 82
 ],
 "note": "Upright stems with thick leaves; turns copper near the light.",
-"warn": ""
+"warn": "",
+"origin": "Southeastern United States.",
+"about": "Upright stems with thick, rounded leaves; smells like lemon when crushed. Turns copper near strong light.",
+"care": "A slow, steady grower that rarely needs trimming. Liquid fertilizer and root tabs both help.",
+"prop": "Stem cuttings."
 },
 {
 "id": "ludwigia-repens",
@@ -2903,7 +3393,11 @@ var FH = {
 82
 ],
 "note": "Easy red stem plant; reddest under strong light.",
-"warn": ""
+"warn": "",
+"origin": "Southern United States, Mexico and the Caribbean.",
+"about": "Rounded leaves, green on top and red underneath, on upright stems.",
+"care": "Easy; reddest under good light with some iron. Trim and replant tops.",
+"prop": "Stem cuttings."
 },
 {
 "id": "rotala",
@@ -2921,7 +3415,11 @@ var FH = {
 82
 ],
 "note": "Fine leaves with pink tips under good light; trims into bushes.",
-"warn": ""
+"warn": "",
+"origin": "Southeast Asia.",
+"about": "Small, rounded or narrow leaves on bushy stems; tips turn pink or red under good light.",
+"care": "Trim often to make bushes. CO2 and iron intensify color; it still grows without them.",
+"prop": "Stem cuttings; also creeps along the substrate."
 },
 {
 "id": "cabomba",
@@ -2939,7 +3437,11 @@ var FH = {
 80
 ],
 "note": "Feathery and beautiful, but falls apart in low light.",
-"warn": "Restricted in some states."
+"warn": "Restricted in some states.",
+"origin": "North and South America.",
+"about": "Bright green, fan-shaped, feathery leaves on long stems.",
+"care": "Needs strong light and stable conditions; falls apart in low light. Restricted in some states.",
+"prop": "Stem cuttings."
 },
 {
 "id": "ambulia",
@@ -2957,7 +3459,11 @@ var FH = {
 82
 ],
 "note": "Feathery stem plant.",
-"warn": "On the US Federal Noxious Weed List; illegal to buy, sell or move in the United States."
+"warn": "On the US Federal Noxious Weed List; illegal to buy, sell or move in the United States.",
+"origin": "Southeast Asia; invasive in Florida.",
+"about": "Feathery, whorled bright green leaves on fast stems.",
+"care": "On the US Federal Noxious Weed List: illegal to buy, sell or move in the United States. Listed so you can recognize and avoid it.",
+"prop": "Grows from any piece."
 },
 {
 "id": "ar-mini",
@@ -2975,7 +3481,11 @@ var FH = {
 82
 ],
 "note": "Compact deep red bush; needs strong light, CO2 and iron.",
-"warn": ""
+"warn": "",
+"origin": "South America.",
+"about": "Compact, deep red leaves on short stems; one of the reddest aquarium plants.",
+"care": "Needs strong light, CO2 and iron. Grows slowly and stays compact.",
+"prop": "Stem cuttings."
 },
 {
 "id": "super-red",
@@ -2993,7 +3503,11 @@ var FH = {
 82
 ],
 "note": "Very red under strong light; turns green in low light.",
-"warn": ""
+"warn": "",
+"origin": "Ludwigia palustris is native to North America, Europe and Africa; super red is a selected aquarium form.",
+"about": "Small, rounded, deep red leaves.",
+"care": "Strong light keeps it red; it fades to green in low light. Iron helps.",
+"prop": "Stem cuttings."
 },
 {
 "id": "monte-carlo",
@@ -3011,7 +3525,11 @@ var FH = {
 82
 ],
 "note": "Bright green carpet; easier than most carpets, best with CO2 and a soft substrate.",
-"warn": ""
+"warn": "",
+"origin": "Argentina.",
+"about": "Small, round, bright green leaves forming a dense low carpet.",
+"care": "Plant small clumps in a soft substrate. Easier than most carpets but still best with CO2.",
+"prop": "Spreads by runners; split and replant clumps."
 },
 {
 "id": "hairgrass",
@@ -3029,7 +3547,11 @@ var FH = {
 82
 ],
 "note": "Grassy carpet that spreads by runners; plant tiny clumps.",
-"warn": ""
+"warn": "",
+"origin": "North America, Europe and Asia.",
+"about": "Fine, grass-like blades forming a lawn.",
+"care": "Plant tiny clumps a half inch apart. Spreads faster with CO2 and good light.",
+"prop": "Runners."
 },
 {
 "id": "marsilea",
@@ -3047,7 +3569,11 @@ var FH = {
 82
 ],
 "note": "One of the few carpets that grows without CO2, slowly.",
-"warn": ""
+"warn": "",
+"origin": "Australia.",
+"about": "Underwater: single round leaves forming a low carpet. Grown out of water: four-leaf clovers.",
+"care": "One of the few carpeting plants that grows without CO2, though slowly.",
+"prop": "Runners."
 },
 {
 "id": "staurogyne",
@@ -3065,7 +3591,11 @@ var FH = {
 82
 ],
 "note": "Low bushy foreground plant; forgiving for a carpeting plant.",
-"warn": ""
+"warn": "",
+"origin": "Brazil.",
+"about": "Low, bushy plant with small, dark green leaves.",
+"care": "A forgiving foreground plant for medium light. Trim tops to keep compact.",
+"prop": "Stem cuttings."
 },
 {
 "id": "glosso",
@@ -3083,7 +3613,145 @@ var FH = {
 79
 ],
 "note": "Tiny leaves that carpet fast with strong light and CO2; grows upward without them.",
-"warn": ""
+"warn": "",
+"origin": "Australia and New Zealand.",
+"about": "Tiny paired bright green leaves on creeping stems.",
+"care": "Needs strong light and CO2 to stay low; without them it grows upward.",
+"prop": "Runners."
+}
+],
+"critters": [
+{
+"id": "hydra",
+"name": "Hydra",
+"sci": "Hydra",
+"kind": "animal",
+"verdict": "harmful",
+"size": "Up to about 1/2 inch with tentacles out",
+"what": "Tiny white, green or brown tubes stuck to the glass, each with a crown of thin tentacles. They shrink to a dot when disturbed.",
+"why": "They arrive on plants and multiply when there is plenty of food, especially baby brine shrimp and leftover food.",
+"todo": "Feed less and remove leftovers. They sting and eat baby shrimp and fry, so in a shrimp or breeding tank, treat with a fenbendazole-based dewormer (shrimp-safe at correct doses; snails may die). Remove fish if the label requires.",
+"mlg": "Hydra"
+},
+{
+"id": "planaria",
+"name": "Planaria (flatworms)",
+"sci": "Girardia tigrina",
+"kind": "animal",
+"verdict": "harmful",
+"size": "About 1/4 to 1/2 inch",
+"what": "Flat, gliding worms with a triangular, arrow-shaped head and two eye spots.",
+"why": "Overfeeding. They hide in the substrate and come out to feed at night.",
+"todo": "Feed less; use a flatworm trap. In shrimp tanks, fenbendazole-based treatments work. They prey on shrimp eggs and weak shrimp.",
+"mlg": "Planaria"
+},
+{
+"id": "detritus-worms",
+"name": "Detritus worms",
+"sci": "Naididae",
+"kind": "animal",
+"verdict": "harmless",
+"size": "Under 1/2 inch",
+"what": "Thin, white, wiggling worms in the substrate and water column.",
+"why": "Too much waste in the substrate.",
+"todo": "Vacuum the substrate and feed less. They are harmless and eat waste. A sudden swarm in the water column often means poor water: test and do a water change.",
+"mlg": "Annelid"
+},
+{
+"id": "ostracods",
+"name": "Seed shrimp (ostracods)",
+"sci": "Ostracoda",
+"kind": "animal",
+"verdict": "harmless",
+"size": "About 1/16 inch",
+"what": "Tiny round, seed-shaped creatures scooting over surfaces.",
+"why": "Arrive on plants; boom with extra food.",
+"todo": "Harmless; many fish and some shrimp eat them. Numbers drop when food drops.",
+"mlg": "Ostracod"
+},
+{
+"id": "copepods",
+"name": "Copepods",
+"sci": "Copepoda",
+"kind": "animal",
+"verdict": "helpful",
+"size": "About 1/16 inch",
+"what": "Tiny teardrop-shaped creatures that jerk through the water; females carry egg sacs.",
+"why": "Arrive on plants; good live food.",
+"todo": "Leave them; they are excellent live food for small fish and fry.",
+"mlg": "Copepod"
+},
+{
+"id": "bladder-snail",
+"name": "Bladder snail",
+"sci": "Physella acuta",
+"kind": "animal",
+"verdict": "harmless",
+"size": "About 1/2 inch",
+"what": "Small, thin, glossy shell coiled to the left (hold it point up and the opening is on the left). Moves fast for a snail.",
+"why": "Arrive on plants; boom with extra food.",
+"todo": "Feed less; remove extras with a lettuce trap. Assassin snails and some loaches eat them. They do no harm to plants or fish.",
+"mlg": ""
+},
+{
+"id": "leech",
+"name": "Leeches",
+"sci": "Hirudinea",
+"kind": "animal",
+"verdict": "harmful",
+"size": "Varies",
+"what": "Flat, segmented worms with suckers at both ends that move like an inchworm. Most aquarium hitchhikers are small snail-eating species.",
+"why": "Arrive on wild-collected plants.",
+"todo": "Remove by hand with tweezers. Inspect wild-collected plants. Fish-feeding leeches are rare in tanks but possible from wild sources.",
+"mlg": ""
+},
+{
+"id": "diatoms",
+"name": "Brown diatoms",
+"sci": "Diatom",
+"kind": "algae",
+"verdict": "harmless",
+"size": "Microscopic",
+"what": "Brown dust on glass, plants and substrate that wipes off easily.",
+"why": "Common in new tanks; silicates in water.",
+"todo": "Usually fades in a few weeks; otocinclus and nerite snails eat it.",
+"mlg": "Diatom"
+},
+{
+"id": "cyano",
+"name": "Blue-green algae (cyanobacteria)",
+"sci": "Cyanobacteria",
+"kind": "algae",
+"verdict": "harmful",
+"size": "Sheets",
+"what": "Slimy blue-green or dark green sheets that peel off in mats, with an earthy smell. Technically bacteria, not algae.",
+"why": "Low flow, dirty substrate, very low nitrate.",
+"todo": "Siphon out; vacuum; improve flow; make sure nitrate is not zero; 3 to 4 day blackout.",
+"mlg": "Cyanobacteria"
+},
+{
+"id": "hair-algae",
+"name": "Hair algae",
+"sci": "Cladophora",
+"kind": "algae",
+"verdict": "pest",
+"size": "Strands",
+"what": "Long green threads on plants, wood and decor.",
+"why": "Light too strong or too long for the plants, and unbalanced nutrients.",
+"todo": "Twirl it out with a toothbrush; shorten the light period; balance fertilizer; Amano shrimp eat it.",
+"mlg": ""
+},
+{
+"id": "green-water",
+"name": "Green water",
+"sci": "Chlorella",
+"kind": "algae",
+"verdict": "pest",
+"size": "Microscopic",
+"what": "The whole tank turns pea-soup green from free-floating algae.",
+"why": "Too much light plus excess nutrients.",
+"todo": "UV sterilizer; 3 to 4 day blackout; floating plants; block sunlight.",
+"mlg": ""
 }
 ],
 "gear": [
@@ -3621,9 +4289,289 @@ var FH = {
 ]
 ]
 };
-FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v1' };
+FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v2', gallery: 'fh.gallery.v1', picks: 'fh.photopicks.v1' };
 // To earn Amazon Associates commission on Gear links, set your tracking ID here (for example 'yourtag-20'). Leave blank for plain links.
 var AMAZON_TAG = '';
+</script>
+<script data-file="js/photos.js">
+// ═══ Photos (family standard, ported from Edible Wild Plants 1.x) ═══
+// Order: your pick or a baked pick, a hand-chosen Commons file (photo.file), the Wikipedia lead image, a Commons file search,
+// then the exact iNaturalist taxon. Free licenses only, always credited. A photo is used only when the page, file or taxon matches the item's name.
+var FH_PHOTO_BLOCK = [];   // Commons file names never to show
+try { localStorage.removeItem('fh.photos.v1'); } catch (e) { /* ignore */ }
+var fhPhotoCache = (function () { try { return JSON.parse(localStorage.getItem(FH.store.photos) || '{}') || {}; } catch (e) { return {}; } })();
+var fhPhotoPending = {}, fhPhotoLog = {};
+function ITEM(id) { var all = FH.fish.concat(FH.plants, FH.critters); for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return null; }
+function itemKind(p) { return FH.fish.indexOf(p) >= 0 ? 'animal' : FH.plants.indexOf(p) >= 0 ? 'plant' : 'hitchhiker'; }
+function itemHref(p) { var k = itemKind(p); return k === 'animal' ? '#/fish/db/' + p.id : k === 'plant' ? '#/plants/db/' + p.id : '#/critters/' + p.id; }
+function stripTags(h) { var d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+function normName(s) { return String(s).toLowerCase().replace(/[^a-z]+/g, ' ').trim(); }
+function baseSci(p) { return String(p.sci).replace(/\(.*?\)/g, '').split('/')[0].replace(/\bvar\..*$/, '').replace(/\bsp\.?$/, '').replace(/\s+/g, ' ').trim(); }
+var FH_Q = { n: 0, max: 3, wait: [], inatAt: 0, wmAt: 0 };
+var GONE = { gone: true }, NETERR = { net: true };
+function fhQNext() { while (FH_Q.n < FH_Q.max && FH_Q.wait.length) { FH_Q.n++; FH_Q.wait.shift()(); } }
+function fhFetch(url, isInat, tries, opt) {
+  tries = tries || 0; opt = opt || {};
+  return new Promise(function (res) { if (opt.front) FH_Q.wait.unshift(res); else FH_Q.wait.push(res); fhQNext(); }).then(function () {
+    if (opt.keep && !opt.keep()) throw GONE;   // the page that wanted this is gone: skip it
+    var wm = /wikimedia\.org|wikipedia\.org/.test(url), gap = isInat ? Math.max(0, FH_Q.inatAt + 1100 - Date.now()) : wm ? Math.max(0, FH_Q.wmAt + 260 - Date.now()) : 0;
+    if (isInat) FH_Q.inatAt = Date.now() + gap; else if (wm) FH_Q.wmAt = Date.now() + gap;
+    return new Promise(function (r) { setTimeout(r, gap); }).then(function () { return fetch(url); });
+  }).then(function (r) {
+    FH_Q.n--; fhQNext();
+    if ((r.status === 429 || r.status >= 500) && tries < 4) { var ra = +r.headers.get('Retry-After'); return new Promise(function (w) { setTimeout(w, ra > 0 ? Math.min(ra, 30) * 1000 : 2000 * Math.pow(2, tries)); }).then(function () { return fhFetch(url, isInat, tries + 1, opt); }); }
+    return r;
+  }, function (e) {
+    if (e !== GONE) { FH_Q.n--; fhQNext(); } else { FH_Q.n--; fhQNext(); }
+    if (e !== GONE && tries < 2) return new Promise(function (w) { setTimeout(w, 1500 * (tries + 1)); }).then(function () { return fhFetch(url, isInat, tries + 1, opt); });
+    throw e;
+  });
+}
+function mwJson(url, tries, opt) {
+  tries = tries || 0;
+  return fhFetch(url, false, 0, opt).then(function (r) { if (!r.ok) throw NETERR; return r.json(); }, function (e) { throw e === GONE ? GONE : NETERR; }).then(function (j) {
+    if (j && j.error) { var code = j.error.code || 'error';
+      if (/ratelimit|maxlag|readonly|internal/i.test(code)) { if (tries < 4) return new Promise(function (w) { setTimeout(w, 2500 * Math.pow(2, tries)); }).then(function () { return mwJson(url, tries + 1, opt); }); throw NETERR; }
+      throw { api: code }; }
+    return j;
+  });
+}
+function licOk(md) { var lic = stripTags(md.LicenseShortName && md.LicenseShortName.value); return lic && !/fair use|non-free/i.test(lic) ? lic : null; }
+function commonsInfo(ii, md) { var art = stripTags(md.Artist && md.Artist.value); if (art.length > 60) art = art.slice(0, 57) + '...'; return { src: ii.thumburl || ii.url, page: ii.descriptionurl, credit: (art ? art + ', ' : '') + licOk(md) + ', via Wikimedia Commons' }; }
+var II = 'prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=900&iiextmetadatafilter=Artist|LicenseShortName';
+// Follow-up requests for a lookup already under way go to the front of the queue, so photos appear one by one instead of all at the end.
+function frontOf(opt) { var o = {}; for (var k in (opt || {})) o[k] = opt[k]; o.front = true; return o; }
+function firstPage(j) { var ps = j.query && j.query.pages; if (!ps) return null; var k = Object.keys(ps); return k.length ? ps[k[0]] : null; }
+function wikiPhoto(title, opt) {
+  return mwJson('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&piprop=name&ppprop=disambiguation&titles=' + encodeURIComponent(title), 0, opt).then(function (j) {
+    var pg = firstPage(j);
+    if (!pg || pg.missing !== undefined || pg.invalid !== undefined) return { miss: 'no Wikipedia page' };
+    if (pg.pageprops && pg.pageprops.disambiguation !== undefined) return { miss: 'Wikipedia page is a disambiguation' };
+    // Accept the exact page, or a redirect to a common-name article (Betta splendens -> Siamese fighting fish).
+    // Reject a redirect to the genus or to another species of the same genus.
+    var t = normName(pg.title), w = normName(title);
+    if (!(t === w || t.split(' ')[0] !== w.split(' ')[0])) return { miss: 'Wikipedia page "' + pg.title + '" does not match' };
+    var file = pg.pageimage; if (!file) return { miss: 'Wikipedia page "' + pg.title + '" has no free lead image' };
+    if (FH_PHOTO_BLOCK.indexOf(file) >= 0 || FH_PHOTO_BLOCK.indexOf(file.replace(/_/g, ' ')) >= 0) return { miss: 'lead image is blocked' };
+    return mwJson('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&' + II + '&titles=File:' + encodeURIComponent(file), 0, frontOf(opt)).then(function (q) {
+      var cp = firstPage(q), ii = cp && cp.imageinfo && cp.imageinfo[0];
+      if (!ii || cp.missing !== undefined) return { miss: 'lead image "' + file + '" is not on Wikimedia Commons' };
+      var md = ii.extmetadata || {}; if (!licOk(md)) return { miss: 'lead image "' + file + '" is not freely licensed' };
+      return Object.assign(commonsInfo(ii, md), { via: 'Wikipedia lead image (' + pg.title + ')' });
+    });
+  });
+}
+function commonsSearch(names, opt) {
+  var want = names.map(normName).filter(function (n) { return n.split(' ').length >= 2; });
+  if (!want.length) return Promise.resolve({ miss: 'no two-word name for a Commons search' });
+  return mwJson('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=' + encodeURIComponent('filetype:bitmap "' + names[0] + '"') + '&' + II, 0, opt).then(function (j) {
+    var ps = (j.query && j.query.pages) || {}, pages = Object.keys(ps).map(function (k) { return ps[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
+    for (var i = 0; i < pages.length; i++) {
+      var pg = pages[i], t = ' ' + normName(pg.title.replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '')) + ' ';
+      if (FH_PHOTO_BLOCK.indexOf(pg.title.replace(/^File:/, '')) >= 0) continue;
+      if (!want.some(function (w) { return t.indexOf(' ' + w + ' ') >= 0; })) continue;
+      var ii = (pg.imageinfo || [])[0]; if (!ii) continue;
+      var md = ii.extmetadata || {}; if (!licOk(md)) continue;
+      return Object.assign(commonsInfo(ii, md), { via: 'Commons file search (' + pg.title.replace(/^File:/, '') + ')' });
+    }
+    return { miss: 'no matching Commons file' };
+  });
+}
+function commonsFile(file, opt) {
+  return mwJson('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&' + II + '&titles=File:' + encodeURIComponent(file), 0, opt).then(function (q) {
+    var cp = firstPage(q), ii = cp && cp.imageinfo && cp.imageinfo[0];
+    if (!ii) return { miss: 'chosen file "' + file + '" not found' }; var md = ii.extmetadata || {}; if (!licOk(md)) return { miss: 'chosen file is not freely licensed' };
+    return Object.assign(commonsInfo(ii, md), { via: 'Chosen Commons file (' + file + ')' });
+  });
+}
+function inatPhoto(name, opt) {
+  return fhFetch('https://api.inaturalist.org/v1/taxa?per_page=10&q=' + encodeURIComponent(name), true, 0, opt)
+    .then(function (r) { if (!r.ok) throw NETERR; return r.json(); }, function (e) { throw e === GONE ? GONE : NETERR; })
+    .then(function (j) {
+      var t = (j.results || []).filter(function (x) { return normName(x.name) === normName(name); })[0];
+      if (!t) return { miss: 'no exact iNaturalist taxon' };
+      var ph = t.default_photo; if (!ph) return { miss: 'iNaturalist taxon has no photo' };
+      if (!ph.license_code) return { miss: 'iNaturalist photo is all rights reserved' };
+      return { src: ph.medium_url || ph.url, page: 'https://www.inaturalist.org/taxa/' + t.id, credit: (ph.attribution || 'iNaturalist') + ', via iNaturalist', via: 'iNaturalist' };
+    });
+}
+function pickLoad() { try { return JSON.parse(localStorage.getItem(FH.store.picks) || '{}') || {}; } catch (e) { return {}; } }
+function pickSave(o) { try { localStorage.setItem(FH.store.picks, JSON.stringify(o)); } catch (e) { /* ignore */ } }
+function fhPhoto(p, opt) {
+  var mine = pickLoad()[p.id], pk = mine || (p.photo && p.photo.pick);
+  if (pk && pk.src) { fhPhotoLog[p.id] = (mine ? 'Your pick, this browser only' : 'Chosen photo') + ' (' + (pk.title || pk.page) + ')'; return Promise.resolve({ src: pk.src, page: pk.page, credit: pk.credit, via: fhPhotoLog[p.id] }); }
+  var key = p.id, c = fhPhotoCache[key];
+  if (c && Date.now() - c.at < (c.p ? 30 : 1) * 864e5) { fhPhotoLog[key] = c.p ? c.p.via + ' (saved)' : 'none: ' + (c.why || 'no match') + ' (saved)'; return Promise.resolve(c.p); }
+  if (fhPhotoPending[key]) return fhPhotoPending[key];
+  var base = baseSci(p), ph = p.photo || {}, wiki = ph.wiki || base, inat = ph.inat || base, why = [], netFail = false, skipped = false, fopt = frontOf(opt);
+  function step(fn) { return function (prev) { if ((prev && prev.src) || skipped) return prev; return fn().catch(function (e) { if (e === GONE) { skipped = true; return { miss: '' }; } return e && e.api ? { miss: 'Wikimedia refused the search (' + e.api + ')' } : (netFail = true, { miss: 'service busy or not reachable' }); }).then(function (x) { if (!x.src && x.miss) why.push(x.miss); return x; }); }; }
+  var none = function () { return Promise.resolve({ miss: '' }); };
+  fhPhotoPending[key] = Promise.resolve(null)
+    .then(step(function () { return ph.file ? commonsFile(ph.file, opt) : none(); }))
+    .then(step(function () { return ph.only ? none() : wikiPhoto(wiki, opt); }))
+    .then(step(function () { return ph.only ? none() : commonsSearch([base].concat(ph.alt || []), fopt); }))
+    .then(step(function () { return ph.only ? none() : inatPhoto(inat, fopt); }))
+    .then(function (x) {
+      // Skipped because the page was left: never fall through to a lower-priority source; start again if the photo is wanted now.
+      if (skipped) { delete fhPhotoPending[key]; return opt && opt.keep && opt.keep() ? fhPhoto(p, opt) : null; }
+      var got = x && x.src ? x : null;
+      fhPhotoLog[key] = got ? got.via : 'none: ' + why.filter(Boolean).join('; ');
+      if (!skipped && (got || !netFail)) { fhPhotoCache[key] = { at: Date.now(), p: got, why: got ? '' : why.filter(Boolean).join('; ') }; try { localStorage.setItem(FH.store.photos, JSON.stringify(fhPhotoCache)); } catch (e) { /* ignore */ } }
+      delete fhPhotoPending[key]; return got;
+    });
+  return fhPhotoPending[key];
+}
+function fhPhotoReset() { Object.keys(fhPhotoCache).forEach(function (k) { delete fhPhotoCache[k]; }); try { localStorage.removeItem(FH.store.photos); } catch (e) { /* ignore */ } }
+function fillPhotos(root) {
+  $$('[data-photo]', root).forEach(function (el) {
+    var p = ITEM(el.getAttribute('data-photo')); el.removeAttribute('data-photo'); if (!p) return;
+    el.setAttribute('data-pid', p.id);   // lookups for a page the visitor has left are skipped, so the page in view loads first
+    fhPhoto(p, { keep: function () { return !!document.querySelector('[data-pid="' + p.id + '"]'); } }).then(function (x) {
+      if (!x) return;
+      el.innerHTML = '<img src="' + esc(x.src) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.parentNode.classList.remove(\'has\');this.remove()">' + (el.hasAttribute('data-nocredit') ? '' : '<a class="fh-credit" href="' + esc(x.page) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + esc(x.credit) + '</a>');
+      el.classList.add('has');
+    });
+  });
+}
+var KIND_EMOJI = { animal: '🐟', plant: '🌿', hitchhiker: '🔬' };
+function photoBox(p, cls, nocredit) { return '<div class="fh-ph ' + (cls || '') + '" data-photo="' + p.id + '" data-e="' + (p.emoji || KIND_EMOJI[itemKind(p)]) + '"' + (nocredit ? ' data-nocredit' : '') + ' role="img" aria-label="Photo of ' + esc(p.name) + '"></div>'; }
+
+// ── Reference links and More photos (iNaturalist taxon photos, free licenses only, always credited) ──
+var galCache = (function () { try { return JSON.parse(localStorage.getItem(FH.store.gallery) || '{}') || {}; } catch (e) { return {}; } })();
+var galPending = {};
+function wikiUrl(p) { return 'https://en.wikipedia.org/wiki/' + encodeURIComponent(((p.photo && p.photo.wiki) || baseSci(p)).replace(/ /g, '_')); }
+function inatName(p) { return (p.photo && p.photo.inat) || baseSci(p); }
+function inatSearch(name) { return 'https://www.inaturalist.org/taxa/search?q=' + encodeURIComponent(name); }
+function inatObs(tid) { return 'https://www.inaturalist.org/observations?taxon_id=' + tid + '&view=photo&quality_grade=research'; }
+function inatUrl(p) { var g = galCache[p.id]; return g && g.tid ? inatObs(g.tid) : inatSearch(inatName(p)); }
+function extA(href, label, aria, extra) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="' + esc(aria) + ' (opens in a new tab)"' + (extra || '') + '>' + label + '</a>'; }
+function refLinks(p, cls) {
+  var k = itemKind(p), more = '';
+  if (k === 'animal' && !/Shrimp, snails/.test(p.group)) more = extA('https://www.seriouslyfish.com/?s=' + encodeURIComponent(baseSci(p)), '🐠 Seriously Fish', 'Seriously Fish profile search for ' + p.name) + extA('https://www.fishbase.se/summary/' + encodeURIComponent(baseSci(p).replace(/ /g, '-')), '📚 FishBase', 'FishBase summary for ' + p.name);
+  return '<div class="fh-refs ' + (cls || '') + '">' + extA(wikiUrl(p), '📖 Wikipedia', 'Wikipedia article on ' + p.name) + extA(inatUrl(p), '📷 iNaturalist', 'iNaturalist photos of ' + p.name, ' data-inat="' + p.id + '"') + (cls === 'fh-refs-top' ? more : '') + '</div>';
+}
+function inatSize(u, sz) { return String(u || '').replace(/\/(square|thumb|small|medium|large|original)\.(jpe?g|png|gif)/i, '/' + sz + '.$2'); }
+function galLoad(p) {
+  var c = galCache[p.id];
+  if (c && Date.now() - c.at < (c.ph.length ? 30 : 1) * 864e5) return Promise.resolve(c);
+  if (galPending[p.id]) return galPending[p.id];
+  var name = inatName(p), opt = { front: true, keep: function () { return !!document.querySelector('[data-gal="' + p.id + '"]'); } };
+  galPending[p.id] = fhFetch('https://api.inaturalist.org/v1/taxa?per_page=10&q=' + encodeURIComponent(name), true, 0, opt)
+    .then(function (r) { if (!r.ok) throw NETERR; return r.json(); })
+    .then(function (j) {
+      var t = (j.results || []).filter(function (x) { return normName(x.name) === normName(name); })[0];
+      if (!t) return { at: Date.now(), tid: null, ph: [], why: 'no iNaturalist taxon named ' + name };
+      return fhFetch('https://api.inaturalist.org/v1/taxa/' + t.id, true, 0, opt).then(function (r) { if (!r.ok) throw NETERR; return r.json(); }).then(function (d) {
+        var tx = (d.results || [])[0] || {};
+        var ph = (tx.taxon_photos || []).map(function (tp) { return tp.photo; }).filter(function (x) { return x && x.license_code && (x.medium_url || x.url); }).slice(0, 12)
+          .map(function (x) { return { thumb: x.medium_url || inatSize(x.url, 'medium'), big: x.large_url || inatSize(x.url, 'large'), credit: (x.attribution || 'iNaturalist') + ', via iNaturalist', page: 'https://www.inaturalist.org/photos/' + x.id }; });
+        return { at: Date.now(), tid: t.id, ph: ph, why: ph.length ? '' : 'no freely licensed iNaturalist photos' };
+      });
+    })
+    .then(function (g) { galCache[p.id] = g; try { localStorage.setItem(FH.store.gallery, JSON.stringify(galCache)); } catch (e) { /* ignore */ } delete galPending[p.id]; return g; },
+          function () { delete galPending[p.id]; return null; });
+  return galPending[p.id];
+}
+function galSection(p) {
+  return '<section class="fh-sec fh-gal-sec"><h2>More photos</h2><p class="fh-note">Several photos from different animals, plants and angles, shared by iNaturalist observers under free licenses. Aquarium strains often look different from wild ones, and labels on photo sites can be wrong.</p>' +
+    '<div class="fh-gal" data-gal="' + p.id + '"><p class="fh-note">Loading photos from iNaturalist…</p></div>' +
+    '<p class="fh-note">See every photo: ' + extA(inatUrl(p), 'research-grade observations on iNaturalist', 'iNaturalist observations of ' + p.name, ' data-inat="' + p.id + '"') + ' · ' + extA(wikiUrl(p), 'Wikipedia article', 'Wikipedia article on ' + p.name) + '</p></section>';
+}
+function galFill(p) {
+  galLoad(p).then(function (g) {
+    var box = document.querySelector('[data-gal="' + p.id + '"]'); if (!box) return;
+    if (g && g.tid) $$('[data-inat="' + p.id + '"]').forEach(function (a) { a.href = inatObs(g.tid); });
+    if (!g) { box.innerHTML = '<p class="fh-note">iNaturalist is busy or not reachable right now. Try again later, or use the links below.</p>'; return; }
+    if (!g.ph.length) { box.innerHTML = '<p class="fh-note">No extra photos found (' + esc(g.why) + '). Use the links below.</p>'; return; }
+    box.innerHTML = '<div class="fh-gal-grid">' + g.ph.map(function (x, i) { return '<figure class="fh-gi"><button type="button" onclick="lbOpen(\'' + p.id + '\', ' + i + ')" aria-label="Enlarge photo ' + (i + 1) + ' of ' + g.ph.length + ' of ' + esc(p.name) + '"><img src="' + esc(x.thumb) + '" alt="' + esc(p.name) + ', photo ' + (i + 1) + '" loading="lazy" onerror="this.closest(\'figure\').remove()"></button><figcaption><a href="' + esc(x.page) + '" target="_blank" rel="noopener">' + esc(x.credit) + '</a></figcaption></figure>'; }).join('') + '</div>';
+  });
+}
+// Lightbox
+var LB = { id: null, i: 0, back: null };
+function lbOpen(id, i) {
+  var g = galCache[id]; if (!g || !g.ph.length) return;
+  LB.id = id; LB.i = i; LB.back = document.activeElement;
+  var el = document.getElementById('fh-lb');
+  if (!el) { el = document.createElement('div'); el.id = 'fh-lb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.addEventListener('click', function (e) { if (e.target === el) lbClose(); }); document.body.appendChild(el); document.addEventListener('keydown', lbKey); }
+  el.classList.add('open'); lbPaint('lb-x');
+}
+function lbPaint(focus) {
+  var el = document.getElementById('fh-lb'), g = galCache[LB.id], p = ITEM(LB.id), x = g.ph[LB.i], n = g.ph.length;
+  el.setAttribute('aria-label', p.name + ', photo ' + (LB.i + 1) + ' of ' + n);
+  el.innerHTML = '<div class="lb-box"><img src="' + esc(x.big) + '" alt="' + esc(p.name) + ', photo ' + (LB.i + 1) + ' of ' + n + '"><div class="lb-bar"><div><b>' + esc(p.name) + '</b> <i>' + esc(p.sci) + '</i> · ' + (LB.i + 1) + ' of ' + n + '<br><a href="' + esc(x.page) + '" target="_blank" rel="noopener">' + esc(x.credit) + '</a></div>' +
+    '<div class="lb-btns">' + (n > 1 ? '<button type="button" class="btn btn-s lb-p" onclick="lbStep(-1)" aria-label="Previous photo">‹ Previous</button><button type="button" class="btn btn-s lb-n" onclick="lbStep(1)" aria-label="Next photo">Next ›</button>' : '') + '<button type="button" class="btn btn-s lb-x" onclick="lbClose()" aria-label="Close photo">✖ Close</button></div></div></div>';
+  var f = el.querySelector('.' + focus) || el.querySelector('.lb-x'); if (f) f.focus();
+}
+function lbStep(d) { var n = galCache[LB.id].ph.length; LB.i = (LB.i + d + n) % n; lbPaint(d < 0 ? 'lb-p' : 'lb-n'); }
+function lbClose(quiet) { var el = document.getElementById('fh-lb'); if (!el || !el.classList.contains('open')) return; el.classList.remove('open'); el.innerHTML = ''; if (!quiet && LB.back && LB.back.focus) LB.back.focus(); }
+function lbKey(e) {
+  var el = document.getElementById('fh-lb'); if (!el || !el.classList.contains('open')) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); lbClose(); }
+  else if (e.key === 'ArrowLeft' && el.querySelector('.lb-p')) { e.preventDefault(); lbStep(-1); }
+  else if (e.key === 'ArrowRight' && el.querySelector('.lb-n')) { e.preventDefault(); lbStep(1); }
+  else if (e.key === 'Tab') { var f = $$('a,button', el); if (!f.length) return; var k = f.indexOf(document.activeElement);
+    if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (k === f.length - 1 || k < 0)) { e.preventDefault(); f[0].focus(); } }
+}
+
+// ── Photo check (Help): re-runs every lookup so the owner can confirm each photo shows the right species ──
+var PC_ROWS = [];
+function dlText(name, text, type) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function photoCheck() {
+  var box = document.getElementById('photo-check'); if (!box) return;
+  fhPhotoReset(); box.innerHTML = '<p class="fh-note">Checking every animal, plant and hitchhiker; this takes a minute or two…</p>';
+  var items = FH.fish.concat(FH.plants, FH.critters);
+  Promise.all(items.map(function (p) { return fhPhoto(p).then(function (x) { return { p: p, x: x, log: fhPhotoLog[p.id] || '' }; }); })).then(function (list) {
+    var bySrc = {}; list.forEach(function (r) { if (r.x) (bySrc[r.x.src] = bySrc[r.x.src] || []).push(r); });
+    PC_ROWS = list.map(function (r) { var share = r.x ? bySrc[r.x.src].filter(function (o) { return o !== r; }) : [];
+      return { id: r.p.id, name: r.p.name, sci: r.p.sci, kind: itemKind(r.p), href: itemHref(r.p), status: !r.x ? 'missing' : share.length ? 'duplicate' : 'ok',
+        source: r.x ? r.x.via : '', page: r.x ? r.x.page : '', image: r.x ? r.x.src : '', credit: r.x ? r.x.credit : '', sharedWith: share.map(function (o) { return o.p.id; }).join(' '), note: r.log }; });
+    var c = function (k) { return PC_ROWS.filter(function (r) { return r.status === k; }).length; }, order = { missing: 0, duplicate: 1, ok: 2 };
+    var rows = PC_ROWS.slice().sort(function (a, b) { return order[a.status] - order[b.status] || a.name.localeCompare(b.name); });
+    box.innerHTML = '<p><b>' + c('ok') + '</b> own photo · <b>' + c('duplicate') + '</b> same photo as another entry · <b>' + c('missing') + '</b> missing (of ' + PC_ROWS.length + ').</p>' +
+      '<p class="fh-row"><button class="btn" type="button" onclick="photoCheckDownload()">⬇️ Download results (.csv)</button> <button class="btn" type="button" onclick="pickDownload()">⬇️ Download my picks (.json)</button></p>' +
+      '<p class="fh-note">Check that each photo shows the right species. Press 🔎 Find photos on a row to see freely licensed candidates; “Use this photo” saves it in this browser, and the picks file can be sent in to build it into the guide.</p>' +
+      '<div class="fh-tw pc-tbl"><table class="fh-t"><thead><tr><th>Entry</th><th>Status</th><th>Detail</th></tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr><td><a href="' + r.href + '">' + esc(r.name) + '</a><br><small>' + esc(r.kind) + '</small></td><td>' + esc(r.status) + '</td><td>' + esc(r.status === 'missing' ? r.note : r.source + (r.sharedWith ? ' · same image as: ' + r.sharedWith : '')) + (r.page ? ' · <a href="' + esc(r.page) + '" target="_blank" rel="noopener">view</a>' : '') + '<br><button class="btn btn-s" type="button" onclick="photoFind(\'' + r.id + '\', this)">🔎 Find photos</button></td></tr>'; }).join('') + '</tbody></table></div>';
+  });
+}
+function pfCommons(q) {
+  return mwJson('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + q) + '&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=600&iiextmetadatafilter=Artist|LicenseShortName').then(function (j) {
+    var ps = (j.query && j.query.pages) || {};
+    return { items: Object.keys(ps).map(function (k) { return ps[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }).map(function (pg) { var ii = (pg.imageinfo || [])[0], md = (ii && ii.extmetadata) || {}; if (!ii || !licOk(md)) return null;
+      var c = commonsInfo(ii, md); return { src: c.src, thumb: c.src, page: c.page, credit: c.credit, title: pg.title.replace(/^File:/, ''), from: 'Wikimedia Commons' }; }).filter(Boolean) };
+  }, function (e) { return { items: [], err: e && e.api ? 'refused the search (' + e.api + ')' : 'busy or not reachable, try again in a minute' }; });
+}
+function pfOpenverse(q) {
+  var lic = function (r) { return r.license === 'cc0' ? 'CC0' : r.license === 'pdm' ? 'Public domain' : 'CC ' + String(r.license).toUpperCase() + (r.license_version ? ' ' + r.license_version : ''); };
+  return fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&license=by,by-sa,cc0,pdm&q=' + encodeURIComponent(q))
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status === 429 ? 'busy (rate limit), try again in a minute' : 'error ' + r.status); })
+    .then(function (j) { return { items: (j.results || []).filter(function (r) { return r.url && r.foreign_landing_url; }).map(function (r) { return { src: r.url, thumb: r.thumbnail || r.url, page: r.foreign_landing_url, title: r.title || '(untitled)', from: 'Openverse: ' + (r.source || r.provider || 'web'),
+      credit: (r.creator ? stripTags(r.creator).slice(0, 60) + ', ' : '') + lic(r) + ', via ' + (r.source || r.provider || 'Openverse') }; }) }; }, function (e) { return { items: [], err: typeof e === 'string' ? e : 'could not connect' }; });
+}
+var PF_CANDS = {};
+function photoFind(id, btn) {
+  var x = ITEM(id), tr = btn.closest('tr'); if (!x || !tr) return;
+  var old = tr.nextElementSibling; if (old && old.classList.contains('pf-row')) { old.remove(); return; }
+  tr.insertAdjacentHTML('afterend', '<tr class="pf-row"><td colspan="3"><div class="pf-box"><p class="fh-note">Searching Wikimedia Commons and Openverse for ' + esc(x.name) + '…</p></div></td></tr>');
+  var box = tr.nextElementSibling.querySelector('.pf-box'), base = baseSci(x);
+  var jobs = [['Wikimedia Commons', Promise.all(['"' + base + '"', base + ' ' + x.name].map(pfCommons))], ['Openverse (Flickr and others)', Promise.all([base, x.name].map(pfOpenverse))]];
+  Promise.all(jobs.map(function (j) { return j[1]; })).then(function (res) {
+    var seen = {}, all = [], stat = [];
+    res.forEach(function (rs, k) { var n = 0, errs = rs.map(function (r) { return r.err; }).filter(Boolean); rs.forEach(function (r) { r.items.forEach(function (c) { if (!seen[c.src]) { seen[c.src] = 1; all.push(c); n++; } }); }); stat.push(jobs[k][0] + ': ' + (n ? n + ' found' : errs.length === rs.length && errs.length ? errs[0] : 'none')); });
+    PF_CANDS[id] = all; var mine = pickLoad()[id];
+    box.innerHTML = '<p><b>' + all.length + '</b> candidates for <b>' + esc(x.name) + '</b> (<i>' + esc(x.sci) + '</i>). Choose only a photo that clearly shows this species; labels on photo sites can be wrong.' + (mine ? ' <button class="btn btn-s" type="button" onclick="pickUse(\'' + id + '\', -1, this)">✖ Remove my pick</button>' : '') + '</p><p class="fh-note">' + stat.map(esc).join(' · ') + '</p>' +
+      (all.length ? '<div class="pf-grid">' + all.map(function (c, i) { return '<figure class="pf-c"><img src="' + esc(c.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>' + esc(c.title.slice(0, 90)) + '</b><br>' + esc(c.credit) + '<br><a href="' + esc(c.page) + '" target="_blank" rel="noopener">' + esc(c.from) + '</a></figcaption><button class="btn btn-s" type="button" onclick="pickUse(\'' + id + '\', ' + i + ', this)">✔ Use this photo</button></figure>'; }).join('') + '</div>' : '<p>No freely licensed candidates found.</p>');
+  });
+}
+function pickUse(id, i, btn) {
+  var all = pickLoad();
+  if (i < 0) delete all[id]; else { var c = PF_CANDS[id][i]; all[id] = { src: c.src, page: c.page, credit: c.credit, title: c.title, from: c.from, at: today() }; }
+  pickSave(all); delete fhPhotoCache[id];
+  var box = btn.closest('.pf-box'); $$('.pf-c', box).forEach(function (f, k) { f.classList.toggle('on', k === i); var b = f.querySelector('button'); if (b) b.textContent = k === i ? '✔ Chosen' : '✔ Use this photo'; });
+}
+function pickDownload() { var picks = pickLoad(); if (!Object.keys(picks).length) { toast('No picks yet'); return; } dlText('freshwater-handbook-photo-picks-' + today() + '.json', JSON.stringify({ app: 'freshwater-handbook', kind: 'photo-picks', version: FH.version, date: today(), picks: picks }, null, 2), 'application/json'); }
+function photoCheckDownload() { if (!PC_ROWS.length) return; var cols = ['id', 'name', 'sci', 'kind', 'status', 'source', 'page', 'image', 'credit', 'sharedWith', 'note'], q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  dlText('freshwater-handbook-photo-check-' + today() + '.csv', '﻿' + [cols.join(',')].concat(PC_ROWS.map(function (r) { return cols.map(function (k) { return q(r[k]); }).join(','); })).join('\r\n'), 'text/csv'); }
 </script>
 <script data-file="js/app.js">
 // ═══ The Freshwater Handbook app: router, guide pages, databases and six tools ═══
@@ -3693,39 +4641,8 @@ var DIAG = {
 };
 function fillDiag(html) { return html.replace(/\[\[diag:(\w+)\]\]/g, function (m, k) { return DIAG[k] ? DIAG[k]() : ''; }); }
 
-// ─── photos (free-license images from Wikipedia, cached) ───
-var PHOTO = sget(FH.store.photos, {});
-function wikiTitle(sci) { return String(sci).replace(/\(.*?\)/g, '').split('/')[0].replace(/\bsp\.?$/, '').replace(/\bvar\..*$/, '').trim(); }
-function photoFill(root) {
-  var need = []; $$('[data-photo]', root).forEach(function (el) { var t = el.getAttribute('data-photo'); if (PHOTO[t] === undefined && need.indexOf(t) < 0) need.push(t); else paintPhoto(el); });
-  if (!need.length || !window.fetch) return;
-  for (var i = 0; i < need.length; i += 40) (function (chunk) {
-    var url = 'https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail|name&pithumbsize=480&pilicense=free&format=json&origin=*&redirects=1&titles=' + encodeURIComponent(chunk.join('|'));
-    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
-      var q = j.query || {}, map = {};
-      chunk.forEach(function (t) { map[t] = t; });
-      (q.normalized || []).forEach(function (n) { for (var k in map) if (map[k] === n.from) map[k] = n.to; });
-      (q.redirects || []).forEach(function (n) { for (var k in map) if (map[k] === n.from) map[k] = n.to; });
-      var pages = q.pages || {}, found = {};
-      Object.keys(pages).forEach(function (id) { var p = pages[id]; if (p.thumbnail) found[p.title] = { src: p.thumbnail.source, file: p.pageimage, page: p.title }; });
-      chunk.forEach(function (t) { PHOTO[t] = found[map[t]] || null; });
-      sset(FH.store.photos, PHOTO);
-      $$('[data-photo]', root).forEach(paintPhoto);
-    }).catch(function () { /* offline: keep the emoji placeholders */ });
-  })(need.slice(i, i + 40));
-}
-function paintPhoto(el) {
-  var p = PHOTO[el.getAttribute('data-photo')]; if (!p || el.tagName === 'IMG') return;
-  var img = document.createElement('img'); img.className = el.className; img.src = p.src; img.alt = el.getAttribute('data-alt') || ''; img.loading = 'lazy';
-  img.onerror = function () { img.replaceWith(el); };
-  el.replaceWith(img);
-  var cr = document.getElementById('cr-' + el.getAttribute('data-photo').replace(/\W+/g, '_'));
-  if (cr) cr.innerHTML = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file) + '" target="_blank" rel="noopener">Wikimedia Commons</a> (free license; see the file page for author and license), from the Wikipedia article <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(p.page.replace(/ /g, '_')) + '" target="_blank" rel="noopener">' + esc(p.page) + '</a>.';
-}
-function photoBox(sci, emoji, alt) { return '<div class="fh-ph" data-photo="' + esc(wikiTitle(sci)) + '" data-alt="' + esc(alt) + '" aria-hidden="true">' + emoji + '</div>'; }
-
 // ─── shell ───
-var NAVMAP = { home: 'home', learn: 'learn', setup: 'learn', filters: 'learn', substrate: 'learn', maintenance: 'learn', trouble: 'learn', water: 'water', plants: 'plants', fish: 'fish', tools: 'tools', gear: 'gear', glossary: 'more', sources: 'more', help: 'more' };
+var NAVMAP = { critters: 'fish', home: 'home', learn: 'learn', setup: 'learn', filters: 'learn', substrate: 'learn', maintenance: 'learn', trouble: 'learn', water: 'water', plants: 'plants', fish: 'fish', tools: 'tools', gear: 'gear', glossary: 'more', sources: 'more', help: 'more' };
 function setTabs(v) {
   var k = NAVMAP[v] || 'home';
   $$('.fh-tab').forEach(function (b) { var on = b.getAttribute('data-v') === k; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -3737,7 +4654,7 @@ function show(html, title, after) {
   var m = $('#main'); m.innerHTML = '<div class="view">' + html + '</div>';
   document.title = (title ? title + ' · ' : '') + 'The Freshwater Handbook';
   if (after) after(m);
-  photoFill(m);
+  fillPhotos(m);
 }
 var PAGE_ORDER = ['setup', 'water', 'filters', 'plants', 'fish', 'substrate', 'maintenance', 'trouble'];
 var TOOLS = [
@@ -3750,13 +4667,14 @@ var TOOLS = [
 ];
 
 function route() {
-  fhMore(false);
+  fhMore(false); if (window.lbClose) lbClose(true);
   var h = (location.hash || '#/').replace(/^#\/?/, ''), parts = h.split('/').filter(Boolean), v = parts[0] || 'home';
   setTabs(v);
   try {
     if (v === 'home') viewHome();
     else if (v === 'learn') viewLearn();
     else if ((v === 'plants' || v === 'fish') && parts[1] === 'db') { if (parts[2]) (v === 'plants' ? viewPlant(parts[2]) : viewAnimal(parts[2])); else (v === 'plants' ? viewPlantDB() : viewFishDB()); }
+    else if (v === 'critters') { if (parts[1]) viewCritter(parts[1]); else viewCritters(); }
     else if (FH.pages[v]) viewPage(v, parts[1]);
     else if (v === 'tools') { if (parts[1] && TOOL_VIEWS[parts[1]]) TOOL_VIEWS[parts[1]](); else viewTools(); }
     else if (v === 'gear') viewGear();
@@ -3777,7 +4695,7 @@ function viewHome() {
     '<section class="fh-sec"><h2>Search the handbook</h2><label class="sr" for="fh-q">Search</label><input id="fh-q" class="fh-search" type="search" placeholder="Try: cloudy water, nitrite, Java fern, betta" autocomplete="off" oninput="doSearch(this.value)"><div id="fh-results" aria-live="polite"></div></section>' +
     '<h2>New to aquariums? Follow the path</h2><div class="fh-tiles">' + path.map(function (p, i) { return '<a class="fh-tile" href="#/' + p[0] + '"><span class="ic">' + (i + 1) + '</span><span><b>' + p[1] + '</b><small>' + p[2] + '</small></span></a>'; }).join('') + '</div>' +
     '<h2>Tools</h2><div class="fh-tiles">' + TOOLS.map(function (t) { return '<a class="fh-tile" href="#/tools/' + t.id + '"><span class="ic">' + t.icon + '</span><span><b>' + t.name + '</b><small>' + t.blurb + '</small></span></a>'; }).join('') + '</div>' +
-    '<h2>Browse</h2><div class="fh-tiles"><a class="fh-tile" href="#/fish/db"><span class="ic">🐟</span><span><b>Fish and invertebrates</b><small>' + FH.fish.length + ' species with size, water and tankmate notes</small></span></a><a class="fh-tile" href="#/plants/db"><span class="ic">🌿</span><span><b>Plant database</b><small>' + FH.plants.length + ' plants by light, CO2 and difficulty</small></span></a><a class="fh-tile" href="#/trouble"><span class="ic">🩺</span><span><b>Troubleshooting</b><small>Cloudy water, algae and sick fish</small></span></a><a class="fh-tile" href="#/gear"><span class="ic">🛒</span><span><b>Gear</b><small>Test kits, filters, lights and more</small></span></a></div>' +
+    '<h2>Browse</h2><div class="fh-tiles"><a class="fh-tile" href="#/fish/db"><span class="ic">🐟</span><span><b>Fish and invertebrates</b><small>' + FH.fish.length + ' species with photos, care and tankmates</small></span></a><a class="fh-tile" href="#/plants/db"><span class="ic">🌿</span><span><b>Plant database</b><small>' + FH.plants.length + ' plants with photos, care and propagation</small></span></a><a class="fh-tile" href="#/critters"><span class="ic">🔬</span><span><b>Hitchhikers and algae</b><small>' + FH.critters.length + ' tiny tank visitors and what to do</small></span></a><a class="fh-tile" href="#/trouble"><span class="ic">🩺</span><span><b>Troubleshooting</b><small>Cloudy water, algae and sick fish</small></span></a><a class="fh-tile" href="#/gear"><span class="ic">🛒</span><span><b>Gear</b><small>Test kits, filters, lights and more</small></span></a></div>' +
     '<div class="fh-callout ok"><b>Going deeper?</b>Two sister guides cover special kinds of tanks: <a href="https://beneathtrees.org/Living_Water/" target="_blank" rel="noopener">Living Water ↗</a> for soil-based Walstad tanks without filters, and <a href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a> for keeping and breeding shrimp.</div>';
   show(html, '');
 }
@@ -3795,8 +4713,9 @@ function buildSearch() {
   SEARCH = [];
   PAGE_ORDER.forEach(function (k) { var p = FH.pages[k]; p.sections.forEach(function (s) { SEARCH.push({ t: s.h, sub: p.title, href: '#/' + k + '/' + s.id, text: (s.h + ' ' + strip(s.html)).toLowerCase() }); }); });
   FH.params.forEach(function (p) { SEARCH.push({ t: p.name, sub: 'Water testing', href: '#/water/' + p.id, text: (p.name + ' ' + p.what + ' ' + p.lower.join(' ') + ' ' + p.raise.join(' ')).toLowerCase() }); });
-  FH.fish.forEach(function (f) { SEARCH.push({ t: f.name, sub: 'Fish and invertebrates', href: '#/fish/db/' + f.id, text: (f.name + ' ' + f.sci + ' ' + f.group + ' ' + f.note).toLowerCase(), boost: 1 }); });
-  FH.plants.forEach(function (p) { SEARCH.push({ t: p.name, sub: 'Plants', href: '#/plants/db/' + p.id, text: (p.name + ' ' + p.sci + ' ' + p.type + ' ' + p.note).toLowerCase(), boost: 1 }); });
+  FH.fish.forEach(function (f) { SEARCH.push({ t: f.name, sub: 'Fish and invertebrates', href: '#/fish/db/' + f.id, text: (f.name + ' ' + f.sci + ' ' + f.group + ' ' + f.note + ' ' + f.about + ' ' + f.origin).toLowerCase(), boost: 1 }); });
+  FH.plants.forEach(function (p) { SEARCH.push({ t: p.name, sub: 'Plants', href: '#/plants/db/' + p.id, text: (p.name + ' ' + p.sci + ' ' + p.type + ' ' + p.note + ' ' + p.about).toLowerCase(), boost: 1 }); });
+  FH.critters.forEach(function (c) { SEARCH.push({ t: c.name, sub: 'Hitchhikers and algae', href: '#/critters/' + c.id, text: (c.name + ' ' + c.sci + ' ' + c.what + ' ' + c.todo).toLowerCase(), boost: 1 }); });
   FH.glossary.forEach(function (g) { SEARCH.push({ t: g[0], sub: 'Glossary', href: '#/glossary', text: (g[0] + ' ' + g[1]).toLowerCase() }); });
   TOOLS.forEach(function (t) { SEARCH.push({ t: t.name, sub: 'Tool', href: '#/tools/' + t.id, text: (t.name + ' ' + t.blurb).toLowerCase() }); });
 }
@@ -3823,8 +4742,9 @@ function viewPage(k) {
   var extra = '';
   if (k === 'water') extra = '<h2 id="s-params" style="margin-top:8px">Each reading explained</h2><div class="fh-params">' + FH.params.map(paramCard).join('') + '</div>';
   if (k === 'plants') extra = '<div class="fh-callout ok"><b>Plant database</b>' + FH.plants.length + ' plants you can filter by light, CO2, type and difficulty. <a href="#/plants/db">Browse plants</a> · <a href="#/tools/plants">Plan light and fertilizer</a></div>';
-  if (k === 'fish') extra = '<div class="fh-callout ok"><b>Species database</b>' + FH.fish.length + ' fish and invertebrates with size, water needs and tankmate notes. <a href="#/fish/db">Browse species</a> · <a href="#/tools/stocking">Check a stocking plan</a></div>';
-  var top = (k === 'plants' || k === 'fish') ? extra : '';
+  if (k === 'fish') extra = '<div class="fh-callout ok"><b>Species database</b>' + FH.fish.length + ' fish and invertebrates, each with photos, care, breeding and tankmates. <a href="#/fish/db">Browse species</a> · <a href="#/tools/stocking">Check a stocking plan</a> · <a href="#/critters">Hitchhikers and algae</a></div>';
+  if (k === 'trouble') extra = '<div class="fh-callout"><b>Something tiny moving on the glass?</b>Hydra, planaria, seed shrimp and other hitchhikers, and the common algae, each with photos: <a href="#/critters">Hitchhikers and algae</a>.</div>';
+  var top = (k === 'plants' || k === 'fish' || k === 'trouble') ? extra : '';
   var html = crumb([['Learn', '#/learn'], [p.title, '']]) + '<h1>' + p.icon + ' ' + esc(p.title) + '</h1><p class="fh-lead">' + esc(p.lead) + '</p>' + top +
     '<div class="fh-jump" aria-label="On this page">' + p.sections.map(function (s) { return '<a class="fh-chip" href="#/' + k + '/' + s.id + '">' + esc(s.h) + '</a>'; }).join('') + (k === 'water' ? '<a class="fh-chip" href="#/water/params">Each reading</a>' : '') + '</div>' +
     p.sections.map(function (s) { return '<section class="fh-sec" id="s-' + s.id + '"><h2>' + esc(s.h) + '</h2>' + fillDiag(s.html) + '</section>'; }).join('') +
@@ -3869,24 +4789,75 @@ function fishList() {
   });
   $('#f-count').textContent = list.length + ' of ' + FH.fish.length + ' species';
   var el = $('#f-list'); el.innerHTML = list.map(function (f) {
-    return '<a class="fh-card" href="#/fish/db/' + f.id + '">' + photoBox(f.sci, groupEmoji(f.group), f.name) + '<span class="bd"><b>' + esc(f.name) + '</b><i>' + esc(f.sci) + '</i><span class="fh-tags"><span class="fh-tag">' + f.size + ' in</span><span class="fh-tag">' + f.tank + '+ gal</span><span class="fh-tag ' + (f.temper === 'peaceful' ? 'leaf' : f.temper === 'semi' ? 'warn' : 'bad') + '">' + TEMPER[f.temper] + '</span>' + (f.school > 1 ? '<span class="fh-tag">Group of ' + f.school + '+</span>' : '') + (f.beginner ? '<span class="fh-tag leaf">Beginner</span>' : '') + '</span></span></a>';
+    return dbCard(f, '#/fish/db/' + f.id, '<span class="fh-tag">' + f.size + ' in</span><span class="fh-tag">' + f.tank + '+ gal</span><span class="fh-tag ' + (f.temper === 'peaceful' ? 'leaf' : f.temper === 'semi' ? 'warn' : 'bad') + '">' + TEMPER[f.temper] + '</span>' + (f.school > 1 ? '<span class="fh-tag">Group of ' + f.school + '+</span>' : '') + (f.beginner ? '<span class="fh-tag leaf">Beginner</span>' : ''));
   }).join('') || '<p>No species match. Clear a filter or two.</p>';
-  photoFill(el);
+  fillPhotos(el);
 }
+// A card: the main link (photo, name, tags) and, below it, Wikipedia and iNaturalist links (not nested inside the main link).
+function dbCard(p, href, tags) { return '<div class="fh-card"><a class="fh-card-main" href="' + href + '">' + photoBox(p, '', true) + '<span class="bd"><b>' + esc(p.name) + '</b><i>' + esc(p.sci) + '</i><span class="fh-tags">' + tags + '</span></span></a>' + refLinks(p) + '</div>'; }
 function fact(l, v) { return '<div class="fh-fact"><small>' + l + '</small><b>' + v + '</b></div>'; }
+function para(t) { return '<p>' + esc(t) + '</p>'; }
+function detailTop(p, crumbs, sub, facts) {
+  return crumb(crumbs) + '<div class="fh-detail fh-top"><figure>' + photoBox(p, 'fh-ph-big') + '</figure><div><h1>' + esc(p.name) + '</h1><p><i>' + esc(p.sci) + '</i>' + (sub ? ' · ' + esc(sub) : '') + '</p>' + refLinks(p, 'fh-refs-top') + '<div class="fh-facts">' + facts + '</div></div></div>';
+}
+// ─── tankmates: the stocking checker's pair rules, applied to every other species ───
+function isShrimp(f) { return /shrimp/i.test(f.name) && f.group === 'Shrimp, snails and others'; }
+function isSnail(f) { return /snail/i.test(f.name); }
+function pairProblem(a, b) {
+  // Behavior first (it decides more fates than water does), then water.
+  function nips(x, y) { return x.flags.indexOf('nipper') >= 0 && y.flags.indexOf('longfin') >= 0; }
+  function eats(x, y) { if (y.group === 'Shrimp, snails and others') return false; return ((x.flags.indexOf('eatsSmall') >= 0 || x.temper !== 'peaceful') && x.size >= 2.5 * y.size) || (x.size >= 4 * y.size && x.group !== 'Catfish and plecos'); }
+  if (eats(b, a)) return 'grows big enough to eat ' + a.name.toLowerCase();
+  if (eats(a, b)) return 'small enough to be eaten';
+  if (b.temper === 'aggressive') return 'aggressive';
+  if (a.temper === 'aggressive') return 'likely to be bullied or eaten';
+  if (nips(a, b)) return 'long fins that ' + a.name.toLowerCase() + ' may nip';
+  if (nips(b, a)) return 'a fin-nipper';
+  if (isShrimp(b) && a.shrimp === 'no') return 'eaten by ' + a.name.toLowerCase();
+  if (isShrimp(a) && b.shrimp === 'no') return 'eats shrimp';
+  if (isSnail(b) && a.flags.indexOf('snailEater') >= 0) return 'eaten by ' + a.name.toLowerCase();
+  if (isSnail(a) && b.flags.indexOf('snailEater') >= 0) return 'eats snails';
+  if (a.flags.indexOf('solitaryMale') >= 0 && b.flags.indexOf('solitaryMale') >= 0) return 'another territorial male';
+  var tlo = Math.max(a.temp[0], b.temp[0]), thi = Math.min(a.temp[1], b.temp[1]);
+  if (thi - tlo < 4) { var warmer = (b.temp[0] + b.temp[1]) > (a.temp[0] + a.temp[1]); return thi < tlo ? 'needs ' + (warmer ? 'warmer' : 'cooler') + ' water (' + b.temp[0] + ' to ' + b.temp[1] + '°F)' : 'prefers ' + (warmer ? 'warmer' : 'cooler') + ' water; the ranges share only ' + tlo + ' to ' + thi + '°F'; }
+  if (Math.min(a.ph[1], b.ph[1]) - Math.max(a.ph[0], b.ph[0]) < 0.3) return 'needs different water chemistry (pH ' + b.ph[0] + ' to ' + b.ph[1] + ')';
+  return null;
+}
+function tankmates(f) {
+  var good = [], bad = [];
+  FH.fish.forEach(function (o) {
+    if (o === f) return;
+    var why = pairProblem(f, o);
+    if (why) { bad.push({ o: o, why: why }); return; }
+    if (o.tank > Math.max(f.tank * 2, f.tank + 20)) return;   // would need a much bigger tank
+    if (isShrimp(o) && f.shrimp !== 'yes') return;           // baby shrimp would be eaten: not a clean recommendation
+    good.push(o);
+  });
+  var inv = function (o) { return o.group === 'Shrimp, snails and others'; };
+  good.sort(function (x, y) { return (y.beginner - x.beginner) || ((y.level !== f.level) - (x.level !== f.level)) || x.name.localeCompare(y.name); });
+  good = good.filter(function (o) { return !inv(o); }).slice(0, 10).concat(good.filter(inv).slice(0, 4));
+  var common = function (x) { return x.beginner ? 0 : 1; };
+  var water = function (x) { return /water/.test(x.why) ? 1 : 0; };
+  bad.sort(function (x, y) { return water(x) - water(y) || common(x.o) - common(y.o) || x.o.name.localeCompare(y.o.name); });
+  return { good: good, bad: bad.slice(0, 8) };
+}
 function viewAnimal(id) {
   var f = byId(FH.fish, id); if (!f) { viewFishDB(); return; }
   var flags = { nipper: 'Fin-nipper: keep away from long-finned fish.', longfin: 'Long fins: keep away from fin-nippers.', eatsSmall: 'Eats small fish once grown.', snailEater: 'Eats snails.', jumper: 'Jumps: keep a tight lid.', solitaryMale: 'Males fight: one male per tank.' };
-  var html = crumb([['Fish and invertebrates', '#/fish'], ['Species database', '#/fish/db'], [f.name, '']]) +
-    '<div class="fh-detail"><figure>' + photoBox(f.sci, groupEmoji(f.group), f.name) + '<figcaption class="fh-credit" id="cr-' + wikiTitle(f.sci).replace(/\W+/g, '_') + '"></figcaption></figure><div><h1>' + esc(f.name) + '</h1><p><i>' + esc(f.sci) + '</i> · ' + esc(f.group) + '</p>' +
-    '<div class="fh-facts">' + fact('Adult size', f.size + ' in (' + Math.round(f.size * 2.54) + ' cm)') + fact('Minimum tank', f.tank + ' gal (' + Math.round(f.tank * 3.785) + ' L)') + fact('Temperature', f.temp[0] + ' to ' + f.temp[1] + '°F (' + fToC(f.temp[0]) + ' to ' + fToC(f.temp[1]) + '°C)') + fact('pH', f.ph[0] + ' to ' + f.ph[1]) + fact('Hardness', esc(f.hard)) + fact('Temperament', TEMPER[f.temper]) + fact('Group', f.school > 1 ? f.school + ' or more' : 'Can live singly') + fact('Swims', LEVEL[f.level]) + fact('Shrimp', SHRIMP[f.shrimp]) + fact('Plants', f.plants === 'yes' ? 'Plant safe' : f.plants === 'mostly' ? 'Mostly plant safe' : 'Eats or uproots plants') + '</div>' +
-    '<p>' + esc(f.note) + '</p><p><b>Diet:</b> ' + esc(f.diet) + '</p>' +
-    (f.flags.length ? '<ul>' + f.flags.map(function (x) { return flags[x] ? '<li>' + flags[x] + '</li>' : ''; }).join('') + '</ul>' : '') +
+  var tm = tankmates(f);
+  var html = detailTop(f, [['Fish and invertebrates', '#/fish'], ['Species database', '#/fish/db'], [f.name, '']], f.group,
+      fact('Adult size', f.size + ' in (' + Math.round(f.size * 2.54) + ' cm)') + fact('Minimum tank', f.tank + ' gal (' + Math.round(f.tank * 3.785) + ' L)') + fact('Temperature', f.temp[0] + ' to ' + f.temp[1] + '°F (' + fToC(f.temp[0]) + ' to ' + fToC(f.temp[1]) + '°C)') + fact('pH', f.ph[0] + ' to ' + f.ph[1]) + fact('Hardness', esc(f.hard)) + fact('Lifespan', esc(f.life)) + fact('Temperament', TEMPER[f.temper]) + fact('Group', f.school > 1 ? f.school + ' or more' : 'Can live singly') + fact('Swims', LEVEL[f.level]) + fact('Shrimp', SHRIMP[f.shrimp]) + fact('Plants', f.plants === 'yes' ? 'Plant safe' : f.plants === 'mostly' ? 'Mostly plant safe' : 'Eats or uproots plants')) +
     (!f.beginner ? '<div class="fh-callout warn"><b>Not a first fish</b>Better once you have kept a tank for a while, because of its size, sensitivity or temperament.</div>' : '') +
-    '<div class="fh-row"><button type="button" class="btn btn-pri" onclick="stockAdd(\'' + f.id + '\');nav(\'#/tools/stocking\')">Add to stocking checker</button><a class="btn" href="https://en.wikipedia.org/wiki/' + encodeURIComponent(wikiTitle(f.sci).replace(/ /g, '_')) + '" target="_blank" rel="noopener">Wikipedia ↗</a><a class="btn" href="https://www.seriouslyfish.com/?s=' + encodeURIComponent(wikiTitle(f.sci)) + '" target="_blank" rel="noopener">Seriously Fish ↗</a></div>' +
-    (f.group === 'Shrimp, snails and others' && /shrimp/i.test(f.name) ? '<p class="fh-note">More on shrimp at <a href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a>.</p>' : '') +
-    '<p class="fh-note">Ranges are typical hobby guidance; individual fish and local strains vary. Check a detailed species profile before buying.</p></div></div>';
-  show(html, f.name);
+    '<div class="fh-grid2"><section class="fh-sec"><h2>About</h2>' + para(f.about) + para(f.note) + '</section><section class="fh-sec"><h2>In the wild</h2>' + para(f.origin) + '</section></div>' +
+    '<section class="fh-sec"><h2>Care</h2>' + para(f.care) + '<p><b>Diet:</b> ' + esc(f.diet) + '</p>' + (f.flags.length ? '<ul>' + f.flags.map(function (x) { return flags[x] ? '<li>' + flags[x] + '</li>' : ''; }).join('') + '</ul>' : '') +
+    '<div class="fh-row fh-noprint"><button type="button" class="btn btn-pri" onclick="stockAdd(\'' + f.id + '\');nav(\'#/tools/stocking\')">Add to stocking checker</button>' + (isShrimp(f) ? '<a class="btn" href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a>' : '') + '</div></section>' +
+    '<section class="fh-sec"><h2>Breeding</h2>' + para(f.breed) + '</section>' +
+    '<section class="fh-sec"><h2>Tankmates</h2><p class="fh-note">Worked out from the same rules as the <a href="#/tools/stocking">stocking checker</a>: shared temperature and pH, size, temperament, fins, and shrimp and snail safety. Always watch new additions.</p>' +
+      (tm.good.length ? '<h3>Usually good with</h3><div class="fh-jump">' + tm.good.map(function (o) { return '<a class="fh-chip" href="#/fish/db/' + o.id + '">' + esc(o.name) + '</a>'; }).join('') + '</div>' : '<p>Best kept on its own or in a species tank.</p>') +
+      (tm.bad.length ? '<h3>Avoid with</h3><ul class="fh-avoid">' + tm.bad.map(function (x) { return '<li><a href="#/fish/db/' + x.o.id + '">' + esc(x.o.name) + '</a>: ' + esc(x.why) + '</li>'; }).join('') + '</ul>' : '') + '</section>' +
+    galSection(f) +
+    '<p class="fh-note">Ranges are typical hobby guidance; individual fish and local strains vary. For more detail, see the species profile links above.</p>';
+  show(html, f.name, function () { galFill(f); });
 }
 
 // ─── plant database ───
@@ -3911,18 +4882,40 @@ function plantList() {
   });
   $('#p-count').textContent = list.length + ' of ' + FH.plants.length + ' plants';
   var el = $('#p-list'); el.innerHTML = list.map(function (p) {
-    return '<a class="fh-card" href="#/plants/db/' + p.id + '">' + photoBox(p.sci, plantEmoji(p.type), p.name) + '<span class="bd"><b>' + esc(p.name) + '</b><i>' + esc(p.sci) + '</i><span class="fh-tags"><span class="fh-tag">' + PTYPE[p.type] + '</span><span class="fh-tag">' + PLIGHT[p.light] + '</span><span class="fh-tag ' + (p.diff === 'easy' ? 'leaf' : p.diff === 'medium' ? 'warn' : 'bad') + '">' + PDIFF[p.diff] + '</span>' + (p.warn ? '<span class="fh-tag bad">Check rules</span>' : '') + '</span></span></a>';
+    return dbCard(p, '#/plants/db/' + p.id, '<span class="fh-tag">' + PTYPE[p.type] + '</span><span class="fh-tag">' + PLIGHT[p.light] + '</span><span class="fh-tag ' + (p.diff === 'easy' ? 'leaf' : p.diff === 'medium' ? 'warn' : 'bad') + '">' + PDIFF[p.diff] + '</span>' + (p.warn ? '<span class="fh-tag bad">Check rules</span>' : ''));
   }).join('') || '<p>No plants match. Clear a filter or two.</p>';
-  photoFill(el);
+  fillPhotos(el);
 }
 function viewPlant(id) {
   var p = byId(FH.plants, id); if (!p) { viewPlantDB(); return; }
-  var html = crumb([['Plants', '#/plants'], ['Plant database', '#/plants/db'], [p.name, '']]) +
-    '<div class="fh-detail"><figure>' + photoBox(p.sci, plantEmoji(p.type), p.name) + '<figcaption class="fh-credit" id="cr-' + wikiTitle(p.sci).replace(/\W+/g, '_') + '"></figcaption></figure><div><h1>' + esc(p.name) + '</h1><p><i>' + esc(p.sci) + '</i></p>' +
-    '<div class="fh-facts">' + fact('Type', PTYPE[p.type]) + fact('Light', PLIGHT[p.light]) + fact('CO2', PCO2[p.co2]) + fact('Growth', p.growth.charAt(0).toUpperCase() + p.growth.slice(1)) + fact('Placement', PPLACE[p.place]) + fact('Difficulty', PDIFF[p.diff]) + fact('Feeds', PFEED[p.feed]) + fact('Temperature', p.temp[0] + ' to ' + p.temp[1] + '°F (' + fToC(p.temp[0]) + ' to ' + fToC(p.temp[1]) + '°C)') + '</div>' +
-    '<p>' + esc(p.note) + '</p>' + (p.warn ? '<div class="fh-callout warn"><b>Check the rules</b>' + esc(p.warn) + '</div>' : '') +
-    '<div class="fh-row"><a class="btn" href="#/plants/planting">How to plant it</a><a class="btn" href="https://en.wikipedia.org/wiki/' + encodeURIComponent(wikiTitle(p.sci).replace(/ /g, '_')) + '" target="_blank" rel="noopener">Wikipedia ↗</a></div></div></div>';
-  show(html, p.name);
+  var similar = FH.plants.filter(function (o) { return o !== p && o.type === p.type && !(o.warn && /Noxious/.test(o.warn)); }).slice(0, 8);
+  var html = detailTop(p, [['Plants', '#/plants'], ['Plant database', '#/plants/db'], [p.name, '']], PTYPE[p.type],
+      fact('Light', PLIGHT[p.light]) + fact('CO2', PCO2[p.co2]) + fact('Growth', p.growth.charAt(0).toUpperCase() + p.growth.slice(1)) + fact('Placement', PPLACE[p.place]) + fact('Difficulty', PDIFF[p.diff]) + fact('Feeds', PFEED[p.feed]) + fact('Temperature', p.temp[0] + ' to ' + p.temp[1] + '°F (' + fToC(p.temp[0]) + ' to ' + fToC(p.temp[1]) + '°C)')) +
+    (p.warn ? '<div class="fh-callout warn"><b>Check the rules</b>' + esc(p.warn) + '</div>' : '') +
+    '<div class="fh-grid2"><section class="fh-sec"><h2>About</h2>' + para(p.about) + para(p.note) + '</section><section class="fh-sec"><h2>In the wild</h2>' + para(p.origin) + '</section></div>' +
+    '<section class="fh-sec"><h2>Care</h2>' + para(p.care) + '<p class="fh-noprint"><a href="#/plants/planting">How to plant each type</a> · <a href="#/plants/fert">Fertilizer</a> · <a href="#/tools/plants">Plant planner</a></p></section>' +
+    '<section class="fh-sec"><h2>Propagation</h2>' + para(p.prop) + '</section>' +
+    (similar.length ? '<section class="fh-sec"><h2>Similar plants</h2><div class="fh-jump">' + similar.map(function (o) { return '<a class="fh-chip" href="#/plants/db/' + o.id + '">' + esc(o.name) + '</a>'; }).join('') + '</div></section>' : '') +
+    galSection(p);
+  show(html, p.name, function () { galFill(p); });
+}
+
+// ─── hitchhikers and algae ───
+var VERDICT = { helpful: ['Helpful', 'leaf'], harmless: ['Harmless', 'leaf'], pest: ['Nuisance', 'warn'], harmful: ['Can cause harm', 'bad'] };
+function viewCritters() {
+  var html = crumb([['Fish and invertebrates', '#/fish'], ['Hitchhikers and algae', '']]) + '<h1>🔬 Hitchhikers and algae</h1><p class="fh-lead">Tiny animals and algae that turn up on their own, usually riding in on plants. Most are harmless; a few need action. For a closer look under a microscope, see the <a href="https://beneathtrees.org/Microscopy_Guide/" target="_blank" rel="noopener">Microscopic Life Field Guide ↗</a>.</p>' +
+    ['animal', 'algae'].map(function (k) { var list = FH.critters.filter(function (c) { return c.kind === k; }); return '<h2>' + (k === 'animal' ? 'Animals' : 'Algae and cyanobacteria') + '</h2><div class="fh-cards">' + list.map(function (c) { var v = VERDICT[c.verdict]; return dbCard(c, '#/critters/' + c.id, '<span class="fh-tag ' + v[1] + '">' + v[0] + '</span><span class="fh-tag">' + esc(c.size) + '</span>'); }).join('') + '</div>'; }).join('');
+  show(html, 'Hitchhikers and algae');
+}
+function viewCritter(id) {
+  var c = byId(FH.critters, id); if (!c) { viewCritters(); return; }
+  var v = VERDICT[c.verdict];
+  var html = detailTop(c, [['Fish and invertebrates', '#/fish'], ['Hitchhikers and algae', '#/critters'], [c.name, '']], c.kind === 'algae' ? 'Algae' : 'Hitchhiker',
+      fact('Verdict', v[0]) + fact('Size', esc(c.size))) +
+    '<section class="fh-sec"><h2>What it is</h2>' + para(c.what) + '</section><div class="fh-grid2"><section class="fh-sec"><h2>Why it appears</h2>' + para(c.why) + '</section><section class="fh-sec"><h2>What to do</h2>' + para(c.todo) + '</section></div>' +
+    (c.mlg ? '<p class="fh-note">See it up close: search for “' + esc(c.mlg) + '” in the <a href="https://beneathtrees.org/Microscopy_Guide/" target="_blank" rel="noopener">Microscopic Life Field Guide ↗</a>.</p>' : '') +
+    '<p class="fh-note">Before any treatment, read the label for shrimp, snail and plant safety, and remove activated carbon. See <a href="#/trouble">Troubleshooting</a>.</p>' + galSection(c);
+  show(html, c.name, function () { galFill(c); });
 }
 
 // ─── tools hub ───
@@ -4245,7 +5238,7 @@ function viewGlossary() {
 }
 function glFilter(q) { q = q.trim().toLowerCase(); $$('#gl-list>div').forEach(function (d) { d.style.display = !q || d.getAttribute('data-t').indexOf(q) >= 0 ? '' : 'none'; }); }
 function viewSources() {
-  var html = '<h1>📚 Sources</h1><p class="fh-lead">Where the guidance in this handbook comes from. Hobby numbers (light levels, stocking, dosing) are widely used rules of thumb; extension and government sources back the science and the rules.</p><section class="fh-sec"><ul class="fh-src">' + FH.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener"><b>' + esc(s.title) + '</b></a><br><small>' + esc(s.publisher) + '</small><br>' + esc(s.note) + '</li>'; }).join('') + '</ul></section><section class="fh-sec"><h2>Photos</h2><p>Species and plant photos load from Wikipedia articles, limited to freely licensed images, with a credit link to each file page under the photo. They need an internet connection; without one, an emoji stands in.</p></section>';
+  var html = '<h1>📚 Sources</h1><p class="fh-lead">Where the guidance in this handbook comes from. Species cards draw on the species profiles linked from each card (Seriously Fish, FishBase, Wikipedia) and on widely agreed hobby experience. Hobby numbers (light levels, stocking, dosing) are widely used rules of thumb; extension and government sources back the science and the rules.</p><section class="fh-sec"><ul class="fh-src">' + FH.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener"><b>' + esc(s.title) + '</b></a><br><small>' + esc(s.publisher) + '</small><br>' + esc(s.note) + '</li>'; }).join('') + '</ul></section><section class="fh-sec"><h2>Photos</h2><p>Every animal, plant and hitchhiker has its own photo, found in this order: a hand-chosen Wikimedia Commons file where one is set, the lead image of its Wikipedia article, a Wikimedia Commons file search, then the iNaturalist taxon photo. Only freely licensed photos are used, and each shows its author, license and a link to its source. The More photos gallery on each page shows freely licensed iNaturalist photos. Photos need an internet connection; until one loads, an emoji stands in. Owners can review every photo with the <a href="#/help/photos">Photo check</a>.</p></section>';
   show(html, 'Sources');
 }
 function viewHelp() {
@@ -4254,12 +5247,14 @@ function viewHelp() {
     ['Strips or a liquid kit?', 'Strips are quick and cover many tests at once. Liquid kits are more precise, especially for ammonia, which most strips do not test. Many keepers use both.'],
     ['How often should I change water?', 'About 25% every week suits most tanks. Heavily stocked tanks need more; lightly stocked, heavily planted tanks can go longer. Let your nitrate readings decide.'],
     ['Does my data go anywhere?', 'No. The tools save to this browser only. Use the backup buttons to keep a copy or move it to another device.'],
-    ['Does it work offline?', 'Yes, after the first visit, as long as your browser keeps the page. Photos need an internet connection.'],
+    ['Does it work offline?', 'Yes, after the first visit, as long as your browser keeps the page. Photos need an internet connection the first time; after that they are remembered for a month.'],
+    ['A photo shows the wrong species.', 'Use the <a href="#/help/photos">Photo check</a> below: find the entry, press Find photos, and choose a better one. Download your picks and send them in so they can be built into the guide.'],
     ['I found a mistake or want something added.', 'Wonderful: this is a first edition and it will keep growing. Tell the person who shared it with you, or reach out through beneathtrees.org.']
   ];
   var html = '<h1>❓ Help and FAQ</h1><section class="fh-sec fh-faq"><h2>Questions</h2>' + faq.map(function (q) { return '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</section>' +
     '<section class="fh-sec"><h2>Getting around</h2><ul><li>On a computer, use the tabs at the top. On a phone, use the bar at the bottom; <b>More</b> holds the rest.</li><li>Search from the <a href="#/">home page</a>.</li><li>The theme button switches between Auto (follows your device), Light and Dark.</li><li>Keyboard: Tab moves between controls; Enter or Space activates them; Escape closes the More menu.</li></ul></section>' +
     '<section class="fh-sec"><h2>More from beneathtrees.org</h2><ul class="fh-fam">' + FH.family.map(function (f) { return '<li><a href="https://beneathtrees.org/' + f[0] + '/" target="_blank" rel="noopener"><span aria-hidden="true">' + f[3] + '</span><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></a></li>'; }).join('') + '</ul><p><a href="https://beneathtrees.org/" target="_blank" rel="noopener">All guides at beneathtrees.org ↗</a></p></section>' +
+    '<section class="fh-sec" id="s-photos"><h2>Photo check</h2><p>Photos load from Wikipedia, Wikimedia Commons and iNaturalist, free licenses only, each credited. Run the check to re-test every animal, plant and hitchhiker and list any missing, repeated or wrong-looking photos.</p><button type="button" class="btn" onclick="photoCheck()">Run photo check</button><div id="photo-check" aria-live="polite"></div></section>' +
     '<section class="fh-sec"><h2>About</h2><p>The Freshwater Handbook v' + FH.version + ' (' + FH.built + '). General information for hobbyists, not veterinary advice. Never release aquarium plants or animals into the wild.</p><button type="button" class="btn btn-s" onclick="confirmTap(this,\'Tap again to erase\',function(){Object.keys(FH.store).forEach(function(k){try{localStorage.removeItem(FH.store[k]);}catch(e){}});location.reload();})">Erase all saved data on this device</button></section>';
   show(html, 'Help');
 }
