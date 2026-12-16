@@ -146,7 +146,8 @@ ul{padding-left:1.3em}li{margin:0 0 .35em}
 .fh-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}.fh-pn .btn{flex:1 1 220px}
 
 /* tables */
-.fh-tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 .8em}
+.fh-tw{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 .8em}
+/* position:relative keeps screen-reader-only labels inside wide tables from widening the page (that would break the Firefox bottom bar) */
 table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
 .fh-t th,.fh-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .fh-t th{background:var(--card2);color:var(--ink2);font-weight:700}
@@ -244,6 +245,44 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
 .fh-dbsw.on{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 .fh-dbsw.on small{background:transparent;color:var(--on-pri);box-shadow:inset 0 0 0 1.5px currentColor}
 @media (max-width:560px){.fh-dbnav.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fh-dbsw{flex-direction:column;justify-content:center;text-align:center;gap:2px;border-radius:12px;padding:8px 4px;font-size:.8rem;line-height:1.2}.fh-dbsw>span{font-size:1.2rem}}
+
+/* My tanks and the v1.2 tools */
+.fh-tankbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.fh-tankbar label{font-weight:700;font-size:.9rem;color:var(--ink2)}
+.fh-tankbar select{width:auto;flex:1 1 180px;max-width:340px}
+.fh-tankhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.fh-tankhead>div:first-child{min-width:0;flex:1 1 300px}
+.fh-tanks .fh-tank .bd{padding:14px}
+.fh-tank{color:var(--ink);text-decoration:none}
+.fh-tank-last{display:block;margin-top:8px;color:var(--ink3);font-size:.84rem}
+.fh-tank-new{align-items:center;justify-content:center;text-align:center;gap:4px;padding:20px;cursor:pointer;border-style:dashed;color:var(--ink);font:inherit;min-height:150px}
+.fh-tank-new .ic{font-size:2rem;line-height:1;color:var(--pri)}
+.fh-tank-new small{color:var(--ink3)}
+.fh-hometank .fh-out{margin-top:4px}
+.fh-stat .u{font:600 .8rem var(--f-body);color:var(--ink3)}
+.fh-minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:10px}
+.fh-mini{margin:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fh-mini figcaption{font-size:.86rem;color:var(--ink2);margin-bottom:2px}
+.fh-mini svg{display:block;width:100%;height:auto}
+td.off{color:var(--bad);font-weight:700}
+.fh-tests{font-size:.88rem}.fh-tests th,.fh-tests td{white-space:nowrap;padding:6px 8px}.fh-tests td:first-child,.fh-tests th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.fh-swipe{display:none}@media (max-width:760px){.fh-swipe{display:block}}
+.fh-shop{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.fh-shop li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);margin:0}
+.fh-shop label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;min-width:0;flex:1}
+.fh-shop label input{margin-top:3px;flex-shrink:0}
+.fh-shop small{display:block;color:var(--ink3);font-size:.84rem}
+.fh-shop li.done b{text-decoration:line-through;color:var(--ink3)}
+.fh-shop a{font-size:.86rem;font-weight:600;white-space:nowrap}
+.fh-cmpbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:var(--pri-pale);border:1px solid var(--line2);font-weight:600}
+.fh-cmp table{min-width:560px}
+.fh-cmp thead th{vertical-align:top;min-width:150px}
+.fh-cmp thead th a{color:var(--ink);text-decoration:none}
+.fh-cmp thead .fh-ph{border-radius:8px;margin-bottom:6px}
+.fh-cmp tbody th,.fh-cmp thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card2);white-space:normal;min-width:92px;width:100px}
+label.ck{display:flex;align-items:center;gap:8px;font-weight:600}
+textarea{font:inherit;font-size:16px}
+@media print{.fh-tankbar,.fh-cmpbar{display:none!important}.fh-shop a{display:none}}
 /* tools */
 .fh-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px 14px;align-items:end}
 .fh-form label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;color:var(--ink2);min-width:0}
@@ -305,6 +344,7 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
     <button type="button" class="fh-tab" data-v="water" onclick="nav('#/water')">Water</button>
     <button type="button" class="fh-tab" data-v="plants" onclick="nav('#/plants')">Plants</button>
     <button type="button" class="fh-tab" data-v="fish" onclick="nav('#/fish')">Fish</button>
+    <button type="button" class="fh-tab" data-v="tanks" onclick="nav('#/tanks')">My tanks</button>
     <button type="button" class="fh-tab" data-v="tools" onclick="nav('#/tools')">Tools</button>
     <button type="button" class="fh-tab" data-v="gear" onclick="nav('#/gear')">Gear</button>
   </nav>
@@ -324,6 +364,7 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
   <button type="button" data-v="more" onclick="fhMore(true)" aria-haspopup="dialog"><span>☰</span>More</button>
 </nav>
 <div id="fh-more" class="fh-sheet-wrap" onclick="if(event.target===this)fhMore(false)"><div class="fh-sheet" role="dialog" aria-modal="true" aria-label="More"><div class="fh-sheet-grab"></div>
+  <button type="button" onclick="fhMore(false);nav('#/tanks')"><span>🐠</span>My tanks</button>
   <button type="button" onclick="fhMore(false);nav('#/setup')"><span>🧰</span>Setup and cycling</button>
   <button type="button" onclick="fhMore(false);nav('#/water')"><span>🧪</span>Water testing</button>
   <button type="button" onclick="fhMore(false);nav('#/filters')"><span>🌀</span>Filters and media</button>
@@ -344,7 +385,7 @@ table.fh-t{border-collapse:collapse;width:100%;font-size:.93rem}
 <script data-file="data/content.js">
 // The Freshwater Handbook content and databases. Generated by gen_content.py; edit there, not here.
 var FH = {
-"version": "1.1.2",
+"version": "1.2.0",
 "built": "2026-12-16",
 "pages": {
 "setup": {
@@ -4315,7 +4356,7 @@ var FH = {
 ]
 ]
 };
-FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v2', gallery: 'fh.gallery.v1', picks: 'fh.photopicks.v1' };
+FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v2', gallery: 'fh.gallery.v1', picks: 'fh.photopicks.v1', tanks: 'fh.tanks.v1', compare: 'fh.compare.v1' };
 // To earn Amazon Associates commission on Gear links, set your tracking ID here (for example 'yourtag-20'). Leave blank for plain links.
 var AMAZON_TAG = '';
 </script>
@@ -4672,7 +4713,7 @@ var NAVMAP = { critters: 'fish', home: 'home', learn: 'learn', setup: 'learn', f
 function setTabs(v) {
   var k = NAVMAP[v] || 'home';
   $$('.fh-tab').forEach(function (b) { var on = b.getAttribute('data-v') === k; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  var mk = k === 'water' ? 'learn' : (k === 'gear' ? 'more' : k);
+  var mk = k === 'water' ? 'learn' : (k === 'gear' || k === 'tanks' ? 'more' : k);
   $$('#fh-bottom button').forEach(function (b) { var on = b.getAttribute('data-v') === mk; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 function crumb(items) { return '<nav class="fh-crumb" aria-label="Breadcrumb">' + items.map(function (it, i) { return i < items.length - 1 ? '<button type="button" onclick="nav(\'' + it[1] + '\')">' + esc(it[0]) + '</button><span aria-hidden="true">›</span>' : '<span aria-current="page">' + esc(it[0]) + '</span>'; }).join('') + '</nav>'; }
@@ -4700,6 +4741,7 @@ function route() {
     if (v === 'home') viewHome();
     else if (v === 'learn') viewLearn();
     else if ((v === 'plants' || v === 'fish') && parts[1] === 'db') { if (parts[2]) (v === 'plants' ? viewPlant(parts[2]) : viewAnimal(parts[2])); else (v === 'plants' ? viewPlantDB() : viewFishDB()); }
+    else if (v === 'tanks') { if (parts[1]) viewTank(parts[1], parts[2]); else viewTanks(); }
     else if (v === 'critters') { if (parts[1]) viewCritter(parts[1]); else viewCritters(); }
     else if (FH.pages[v]) viewPage(v, parts[1]);
     else if (v === 'tools') { if (parts[1] && TOOL_VIEWS[parts[1]]) TOOL_VIEWS[parts[1]](); else viewTools(); }
@@ -4734,12 +4776,19 @@ function dbButtons(current, only) {
 function viewHome() {
   var path = [['setup', 'Set up the tank', 'Pick a tank and the essentials'], ['setup/fishless', 'Cycle it first', 'Grow the bacteria before fish'], ['water', 'Learn the tests', 'What each strip reading means'], ['filters', 'Choose a filter', 'And keep its bacteria alive'], ['plants', 'Add plants', 'Light, fertilizer and CO2'], ['fish', 'Choose fish', 'That suit your water and each other'], ['maintenance', 'Keep it healthy', 'A simple weekly routine']];
   var html = '<section class="fh-hero"><div class="fh-eyebrow">Freshwater aquariums, start to finish</div><h1>The Freshwater Handbook</h1><p class="fh-lead">A friendly guide for new and growing fishkeepers: setting up and cycling a tank, reading test strips, choosing filters, growing healthy plants, picking fish that get along, and keeping it all running.</p><div class="fh-row"><button type="button" class="btn btn-pri" onclick="nav(\'#/setup\')">Start here</button><button type="button" class="btn" onclick="nav(\'#/tools/strip\')">Check my test strip</button></div>' + heroArt() + '</section>' +
+    homeTank() +
     '<section class="fh-sec"><h2>Search the handbook</h2><label class="sr" for="fh-q">Search</label><input id="fh-q" class="fh-search" type="search" placeholder="Try: cloudy water, nitrite, Java fern, betta" autocomplete="off" oninput="doSearch(this.value)"><div id="fh-results" aria-live="polite"></div></section>' +
     '<h2>New to aquariums? Follow the path</h2><div class="fh-tiles">' + path.map(function (p, i) { return '<a class="fh-tile" href="#/' + p[0] + '"><span class="ic">' + (i + 1) + '</span><span><b>' + p[1] + '</b><small>' + p[2] + '</small></span></a>'; }).join('') + '</div>' +
-    '<h2>Tools</h2><div class="fh-tiles">' + TOOLS.map(function (t) { return '<a class="fh-tile" href="#/tools/' + t.id + '"><span class="ic">' + t.icon + '</span><span><b>' + t.name + '</b><small>' + t.blurb + '</small></span></a>'; }).join('') + '</div>' +
+    '<h2>Tools</h2><div class="fh-tiles">' + TOOLS.map(function (t) { return '<a class="fh-tile" href="' + (t.href || '#/tools/' + t.id) + '"><span class="ic">' + t.icon + '</span><span><b>' + t.name + '</b><small>' + t.blurb + '</small></span></a>'; }).join('') + '</div>' +
     '<h2>Picture databases</h2>' + dbButtons() + '<h2>Browse</h2><div class="fh-tiles"><a class="fh-tile" href="#/trouble"><span class="ic">🩺</span><span><b>Troubleshooting</b><small>Cloudy water, algae and sick fish</small></span></a><a class="fh-tile" href="#/gear"><span class="ic">🛒</span><span><b>Gear</b><small>Test kits, filters, lights and more</small></span></a></div>' +
     '<div class="fh-callout ok"><b>Going deeper?</b>Two sister guides cover special kinds of tanks: <a href="https://beneathtrees.org/Living_Water/" target="_blank" rel="noopener">Living Water ↗</a> for soil-based Walstad tanks without filters, and <a href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a> for keeping and breeding shrimp.</div>';
   show(html, '');
+}
+function homeTank() {
+  var t = T(), used = t.items.length || t.plantsList.length || t.tests.length || t.cycle.entries.length || t.log.hist.length || TANKS.list.length > 1;
+  if (!used) return '<section class="fh-sec fh-hometank"><h2>🐠 My tanks</h2><p>Save your tank once: its fish, plants, water tests and maintenance stay together, and every tool fills itself in. Nothing leaves this device.</p><div class="fh-row"><a class="btn btn-pri" href="#/tanks/' + t.id + '/edit">Set up my tank</a><a class="btn" href="#/tanks">What is this?</a></div></section>';
+  var f = analyzeTests(t), due = t.log.tasks.filter(function (x) { return x.last && logDue(x).d <= 0; }).length;
+  return '<section class="fh-sec fh-hometank"><h2>🐠 ' + esc(t.name) + '</h2>' + latestGrid(t) + (f.length ? adviceList(f.slice(0, 2)) : '') + '<div class="fh-row"><a class="btn btn-pri" href="#/tanks/' + t.id + '">Open tank page</a><a class="btn" href="#/tools/tests">🧪 Add a test</a>' + (due ? '<a class="btn" href="#/tools/log">' + due + ' task' + (due > 1 ? 's' : '') + ' due</a>' : '') + (TANKS.list.length > 1 ? '<a class="btn" href="#/tanks">All ' + TANKS.list.length + ' tanks</a>' : '') + '</div></section>';
 }
 function heroArt() {
   return '<svg viewBox="0 0 380 220" aria-hidden="true" focusable="false"><path d="M0 170 C60 150 110 185 190 165 C260 148 320 170 380 160 V220 H0Z" style="fill:var(--pri-pale)"/>' +
@@ -4810,7 +4859,7 @@ var SHRIMP = { yes: 'Safe with shrimp', babies: 'Eats baby shrimp', no: 'Eats sh
 function groupEmoji(g) { return { 'Tetras': '🐟', 'Rasboras and danios': '🐟', 'Livebearers': '🐠', 'Gouramis and bettas': '🐠', 'Catfish and plecos': '🐡', 'Loaches': '🐍', 'Cichlids': '🐠', 'Barbs': '🐟', 'Rainbowfish': '🌈', 'Other tropical fish': '🐡', 'Coldwater fish': '🐟', 'Shrimp, snails and others': '🦐' }[g] || '🐟'; }
 function groups() { var g = []; FH.fish.forEach(function (f) { if (g.indexOf(f.group) < 0) g.push(f.group); }); return g; }
 function viewFishDB() {
-  var html = crumb([['Fish and invertebrates', '#/fish'], ['Species database', '']]) + dbButtons('fish') + '<h1>🐟 Species database</h1><p class="fh-lead">Adult size, minimum tank, water and tankmate notes. Tap a species for details, or add it to the <a href="#/tools/stocking">stocking checker</a>.</p>' +
+  var html = crumb([['Fish and invertebrates', '#/fish'], ['Species database', '']]) + dbButtons('fish') + cmpBar() + '<h1>🐟 Species database</h1><p class="fh-lead">Adult size, minimum tank, water and tankmate notes. Tap a species for details, or add it to the <a href="#/tools/stocking">stocking checker</a>.</p>' +
     '<div class="fh-filters"><label>Search<input type="search" id="f-q" value="' + esc(FDB.q) + '" placeholder="Name or scientific name" oninput="FDB.q=this.value;fishList()"></label>' +
     '<label>Group<select id="f-group" onchange="FDB.group=this.value;fishList()"><option value="">All groups</option>' + groups().map(function (g) { return '<option' + (FDB.group === g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select></label>' +
     '<label>Fits my tank<select id="f-tank" onchange="FDB.tank=this.value;fishList()"><option value="">Any size</option>' + [5, 10, 20, 29, 40, 55, 75, 125].map(function (g) { return '<option value="' + g + '"' + (String(FDB.tank) === String(g) ? ' selected' : '') + '>' + g + ' gallons (' + Math.round(g * 3.785) + ' L)</option>'; }).join('') + '</select></label>' +
@@ -4892,7 +4941,7 @@ function viewAnimal(id) {
     (!f.beginner ? '<div class="fh-callout warn"><b>Not a first fish</b>Better once you have kept a tank for a while, because of its size, sensitivity or temperament.</div>' : '') +
     '<div class="fh-grid2"><section class="fh-sec"><h2>About</h2>' + para(f.about) + para(f.note) + '</section><section class="fh-sec"><h2>In the wild</h2>' + para(f.origin) + '</section></div>' +
     '<section class="fh-sec"><h2>Care</h2>' + para(f.care) + '<p><b>Diet:</b> ' + esc(f.diet) + '</p>' + (f.flags.length ? '<ul>' + f.flags.map(function (x) { return flags[x] ? '<li>' + flags[x] + '</li>' : ''; }).join('') + '</ul>' : '') +
-    '<div class="fh-row fh-noprint"><button type="button" class="btn btn-pri" onclick="stockAdd(\'' + f.id + '\');nav(\'#/tools/stocking\')">Add to stocking checker</button>' + (isShrimp(f) ? '<a class="btn" href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a>' : '') + '</div></section>' +
+    '<div class="fh-row fh-noprint"><button type="button" class="btn btn-pri" onclick="tankAddFish(\'' + f.id + '\')">➕ Add to ' + esc(T().name) + '</button>' + cmpButton(f.id) + '<a class="btn" href="#/tools/stocking">🐠 Stocking checker</a>' + (isShrimp(f) ? '<a class="btn" href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a>' : '') + '</div></section>' +
     '<section class="fh-sec"><h2>Breeding</h2>' + para(f.breed) + '</section>' +
     '<section class="fh-sec"><h2>Tankmates</h2><p class="fh-note">Worked out from the same rules as the <a href="#/tools/stocking">stocking checker</a>: shared temperature and pH, size, temperament, fins, and shrimp and snail safety. Always watch new additions.</p>' +
       (tm.good.length ? '<h3>Usually good with</h3><div class="fh-jump">' + tm.good.map(function (o) { return '<a class="fh-chip" href="#/fish/db/' + o.id + '">' + esc(o.name) + '</a>'; }).join('') + '</div>' : '<p>Best kept on its own or in a species tank.</p>') +
@@ -4913,7 +4962,7 @@ var PFEED = { water: 'From the water (liquid fertilizer)', roots: 'Through roots
 function plantEmoji(t) { return { floating: '🍃', stem: '🌿', rosette: '🌱', epiphyte: '🪴', moss: '🟢', carpet: '🌾', bulb: '🪷' }[t] || '🌿'; }
 function sel(label, obj, key, store, fn) { return '<label>' + label + '<select onchange="' + store + '.' + key + '=this.value;' + fn + '()"><option value="">Any</option>' + Object.keys(obj).map(function (k) { return '<option value="' + k + '"' + (window[store][key] === k ? ' selected' : '') + '>' + obj[k] + '</option>'; }).join('') + '</select></label>'; }
 function viewPlantDB() {
-  var html = crumb([['Plants', '#/plants'], ['Plant database', '']]) + dbButtons('plants') + '<h1>🌿 Plant database</h1><p class="fh-lead">Filter by what your tank offers. Low light and no CO2 is the easy, forgiving starting point.</p>' +
+  var html = crumb([['Plants', '#/plants'], ['Plant database', '']]) + dbButtons('plants') + cmpBar() + '<h1>🌿 Plant database</h1><p class="fh-lead">Filter by what your tank offers. Low light and no CO2 is the easy, forgiving starting point.</p>' +
     '<div class="fh-filters"><label>Search<input type="search" value="' + esc(PDB.q) + '" placeholder="Name or scientific name" oninput="PDB.q=this.value;plantList()"></label>' + sel('Type', PTYPE, 'type', 'PDB', 'plantList') + sel('Light', PLIGHT, 'light', 'PDB', 'plantList') + sel('CO2', PCO2, 'co2', 'PDB', 'plantList') + sel('Difficulty', PDIFF, 'diff', 'PDB', 'plantList') + '</div><p class="fh-note" id="p-count" aria-live="polite"></p><div class="fh-cards" id="p-list"></div>';
   show(html, 'Plant database', plantList);
 }
@@ -4935,7 +4984,7 @@ function viewPlant(id) {
       fact('Light', PLIGHT[p.light]) + fact('CO2', PCO2[p.co2]) + fact('Growth', p.growth.charAt(0).toUpperCase() + p.growth.slice(1)) + fact('Placement', PPLACE[p.place]) + fact('Difficulty', PDIFF[p.diff]) + fact('Feeds', PFEED[p.feed]) + fact('Temperature', p.temp[0] + ' to ' + p.temp[1] + '°F (' + fToC(p.temp[0]) + ' to ' + fToC(p.temp[1]) + '°C)')) +
     (p.warn ? '<div class="fh-callout warn"><b>Check the rules</b>' + esc(p.warn) + '</div>' : '') +
     '<div class="fh-grid2"><section class="fh-sec"><h2>About</h2>' + para(p.about) + para(p.note) + '</section><section class="fh-sec"><h2>In the wild</h2>' + para(p.origin) + '</section></div>' +
-    '<section class="fh-sec"><h2>Care</h2>' + para(p.care) + '<p class="fh-noprint"><a href="#/plants/planting">How to plant each type</a> · <a href="#/plants/fert">Fertilizer</a> · <a href="#/tools/plants">Plant planner</a></p></section>' +
+    '<section class="fh-sec"><h2>Care</h2>' + para(p.care) + '<div class="fh-row fh-noprint">' + (p.warn && /Noxious/.test(p.warn) ? '' : '<button type="button" class="btn btn-pri" onclick="tankAddPlant(\'' + p.id + '\')">➕ Add to ' + esc(T().name) + '</button>') + cmpButton(p.id) + '</div><p class="fh-noprint"><a href="#/plants/planting">How to plant each type</a> · <a href="#/plants/fert">Fertilizer</a> · <a href="#/tools/plants">Plant planner</a></p></section>' +
     '<section class="fh-sec"><h2>Propagation</h2>' + para(p.prop) + '</section>' +
     (similar.length ? '<section class="fh-sec"><h2>Similar plants</h2><div class="fh-jump">' + similar.map(function (o) { return '<a class="fh-chip" href="#/plants/db/' + o.id + '">' + esc(o.name) + '</a>'; }).join('') + '</div></section>' : '') +
     galSection(p);
@@ -4962,7 +5011,7 @@ function viewCritter(id) {
 
 // ─── tools hub ───
 function viewTools() {
-  show('<h1>🧮 Tools</h1><p class="fh-lead">Six tools for the everyday jobs. Anything you enter stays on this device; nothing is sent anywhere.</p><div class="fh-tiles">' + TOOLS.map(function (t) { return '<a class="fh-tile" href="#/tools/' + t.id + '"><span class="ic">' + t.icon + '</span><span><b>' + t.name + '</b><small>' + t.blurb + '</small></span></a>'; }).join('') + '</div>', 'Tools');
+  show('<h1>🧮 Tools</h1><p class="fh-lead">Six tools for the everyday jobs. Anything you enter stays on this device; nothing is sent anywhere.</p><div class="fh-tiles">' + TOOLS.map(function (t) { return '<a class="fh-tile" href="' + (t.href || '#/tools/' + t.id) + '"><span class="ic">' + t.icon + '</span><span><b>' + t.name + '</b><small>' + t.blurb + '</small></span></a>'; }).join('') + '</div>', 'Tools');
 }
 function toolHead(id) { var t = byId(TOOLS, id); return crumb([['Tools', '#/tools'], [t.name, '']]) + '<h1>' + t.icon + ' ' + t.name + '</h1>'; }
 var TS = sget(FH.store.tools, {});
@@ -4972,7 +5021,7 @@ function tsave() { sset(FH.store.tools, TS); }
 // Free (un-ionized) ammonia fraction, Emerson et al. 1975: pKa = 0.09018 + 2729.92 / T(K)
 function nh3Fraction(ph, tf) { var tk = (tf - 32) * 5 / 9 + 273.15, pka = 0.09018 + 2729.92 / tk; return 1 / (Math.pow(10, pka - ph) + 1); }
 function viewStrip() {
-  var s = TS.strip || { hu: 'ppm', kind: 'tropical' };
+  var s = TS.strip || { hu: 'ppm', kind: T().kind };
   function f(id, label, ph) { return '<label>' + label + '<input inputmode="decimal" id="st-' + id + '" value="' + esc(s[id] == null ? '' : s[id]) + '" placeholder="' + ph + '" oninput="stripRun()"></label>'; }
   var html = toolHead('strip') + '<p class="fh-lead">Type the numbers from your strip or liquid kit (leave blank what you did not test). Advice updates as you type, most urgent first.</p>' +
     '<section class="fh-sec"><div class="fh-form">' +
@@ -4980,7 +5029,7 @@ function viewStrip() {
     f('ammonia', 'Ammonia (ppm)', 'e.g. 0.25') + f('nitrite', 'Nitrite (ppm)', 'e.g. 0') + f('nitrate', 'Nitrate (ppm)', 'e.g. 20') + f('ph', 'pH', 'e.g. 7.2') +
     '<label>Hardness units<select id="st-hu" onchange="stripRun()"><option value="ppm"' + (s.hu === 'ppm' ? ' selected' : '') + '>ppm (most strips)</option><option value="deg"' + (s.hu === 'deg' ? ' selected' : '') + '>degrees (dKH, dGH)</option></select></label>' +
     f('kh', 'KH', 'e.g. 80') + f('gh', 'GH', 'e.g. 120') + f('cl', 'Chlorine (ppm)', 'e.g. 0') + f('temp', 'Temperature (°F)', 'e.g. 77') +
-    '</div><div class="fh-row" style="margin-top:12px"><button type="button" class="btn btn-s" onclick="stripClear()">Clear readings</button></div></section><section class="fh-sec" aria-live="polite"><h2>What it means</h2><div id="st-out"></div></section>' +
+    '</div><div class="fh-row" style="margin-top:12px"><button type="button" class="btn btn-s btn-pri" onclick="stripSave()">📊 Save to ' + esc(T().name) + '’s test log</button><button type="button" class="btn btn-s" onclick="stripClear()">Clear readings</button></div></section><section class="fh-sec" aria-live="polite"><h2>What it means</h2><div id="st-out"></div></section>' +
     '<p class="fh-note">Read each pad at the exact time on the package, in daylight. Strips are approximate; confirm alarming results with a liquid kit. <a href="#/water">How to read strips well</a>.</p>';
   show(html, 'Test strip helper', stripRun);
 }
@@ -5055,7 +5104,7 @@ function stripRun() {
 var CYC = sget(FH.store.cycle, { start: '', method: 'fishless', gal: '', entries: [] });
 function csave() { sset(FH.store.cycle, CYC); }
 function viewCycle() {
-  var html = toolHead('cycle') + '<p class="fh-lead">Log ammonia, nitrite and nitrate every two or three days while your tank cycles. The tracker shows which stage you are in and tells you when it is done. <a href="#/setup/fishless">How fishless cycling works</a>.</p>' +
+  var html = toolHead('cycle') + tankBar() + '<p class="fh-lead">Log ammonia, nitrite and nitrate every two or three days while your tank cycles. The tracker shows which stage you are in and tells you when it is done. <a href="#/setup/fishless">How fishless cycling works</a>.</p>' +
     '<section class="fh-sec"><h2>Your tank</h2><div class="fh-form"><label>Started<input type="date" id="cy-start" value="' + esc(CYC.start) + '" onchange="CYC.start=this.value;csave();cycleRender()"></label><label>Method<select id="cy-method" onchange="CYC.method=this.value;csave();cycleRender()"><option value="fishless"' + (CYC.method === 'fishless' ? ' selected' : '') + '>Fishless (ammonia)</option><option value="fishin"' + (CYC.method === 'fishin' ? ' selected' : '') + '>Fish already in the tank</option></select></label><label>Tank size (gallons)<input inputmode="decimal" id="cy-gal" value="' + esc(CYC.gal) + '" oninput="CYC.gal=this.value;csave()"></label></div></section>' +
     '<section class="fh-sec" id="cy-status" aria-live="polite"></section>' +
     '<section class="fh-sec"><h2>Add a test</h2><div class="fh-form"><label>Date<input type="date" id="cy-d" value="' + today() + '"></label><label>Ammonia (ppm)<input inputmode="decimal" id="cy-a"></label><label>Nitrite (ppm)<input inputmode="decimal" id="cy-n2"></label><label>Nitrate (ppm)<input inputmode="decimal" id="cy-n3"></label><label class="ck"><input type="checkbox" id="cy-dose"> Dosed ammonia after testing</label><label>Note<input id="cy-note" placeholder="optional"></label></div><div class="fh-row" style="margin-top:12px"><button type="button" class="btn btn-pri" onclick="cycleAdd()">Add test</button></div></section>' +
@@ -5105,7 +5154,7 @@ function stsave() { sset(FH.store.stock, STK); }
 function stockAdd(id, n) { var f = byId(FH.fish, id); if (!f) return; var it = STK.items.filter(function (x) { return x.id === id; })[0]; if (it) it.n += n || 1; else STK.items.push({ id: id, n: n || Math.max(1, f.school > 1 ? f.school : 1) }); stsave(); }
 function viewStocking() {
   var opts = groups().map(function (g) { return '<optgroup label="' + esc(g) + '">' + FH.fish.filter(function (f) { return f.group === g; }).map(function (f) { return '<option value="' + f.id + '">' + esc(f.name) + '</option>'; }).join('') + '</optgroup>'; }).join('');
-  var html = toolHead('stocking') + '<p class="fh-lead">Build a stocking plan and check it for water, temperament, size, schooling and space. It is a planning aid: individual fish vary, so watch new additions closely.</p>' +
+  var html = toolHead('stocking') + tankBar() + '<p class="fh-lead">Build a stocking plan and check it for water, temperament, size, schooling and space. It is a planning aid: individual fish vary, so watch new additions closely.</p>' +
     '<section class="fh-sec"><h2>Your tank</h2><div class="fh-form"><label>Tank size (gallons)<input inputmode="decimal" id="sk-gal" value="' + esc(STK.gal) + '" oninput="STK.gal=this.value;stsave();stockRun()"></label>' +
     '<label>Filter<select onchange="STK.filter=this.value;stsave();stockRun()">' + [['sponge', 'Sponge filter'], ['hob', 'Hang-on-back'], ['canister', 'Canister or over-rated'], ['none', 'None (plants only)']].map(function (o) { return '<option value="' + o[0] + '"' + (STK.filter === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
     '<label>Plants<select onchange="STK.plants=this.value;stsave();stockRun()">' + [['none', 'None or plastic'], ['some', 'Some live plants'], ['heavy', 'Heavily planted']].map(function (o) { return '<option value="' + o[0] + '"' + (STK.plants === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
@@ -5169,12 +5218,14 @@ function stockRun() {
 var PRESETS = [['', 'Custom size'], ['5.5', '5.5 gallon (16 × 8 × 10 in)', 16, 8, 10], ['10', '10 gallon (20 × 10 × 12 in)', 20, 10, 12], ['20h', '20 gallon high (24 × 12 × 16 in)', 24, 12, 16], ['20l', '20 gallon long (30 × 12 × 12 in)', 30, 12, 12], ['29', '29 gallon (30 × 12 × 18 in)', 30, 12, 18], ['40b', '40 gallon breeder (36 × 18 × 16 in)', 36, 18, 16], ['55', '55 gallon (48 × 13 × 21 in)', 48, 13, 21], ['75', '75 gallon (48 × 18 × 21 in)', 48, 18, 21], ['125', '125 gallon (72 × 18 × 21 in)', 72, 18, 21]];
 function viewVolume() {
   var v = TS.vol || { u: 'in', l: 30, w: 12, h: 12, depth: 2, sub: 'gravel', no3: 40, tgt: 20, tap: 0, pct: 30 };
+  if (T().dims) { v = Object.assign({}, v, T().dims); }
   var html = toolHead('volume') + '<p class="fh-lead">Volume, weight, substrate, heater and filter size, and how much a water change lowers nitrate.</p>' +
-    '<section class="fh-sec"><h2>Tank size</h2><div class="fh-form"><label>Common tanks<select id="vo-pre" onchange="volPreset(this.value)">' + PRESETS.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</select></label><label>Units<select id="vo-u" onchange="volRun()"><option value="in"' + (v.u === 'in' ? ' selected' : '') + '>inches</option><option value="cm"' + (v.u === 'cm' ? ' selected' : '') + '>centimeters</option></select></label><label>Length<input inputmode="decimal" id="vo-l" value="' + v.l + '" oninput="volRun()"></label><label>Width (front to back)<input inputmode="decimal" id="vo-w" value="' + v.w + '" oninput="volRun()"></label><label>Height<input inputmode="decimal" id="vo-h" value="' + v.h + '" oninput="volRun()"></label></div><div id="vo-out" aria-live="polite"></div></section>' +
+    '<section class="fh-sec"><h2>Tank size</h2><div class="fh-form"><label>Common tanks<select id="vo-pre" onchange="volPreset(this.value)">' + PRESETS.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</select></label><label>Units<select id="vo-u" onchange="volRun()"><option value="in"' + (v.u === 'in' ? ' selected' : '') + '>inches</option><option value="cm"' + (v.u === 'cm' ? ' selected' : '') + '>centimeters</option></select></label><label>Length<input inputmode="decimal" id="vo-l" value="' + v.l + '" oninput="volRun()"></label><label>Width (front to back)<input inputmode="decimal" id="vo-w" value="' + v.w + '" oninput="volRun()"></label><label>Height<input inputmode="decimal" id="vo-h" value="' + v.h + '" oninput="volRun()"></label></div><div id="vo-out" aria-live="polite"></div><div class="fh-row fh-noprint">' + tankBar() + '<button type="button" class="btn btn-s btn-pri" onclick="volSaveTank()">💾 Save this size to the tank</button></div></section>' +
     '<section class="fh-sec"><h2>Substrate</h2><div class="fh-form"><label>Depth (inches)<input inputmode="decimal" id="vo-depth" value="' + v.depth + '" oninput="volRun()"></label><label>Type<select id="vo-sub" onchange="volRun()"><option value="gravel"' + (v.sub === 'gravel' ? ' selected' : '') + '>Gravel</option><option value="sand"' + (v.sub === 'sand' ? ' selected' : '') + '>Sand</option><option value="soil"' + (v.sub === 'soil' ? ' selected' : '') + '>Aquasoil (sold by liters)</option></select></label></div><div id="vo-sub-out" aria-live="polite"></div></section>' +
     '<section class="fh-sec"><h2>Water changes and nitrate</h2><div class="fh-form"><label>Nitrate now (ppm)<input inputmode="decimal" id="vo-no3" value="' + v.no3 + '" oninput="volRun()"></label><label>Target (ppm)<input inputmode="decimal" id="vo-tgt" value="' + v.tgt + '" oninput="volRun()"></label><label>Nitrate in tap water (ppm)<input inputmode="decimal" id="vo-tap" value="' + v.tap + '" oninput="volRun()"></label><label>Change size (%)<input inputmode="decimal" id="vo-pct" value="' + v.pct + '" oninput="volRun()"></label></div><div id="vo-wc" aria-live="polite"></div></section>';
   show(html, 'Tank calculator', volRun);
 }
+function volSaveTank() { var k = $('#vo-u').value === 'cm' ? 1 / 2.54 : 1, g = (num($('#vo-l').value) || 0) * (num($('#vo-w').value) || 0) * (num($('#vo-h').value) || 0) * k * k * k / 231; if (!g) { toast('Enter the size first.'); return; } var t = T(); t.gal = r1(g); t.dims = { u: $('#vo-u').value, l: $('#vo-l').value, w: $('#vo-w').value, h: $('#vo-h').value }; saveTanks(); toast(t.name + ': ' + fmt(g, 1) + ' gallons saved'); }
 function volPreset(k) { var p = PRESETS.filter(function (x) { return x[0] === k; })[0]; if (!p || !p[2]) return; $('#vo-u').value = 'in'; $('#vo-l').value = p[2]; $('#vo-w').value = p[3]; $('#vo-h').value = p[4]; volRun(); }
 function volRun() {
   var v = { u: $('#vo-u').value, l: $('#vo-l').value, w: $('#vo-w').value, h: $('#vo-h').value, depth: $('#vo-depth').value, sub: $('#vo-sub').value, no3: $('#vo-no3').value, tgt: $('#vo-tgt').value, tap: $('#vo-tap').value, pct: $('#vo-pct').value };
@@ -5198,9 +5249,10 @@ function volRun() {
 
 // ─── tool 5: plant planner ───
 function viewPlanner() {
-  var v = TS.plan || { light: 'low', co2: 'none', sub: 'inert', age: 'new', types: ['floating', 'epiphyte', 'rosette'] };
+  var v = TS.plan || { light: 'low', co2: 'none', sub: 'inert', age: 'new', types: ['floating', 'epiphyte', 'rosette'] }, tk = T();
+  v = Object.assign({}, v, { light: tk.light, co2: tk.co2, sub: tk.sub }); if (tk.setup) v.age = daysBetween(tk.setup, today()) > 182 ? 'old' : 'new';
   function chk(k, l) { return '<label class="ck"><input type="checkbox" value="' + k + '"' + (v.types.indexOf(k) >= 0 ? ' checked' : '') + ' onchange="planRun()"> ' + l + '</label>'; }
-  var html = toolHead('plants') + '<p class="fh-lead">Tell it about your light, CO2 and substrate, and which kinds of plants you want. It suggests a light schedule, a fertilizer routine and plants that fit.</p>' +
+  var html = toolHead('plants') + tankBar() + '<p class="fh-lead">Tell it about your light, CO2 and substrate, and which kinds of plants you want. It suggests a light schedule, a fertilizer routine and plants that fit.</p>' +
     '<section class="fh-sec"><div class="fh-form"><label>Light<select id="pl-light" onchange="planRun()"><option value="low"' + (v.light === 'low' ? ' selected' : '') + '>Low: kit light, or not sure</option><option value="medium"' + (v.light === 'medium' ? ' selected' : '') + '>Medium: planted-tank LED</option><option value="high"' + (v.light === 'high' ? ' selected' : '') + '>High: strong planted LED, shallow tank</option></select></label>' +
     '<label>CO2<select id="pl-co2" onchange="planRun()"><option value="none"' + (v.co2 === 'none' ? ' selected' : '') + '>None</option><option value="liquid"' + (v.co2 === 'liquid' ? ' selected' : '') + '>Liquid carbon</option><option value="gas"' + (v.co2 === 'gas' ? ' selected' : '') + '>Pressurized CO2</option></select></label>' +
     '<label>Substrate<select id="pl-sub" onchange="planRun()"><option value="inert"' + (v.sub === 'inert' ? ' selected' : '') + '>Gravel or sand</option><option value="soil"' + (v.sub === 'soil' ? ' selected' : '') + '>Aquasoil</option><option value="capped"' + (v.sub === 'capped' ? ' selected' : '') + '>Capped soil (Walstad)</option></select></label>' +
@@ -5211,7 +5263,7 @@ function viewPlanner() {
 }
 function planRun() {
   var v = { light: $('#pl-light').value, co2: $('#pl-co2').value, sub: $('#pl-sub').value, age: $('#pl-age').value, types: $$('#pl-types input:checked').map(function (i) { return i.value; }) };
-  TS.plan = v; tsave();
+  TS.plan = v; tsave(); var tk = T(); tk.light = v.light; tk.co2 = v.co2; tk.sub = v.sub; saveTanks();
   var o = [], has = function (k) { return v.types.indexOf(k) >= 0; };
   var hours = v.light === 'low' ? '7 to 8' : v.light === 'medium' ? '6 to 7' : '6';
   o.push(['ok', 'Light: ' + hours + ' hours a day, on a timer', v.light === 'high' ? 'Start at 5 to 6 hours for the first month while plants settle, and raise slowly. Strong light needs CO2 and full fertilizer to keep algae down.' : 'Start with 6 hours for the first few weeks, then lengthen if plants grow well and algae stays low.']);
@@ -5248,7 +5300,7 @@ var LOG = sget(FH.store.log, null);
 if (!LOG) LOG = { tasks: LOG_DEFAULT.map(function (t, i) { return { id: 't' + i, name: t[0], every: t[1], last: '' }; }), hist: [] };
 function lsave() { sset(FH.store.log, LOG); }
 function viewLog() {
-  var html = toolHead('log') + '<p class="fh-lead">Tap Done when you finish a task. The list sorts itself so what is due comes first. <a href="#/maintenance">What each task involves</a>.</p>' +
+  var html = toolHead('log') + tankBar() + '<p class="fh-lead">Tap Done when you finish a task. The list sorts itself so what is due comes first. <a href="#/maintenance">What each task involves</a>.</p>' +
     '<section class="fh-sec"><h2>Tasks</h2><div id="lg-tasks"></div></section>' +
     '<section class="fh-sec"><h2>Add a task</h2><div class="fh-form"><label>Task<input id="lg-name" placeholder="e.g. Replace carbon"></label><label>Every (days)<input inputmode="numeric" id="lg-every" value="30"></label><button type="button" class="btn btn-pri" onclick="logAdd()">Add task</button></div></section>' +
     '<section class="fh-sec"><h2>History</h2><div id="lg-hist"></div><div class="fh-row fh-noprint" style="margin-top:10px"><button type="button" class="btn btn-s" onclick="download(\'maintenance-log.json\', LOG)">Save a backup</button><label class="btn btn-s" style="cursor:pointer">Load a backup<input type="file" accept=".json,application/json" class="sr" onchange="readJSONFile(this,function(o){if(o&&o.tasks){LOG=o;lsave();viewLog();toast(\'Backup loaded\');}})"></label><button type="button" class="btn btn-s" onclick="confirmTap(this,\'Tap again to reset\',function(){localStorage.removeItem(FH.store.log);LOG=null;LOG={tasks:LOG_DEFAULT.map(function(t,i){return{id:\'t\'+i,name:t[0],every:t[1],last:\'\'};}),hist:[]};lsave();viewLog();})">Reset to defaults</button></div></section>';
@@ -5256,6 +5308,7 @@ function viewLog() {
 }
 function logDue(t) { if (!t.last) return { d: -9999, s: 'Not done yet' }; var left = t.every - daysBetween(t.last, today()); return { d: left, s: left < 0 ? 'Overdue by ' + (-left) + ' day' + (left === -1 ? '' : 's') : left === 0 ? 'Due today' : 'Due in ' + left + ' day' + (left === 1 ? '' : 's') }; }
 function logRender() {
+  if (!$('#lg-tasks')) return;
   var list = LOG.tasks.slice().sort(function (a, b) { return logDue(a).d - logDue(b).d; });
   $('#lg-tasks').innerHTML = '<ul class="fh-list">' + list.map(function (t) { var d = logDue(t); return '<li class="' + (d.d < 0 && t.last ? 'over' : d.d <= 0 ? 'due' : '') + '"><span><b>' + esc(t.name) + '</b><br><small>Every ' + t.every + ' days · ' + (t.last ? 'last ' + nice(t.last) + ' · ' : '') + d.s + '</small></span><span class="fh-row"><button type="button" class="btn btn-s btn-pri" onclick="logDone(\'' + t.id + '\')">Done</button><button type="button" class="btn btn-s" aria-label="Remove ' + esc(t.name) + '" onclick="logDel(\'' + t.id + '\')">✕</button></span></li>'; }).join('') + '</ul>';
   $('#lg-hist').innerHTML = LOG.hist.length ? '<ul class="fh-list">' + LOG.hist.slice(-30).reverse().map(function (h) { return '<li><span>' + esc(h.n) + '</span><small>' + nice(h.d) + '</small></li>'; }).join('') + '</ul>' : '<p class="fh-note">Nothing logged yet.</p>';
@@ -5301,7 +5354,346 @@ function viewHelp() {
   show(html, 'Help');
 }
 
-// ─── start ───
+</script>
+<script data-file="js/tanks.js">
+// ═══ My tanks (v1.2.0): each tank keeps its own stocking list, plants, water tests, cycle log, maintenance log and shopping list.
+// The stocking checker, cycling tracker and maintenance log work on the active tank: STK is the tank itself, CYC its cycle, LOG its log.
+var KIND_NAME = { tropical: 'Tropical community', planted: 'Planted tropical', shrimp: 'Shrimp tank', livebearer: 'Livebearers (hard water)', softwater: 'Soft-water fish', cold: 'Goldfish or coldwater' };
+var FILTER_NAME = { sponge: 'Sponge filter', hob: 'Hang-on-back', canister: 'Canister', none: 'None (plants only)' };
+var PLANTS_NAME = { none: 'None or plastic', some: 'Some live plants', heavy: 'Heavily planted' };
+function defaultLog() { return { tasks: LOG_DEFAULT.map(function (t, i) { return { id: 't' + i, name: t[0], every: t[1], last: '' }; }), hist: [] }; }
+function newTank(name) {
+  return { id: 'k' + Date.now().toString(36) + Math.floor(Math.random() * 1000), name: name || 'My tank', created: today(), gal: 20, dims: null, kind: 'tropical',
+    filter: 'hob', plants: 'some', light: 'low', co2: 'none', sub: 'inert', setup: '', notes: '', items: [], plantsList: [], tests: [],
+    cycle: { start: '', method: 'fishless', gal: '', entries: [] }, log: defaultLog(), shop: { done: {}, extra: [], setup: false } };
+}
+var TANKS = sget(FH.store.tanks, null);
+(function migrate() {
+  if (TANKS && TANKS.list && TANKS.list.length) return;
+  // First visit after 1.2.0: move anything saved by the older single-tank tools into "My tank".
+  var t = newTank('My tank'), oldS = sget(FH.store.stock, null), oldC = sget(FH.store.cycle, null), oldL = sget(FH.store.log, null);
+  if (oldS) { ['gal', 'filter', 'plants'].forEach(function (k) { if (oldS[k] != null && oldS[k] !== '') t[k] = oldS[k]; }); t.items = oldS.items || []; }
+  if (oldC && oldC.entries) t.cycle = oldC;
+  if (oldL && oldL.tasks) t.log = oldL;
+  TANKS = { active: t.id, list: [t] };
+  sset(FH.store.tanks, TANKS);
+  if (sget(FH.store.tanks, null)) [FH.store.stock, FH.store.cycle, FH.store.log].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
+})();
+function saveTanks() { sset(FH.store.tanks, TANKS); }
+function T() { return byId(TANKS.list, TANKS.active) || TANKS.list[0]; }
+function bindTank() {
+  var t = T(); TANKS.active = t.id;
+  ['items', 'plantsList', 'tests'].forEach(function (k) { if (!t[k]) t[k] = []; });
+  if (!t.cycle) t.cycle = { start: '', method: 'fishless', gal: '', entries: [] };
+  if (!t.log) t.log = defaultLog();
+  if (!t.shop) t.shop = { done: {}, extra: [], setup: false };
+  STK = t; CYC = t.cycle; LOG = t.log;
+}
+// The older tools call these; they now write into the active tank.
+stsave = function () { var t = T(); if (STK !== t) { ['gal', 'filter', 'plants', 'items'].forEach(function (k) { if (STK[k] !== undefined) t[k] = STK[k]; }); STK = t; } saveTanks(); };
+csave = function () { T().cycle = CYC; saveTanks(); };
+lsave = function () { T().log = LOG; saveTanks(); };
+function useTank(id) { if (!byId(TANKS.list, id)) return; TANKS.active = id; bindTank(); saveTanks(); route(); }
+bindTank();
+
+function tankBar() {
+  var t = T();
+  return '<div class="fh-tankbar fh-noprint"><label for="tk-pick">Tank</label><select id="tk-pick" onchange="useTank(this.value)">' + TANKS.list.map(function (x) { return '<option value="' + x.id + '"' + (x.id === t.id ? ' selected' : '') + '>' + esc(x.name) + ' (' + fmt(num(x.gal) || 0, 0) + ' gal)</option>'; }).join('') + '</select><a class="btn btn-s" href="#/tanks/' + t.id + '">🐠 Tank page</a></div>';
+}
+function tankAddFish(id, n) { stockAdd(id, n); toast('Added to ' + T().name); }
+function tankAddPlant(id) { var t = T(), it = t.plantsList.filter(function (x) { return x.id === id; })[0]; if (it) it.n++; else t.plantsList.push({ id: id, n: 1 }); saveTanks(); toast('Added to ' + t.name); }
+function tankDelPlant(i) { T().plantsList.splice(i, 1); saveTanks(); route(); }
+
+// ── stocking load, shared with the stocking checker's formula ──
+function stockLoad(t) {
+  var load = 0; (t.items || []).forEach(function (it) { var f = byId(FH.fish, it.id); if (!f) return; var mult = f.bulk >= 3 ? 3 : f.bulk >= 2 ? 1.5 : f.bulk >= 1 ? 1 : f.bulk; load += it.n * f.size * mult; });
+  var cap = (num(t.gal) || 0) * ({ sponge: 0.9, hob: 1, canister: 1.2, none: 0.6 }[t.filter] || 1) * ({ none: 1, some: 1.1, heavy: 1.25 }[t.plants] || 1);
+  return cap ? Math.round(load / cap * 100) : 0;
+}
+
+// ── water tests (shared by the tank page, test log and strip helper) ──
+var TEST_P = [
+  { k: 'a', name: 'Ammonia', unit: 'ppm', anchor: 'ammonia' }, { k: 'n2', name: 'Nitrite', unit: 'ppm', anchor: 'nitrite' }, { k: 'n3', name: 'Nitrate', unit: 'ppm', anchor: 'nitrate' },
+  { k: 'ph', name: 'pH', unit: '', anchor: 'ph' }, { k: 'kh', name: 'KH', unit: 'dKH', anchor: 'kh' }, { k: 'gh', name: 'GH', unit: 'dGH', anchor: 'gh' },
+  { k: 'cl', name: 'Chlorine', unit: 'ppm', anchor: 'chlorine' }, { k: 't', name: 'Temperature', unit: '°F', anchor: 'temp' }
+];
+function band(kind, k) { var K = KIND[kind] || KIND.tropical; return { a: [0, 0], n2: [0, 0], n3: [K.no3lo || 0, K.no3], ph: K.ph, kh: K.kh, gh: K.gh, cl: [0, 0], t: K.t }[k]; }
+function inBand(kind, k, v) { var b = band(kind, k); if (k === 'n3') return v <= b[1] && v >= (b[0] || 0); return v >= b[0] - 1e-9 && v <= b[1] + 1e-9; }
+function testsSorted(t) { return (t.tests || []).slice().sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }); }
+function latest(t, k) { var L = testsSorted(t).filter(function (e) { return e[k] != null; }); return L.length ? L[L.length - 1] : null; }
+function cycling(t) { var e = t.cycle && t.cycle.entries; return e && e.length && cycleStageFor(t) < 4; }
+function cycleStageFor(t) { var keep = CYC; CYC = t.cycle; var k = cycleStage().k; CYC = keep; return k; }
+// Trend and range findings, most urgent first. Levels: 3 act now, 2 soon, 1 note.
+function analyzeTests(t) {
+  var out = [], S = testsSorted(t), K = KIND[t.kind] || KIND.tropical;
+  function add(l, ti, b, k) { out.push({ l: l, t: ti, b: b, k: k }); }
+  if (!S.length) return out;
+  var last = S[S.length - 1], age = daysBetween(last.d, today());
+  if (age > 14) add(1, 'No test in ' + age + ' days', 'A quick strip test every week or two catches problems early.', '');
+  var cyc = cycling(t);
+  [['a', 'Ammonia'], ['n2', 'Nitrite']].forEach(function (p) { var L = latest(t, p[0]); if (L && L[p[0]] > 0) add(cyc ? 1 : 3, p[1] + ' at ' + L[p[0]] + ' ppm (' + nice(L.d) + ')', cyc ? 'Expected while the tank is cycling.' : 'Change 25 to 50% of the water and feed less until it reads 0. See the test strip helper for details.', p[0] === 'a' ? 'ammonia' : 'nitrite'); });
+  function series(k, days) { return S.filter(function (e) { return e[k] != null && daysBetween(e.d, last.d) <= days; }); }
+  function slopePerWeek(pts, k) { if (pts.length < 3) return null; var x = pts.map(function (e) { return daysBetween(pts[0].d, e.d) / 7; }), y = pts.map(function (e) { return e[k]; }), n = x.length, mx = x.reduce(function (a, b) { return a + b; }) / n, my = y.reduce(function (a, b) { return a + b; }) / n, num_ = 0, den = 0; for (var i = 0; i < n; i++) { num_ += (x[i] - mx) * (y[i] - my); den += (x[i] - mx) * (x[i] - mx); } return den ? num_ / den : null; }
+  var n3 = latest(t, 'n3');
+  if (n3) { if (n3.n3 > K.no3 * 2) add(2, 'Nitrate is high: ' + n3.n3 + ' ppm', 'Several 30 to 50% water changes over a few days, then look at feeding and stocking.', 'nitrate'); else if (n3.n3 > K.no3) add(1, 'Nitrate above target: ' + n3.n3 + ' ppm', 'A larger or more frequent water change brings it down.', 'nitrate'); else if (K.no3lo && n3.n3 < K.no3lo) add(1, 'Nitrate very low for a planted tank', 'Plants may be short of nitrogen; a complete fertilizer helps.', 'nitrate'); }
+  var sN = slopePerWeek(series('n3', 35), 'n3'); if (sN != null && sN > 8) add(1, 'Nitrate climbs about ' + Math.round(sN) + ' ppm a week', 'Water changes may need to be bigger or more frequent, or feeding lighter.', 'nitrate');
+  var pS = series('ph', 60); if (pS.length >= 3 && daysBetween(pS[0].d, pS[pS.length - 1].d) >= 10) { var dp = pS[pS.length - 1].ph - pS[0].ph; if (dp <= -0.4) add(2, 'pH has dropped ' + r1(-dp) + ' since ' + nice(pS[0].d), 'A falling pH usually means the KH buffer is running out. Test KH; a water change or crushed coral restores it.', 'ph'); else if (dp >= 0.4) add(1, 'pH has risen ' + r1(dp) + ' since ' + nice(pS[0].d), 'Check for new rocks or substrate, and compare with your tap water.', 'ph'); }
+  var kh = latest(t, 'kh'); if (kh && kh.kh < 2) add(kh.kh < 1 ? 2 : 1, 'KH is low: ' + r1(kh.kh) + ' dKH', 'Little buffer means pH can crash. Raise it slowly (dosing calculator: baking soda).', 'kh');
+  var gh = latest(t, 'gh'); if (gh && gh.gh < K.gh[0]) add(1, 'GH is low for this tank: ' + r1(gh.gh) + ' dGH', 'Shrimp, snails and livebearers need minerals; see the dosing calculator.', 'gh');
+  var tS = series('t', 30); if (tS.length) { var tl = tS[tS.length - 1].t; if (tl < K.t[0] - 2 || tl > K.t[1] + 2) add(1, 'Temperature ' + tl + '°F is outside ' + K.t[0] + ' to ' + K.t[1] + '°F', 'Check the heater and thermometer.', 'temp');
+    if (tS.length >= 3) { var tv = tS.map(function (e) { return e.t; }), sp = Math.max.apply(null, tv) - Math.min.apply(null, tv); if (sp > 4) add(1, 'Temperature has swung ' + sp + '°F this month', 'Unsteady temperature stresses fish; check the heater size and room drafts.', 'temp'); } }
+  var ph = latest(t, 'ph'); if (ph && (ph.ph < K.ph[0] - 0.3 || ph.ph > K.ph[1] + 0.3)) add(1, 'pH ' + ph.ph + ' is outside the usual ' + K.ph[0] + ' to ' + K.ph[1] + ' for this tank', 'Fine if steady and your animals are healthy; change slowly if at all.', 'ph');
+  out.sort(function (a, b) { return b.l - a.l; });
+  return out;
+}
+function adviceList(list) { var cls = ['ok', 'ok', 'warn', 'bad']; return '<ul class="fh-advice">' + list.map(function (o) { return '<li class="' + cls[o.l] + '"><b>' + (o.l === 3 ? 'Act now: ' : o.l === 2 ? 'Soon: ' : 'Note: ') + esc(o.t) + '</b>' + esc(o.b) + (o.k ? ' <a href="#/water/' + o.k + '">More</a>' : '') + '</li>'; }).join('') + '</ul>'; }
+function miniChart(t, p) {
+  var pts = testsSorted(t).filter(function (e) { return e[p.k] != null; }).slice(-20);
+  if (pts.length < 2) return '';
+  var W = 320, H = 130, L = 36, R = 8, Tp = 10, B = 24, b = band(t.kind, p.k), vals = pts.map(function (e) { return e[p.k]; });
+  var lo = Math.min.apply(null, vals.concat([b[0]])), hi = Math.max.apply(null, vals.concat([b[1]])); if (hi - lo < 1e-6) { hi += 1; lo = Math.max(0, lo - 1); } var pad = (hi - lo) * 0.12; hi += pad; lo = Math.max(0, lo - pad);
+  var d0 = pts[0].d, dn = Math.max(1, daysBetween(d0, pts[pts.length - 1].d));
+  function X(d) { return L + (W - L - R) * daysBetween(d0, d) / dn; } function Y(v) { return Tp + (H - Tp - B) * (1 - (v - lo) / (hi - lo)); }
+  var bandRect = b[1] > b[0] ? '<rect x="' + L + '" width="' + (W - L - R) + '" y="' + Y(Math.min(b[1], hi)).toFixed(1) + '" height="' + Math.max(0, Y(Math.max(b[0], lo)) - Y(Math.min(b[1], hi))).toFixed(1) + '" style="fill:var(--leaf-pale)"/>' : '';
+  var line = '<polyline fill="none" style="stroke:var(--pri);stroke-width:2.5" points="' + pts.map(function (e) { return X(e.d).toFixed(1) + ',' + Y(e[p.k]).toFixed(1); }).join(' ') + '"/>';
+  var dots = pts.map(function (e) { var ok = inBand(t.kind, p.k, e[p.k]); return '<circle r="4" cx="' + X(e.d).toFixed(1) + '" cy="' + Y(e[p.k]).toFixed(1) + '" style="fill:var(--' + (ok ? 'pri' : 'bad') + ')"><title>' + nice(e.d) + ': ' + e[p.k] + ' ' + p.unit + '</title></circle>'; }).join('');
+  var axis = '<text x="' + (L - 4) + '" y="' + (Tp + 8) + '" text-anchor="end" class="dg-ts">' + r1(hi) + '</text><text x="' + (L - 4) + '" y="' + (H - B) + '" text-anchor="end" class="dg-ts">' + r1(lo) + '</text><text x="' + L + '" y="' + (H - 6) + '" class="dg-ts">' + nice(d0) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" class="dg-ts">' + nice(pts[pts.length - 1].d) + '</text>';
+  return '<figure class="fh-mini"><figcaption><b>' + p.name + '</b> ' + (p.unit ? '(' + p.unit + ')' : '') + (b[1] > b[0] ? ' · target ' + b[0] + ' to ' + b[1] : ' · target 0') + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + p.name + ' over ' + pts.length + ' tests, latest ' + vals[vals.length - 1] + ' ' + p.unit + '">' + bandRect + axis + line + dots + '</svg></figure>';
+}
+function latestGrid(t) {
+  var cells = TEST_P.map(function (p) { var L = latest(t, p.k); if (!L) return ''; var v = L[p.k], ok = inBand(t.kind, p.k, v);
+    return '<div class="fh-stat ' + (ok ? 'ok' : (p.k === 'a' || p.k === 'n2' || p.k === 'cl') ? 'bad' : 'warn') + '"><small>' + p.name + '</small><b>' + v + (p.unit ? ' <span class="u">' + p.unit + '</span>' : '') + '</b><i>' + nice(L.d) + '</i></div>'; }).join('');
+  return cells ? '<div class="fh-out">' + cells + '</div>' : '';
+}
+
+// ── My tanks list and tank pages ──
+function viewTanks() {
+  var html = '<h1>🐠 My tanks</h1><p class="fh-lead">Save each tank once. Its fish, plants, water tests, cycle log, maintenance and shopping list stay together, and every tool fills itself in for the tank you pick. Everything is saved in this browser only.</p>' +
+    '<div class="fh-cards fh-tanks">' + TANKS.list.map(tankCard).join('') + '<button type="button" class="fh-card fh-tank-new" onclick="tankNew()"><span class="ic" aria-hidden="true">＋</span><b>Add a tank</b><small>A new tank, quarantine tank or planned setup</small></button></div>' +
+    '<section class="fh-sec"><h2>Back up or move your tanks</h2><p>Tanks live in this browser. Save a backup file to keep them safe or to move them to another device.</p><div class="fh-row"><button type="button" class="btn btn-s" onclick="download(\'my-tanks-\' + today() + \'.json\', TANKS)">⬇️ Save a backup</button><label class="btn btn-s" style="cursor:pointer">⬆️ Load a backup<input type="file" accept=".json,application/json" class="sr" onchange="readJSONFile(this,function(o){if(o&&o.list&&o.list.length){TANKS=o;bindTank();saveTanks();viewTanks();toast(\'Backup loaded\');}else toast(\'That file is not a tank backup.\');})"></label></div></section>';
+  show(html, 'My tanks');
+}
+function tankCard(t) {
+  var due = (t.log.tasks || []).filter(function (x) { return x.last && logDue(x).d <= 0; }).length, f = analyzeTests(t), worst = f.length ? f[0].l : 0, L = testsSorted(t), pct = stockLoad(t);
+  return '<a class="fh-card fh-tank" href="#/tanks/' + t.id + '"><span class="bd"><b>' + esc(t.name) + (t.id === TANKS.active ? ' <span class="fh-tag leaf">Active</span>' : '') + '</b><i>' + fmt(num(t.gal) || 0, 0) + ' gal · ' + KIND_NAME[t.kind] + '</i>' +
+    '<span class="fh-tags"><span class="fh-tag">' + t.items.reduce(function (s, x) { return s + x.n; }, 0) + ' animals</span><span class="fh-tag">' + t.plantsList.length + ' plants</span><span class="fh-tag ' + (pct > 110 ? 'bad' : pct > 85 ? 'warn' : 'leaf') + '">' + pct + '% stocked</span>' +
+    (due ? '<span class="fh-tag warn">' + due + ' task' + (due > 1 ? 's' : '') + ' due</span>' : '') + (worst >= 2 ? '<span class="fh-tag bad">Water needs attention</span>' : '') + '</span>' +
+    '<small class="fh-tank-last">' + (L.length ? 'Last test ' + nice(L[L.length - 1].d) : 'No tests yet') + '</small></span></a>';
+}
+function tankNew() { var t = newTank('Tank ' + (TANKS.list.length + 1)); TANKS.list.push(t); TANKS.active = t.id; bindTank(); saveTanks(); nav('#/tanks/' + t.id + '/edit'); }
+function viewTank(id, sub) {
+  var t = byId(TANKS.list, id); if (!t) { viewTanks(); return; }
+  if (TANKS.active !== id) { TANKS.active = id; bindTank(); saveTanks(); }
+  if (sub === 'edit') { viewTankEdit(t); return; }
+  var pct = stockLoad(t), f = analyzeTests(t), due = t.log.tasks.filter(function (x) { return x.last && logDue(x).d <= 0; }).sort(function (a, b) { return logDue(a).d - logDue(b).d; }), fresh = t.log.tasks.filter(function (x) { return !x.last; }).length;
+  var age = t.setup ? daysBetween(t.setup, today()) : null, cyc = t.cycle.entries.length ? cycleStageFor(t) : null;
+  var html = crumb([['My tanks', '#/tanks'], [t.name, '']]) + '<div class="fh-tankhead"><div><h1>🐠 ' + esc(t.name) + '</h1><p class="fh-lead">' + fmt(num(t.gal) || 0, 0) + ' gallons (' + fmt((num(t.gal) || 0) * 3.785, 0) + ' L) · ' + KIND_NAME[t.kind] + ' · ' + FILTER_NAME[t.filter] + ' · ' + PLANTS_NAME[t.plants] + (age != null ? ' · set up ' + nice(t.setup) + ' (' + (age > 60 ? Math.round(age / 30.4) + ' months' : age + ' days') + ')' : '') + '</p></div>' +
+    '<div class="fh-row fh-noprint"><a class="btn btn-s" href="#/tanks/' + t.id + '/edit">✏️ Edit tank</a><a class="btn btn-s btn-pri" href="#/tools/tests">🧪 Add a water test</a></div></div>' +
+    '<div class="fh-out"><div class="fh-stat ' + (pct > 110 ? 'bad' : pct > 85 ? 'warn' : 'ok') + '"><small>Stocking</small><b>' + pct + '%</b><i><a href="#/tools/stocking">stocking checker</a></i></div>' +
+    '<div class="fh-stat ' + (f.length && f[0].l >= 2 ? 'bad' : 'ok') + '"><small>Water</small><b>' + (t.tests.length ? (f.length && f[0].l >= 2 ? 'Check' : 'OK') : 'No tests') + '</b><i><a href="#/tools/tests">' + t.tests.length + ' test' + (t.tests.length === 1 ? '' : 's') + ' logged</a></i></div>' +
+    '<div class="fh-stat ' + (due.some(function (x) { return logDue(x).d < 0; }) ? 'warn' : 'ok') + '"><small>Maintenance</small><b>' + (due.length ? due.length + ' due' : fresh === t.log.tasks.length ? 'Not started' : 'Up to date') + '</b><i><a href="#/tools/log">maintenance log</a></i></div>' +
+    (cyc != null ? '<div class="fh-stat ' + (cyc === 4 ? 'ok' : 'warn') + '"><small>Cycle</small><b>' + (cyc === 4 ? 'Cycled' : 'Stage ' + cyc + ' of 4') + '</b><i><a href="#/tools/cycle">cycling tracker</a></i></div>' : '') + '</div>' +
+    (f.length ? '<section class="fh-sec"><h2>Water notes</h2>' + adviceList(f) + '</section>' : '') +
+    '<div class="fh-grid2"><section class="fh-sec"><h2>Fish and invertebrates</h2>' + (t.items.length ? '<ul class="fh-list">' + t.items.map(function (it) { var x = byId(FH.fish, it.id); return x ? '<li><a href="#/fish/db/' + x.id + '"><b>' + esc(x.name) + '</b></a><span>× ' + it.n + '</span></li>' : ''; }).join('') + '</ul>' : '<p class="fh-note">None yet. Add species from the <a href="#/fish/db">species database</a> or the stocking checker.</p>') + '<p class="fh-noprint"><a class="btn btn-s" href="#/tools/stocking">🐠 Edit in the stocking checker</a></p></section>' +
+    '<section class="fh-sec"><h2>Plants</h2>' + (t.plantsList.length ? '<ul class="fh-list">' + t.plantsList.map(function (it, i) { var x = byId(FH.plants, it.id); return x ? '<li><a href="#/plants/db/' + x.id + '"><b>' + esc(x.name) + '</b></a><button type="button" class="btn btn-s" aria-label="Remove ' + esc(x.name) + '" onclick="tankDelPlant(' + i + ')">✕</button></li>' : ''; }).join('') + '</ul>' : '<p class="fh-note">None yet. Open any plant in the <a href="#/plants/db">plant database</a> and tap “Add to ' + esc(t.name) + '”.</p>') + '<p class="fh-noprint"><a class="btn btn-s" href="#/tools/plants">💡 Plant planner</a></p></section></div>' +
+    '<section class="fh-sec"><h2>Latest water test</h2>' + (latestGrid(t) || '<p class="fh-note">No tests yet.</p>') + '<div class="fh-minis">' + TEST_P.map(function (p) { return miniChart(t, p); }).join('') + '</div></section>' +
+    '<section class="fh-sec"><h2>Due now</h2>' + (due.length ? '<ul class="fh-list">' + due.map(function (x) { var d = logDue(x); return '<li class="' + (d.d < 0 ? 'over' : 'due') + '"><span><b>' + esc(x.name) + '</b><br><small>' + d.s + '</small></span><button type="button" class="btn btn-s btn-pri" onclick="logDone(\'' + x.id + '\');route()">Done</button></li>'; }).join('') + '</ul>' : '<p>Nothing due. 🎉</p>') + (fresh ? '<p class="fh-note">' + fresh + ' task' + (fresh > 1 ? 's' : '') + ' not started yet. Tap Done in the <a href="#/tools/log">maintenance log</a> the first time you do each one, and it reminds you from then on.</p>' : '') + '</section>' +
+    '<section class="fh-sec fh-noprint"><h2>Tools for this tank</h2><div class="fh-tiles">' + ['tests', 'dose', 'shop', 'stocking', 'cycle', 'log'].map(function (k) { var x = byId(TOOLS, k); return '<a class="fh-tile" href="#/tools/' + k + '"><span class="ic">' + x.icon + '</span><span><b>' + x.name + '</b><small>' + x.blurb + '</small></span></a>'; }).join('') + '</div></section>' +
+    '<section class="fh-sec"><h2>Notes</h2><label class="sr" for="tk-notes">Notes about this tank</label><textarea id="tk-notes" rows="4" placeholder="Anything worth remembering: when you added fish, medications, what worked" oninput="T().notes=this.value;saveTanks()">' + esc(t.notes) + '</textarea></section>';
+  show(html, t.name);
+}
+function viewTankEdit(t) {
+  function opt(o, v) { return Object.keys(o).map(function (k) { return '<option value="' + k + '"' + (v === k ? ' selected' : '') + '>' + o[k] + '</option>'; }).join(''); }
+  var html = crumb([['My tanks', '#/tanks'], [t.name, '#/tanks/' + t.id], ['Edit', '']]) + '<h1>✏️ Edit tank</h1>' +
+    '<section class="fh-sec"><div class="fh-form"><label>Name<input id="te-name" value="' + esc(t.name) + '"></label><label>Tank size (gallons)<input inputmode="decimal" id="te-gal" value="' + esc(t.gal) + '"></label>' +
+    '<label>Kind of tank<select id="te-kind">' + opt(KIND_NAME, t.kind) + '</select></label><label>Filter<select id="te-filter">' + opt(FILTER_NAME, t.filter) + '</select></label><label>Plants<select id="te-plants">' + opt(PLANTS_NAME, t.plants) + '</select></label>' +
+    '<label>Light<select id="te-light">' + opt({ low: 'Low: kit light, or not sure', medium: 'Medium: planted-tank LED', high: 'High: strong planted LED' }, t.light) + '</select></label><label>CO2<select id="te-co2">' + opt({ none: 'None', liquid: 'Liquid carbon', gas: 'Pressurized CO2' }, t.co2) + '</select></label>' +
+    '<label>Substrate<select id="te-sub">' + opt({ inert: 'Gravel or sand', soil: 'Aquasoil', capped: 'Capped soil (Walstad)' }, t.sub) + '</select></label><label>Set up on<input type="date" id="te-setup" value="' + esc(t.setup) + '"></label></div>' +
+    '<p class="fh-note">Not sure of the gallons? The <a href="#/tools/volume">tank calculator</a> works it out from length, width and height and can save it here.</p>' +
+    '<div class="fh-row"><button type="button" class="btn btn-pri" id="te-save" onclick="tankSave()">Save</button><a class="btn" href="#/tanks/' + t.id + '">Cancel</a>' + (TANKS.list.length > 1 ? '<button type="button" class="btn" onclick="confirmTap(this,\'Tap again to delete ' + esc(t.name).replace(/'/g, '') + '\',tankDelete)">🗑️ Delete tank</button>' : '') + '</div></section>';
+  show(html, 'Edit ' + t.name);
+}
+function tankSave() {
+  var t = T(), g = num($('#te-gal').value);
+  t.name = $('#te-name').value.trim() || 'My tank'; if (g > 0) t.gal = r1(g);
+  ['kind', 'filter', 'plants', 'light', 'co2', 'sub', 'setup'].forEach(function (k) { t[k] = $('#te-' + k).value; });
+  saveTanks(); toast('Saved'); nav('#/tanks/' + t.id);
+}
+function tankDelete() { var id = T().id; TANKS.list = TANKS.list.filter(function (x) { return x.id !== id; }); TANKS.active = TANKS.list[0].id; bindTank(); saveTanks(); toast('Tank deleted'); nav('#/tanks'); }
+
+// ── Tool: water test log ──
+function viewTests() {
+  var t = T(), hu = TS.testHu || 'deg';
+  function f(id, label, ph) { return '<label>' + label + '<input inputmode="decimal" id="tl-' + id + '" placeholder="' + ph + '"></label>'; }
+  var html = toolHead('tests') + tankBar() + '<p class="fh-lead">Log every test, not just while cycling. Charts show each reading against the target for a ' + KIND_NAME[t.kind].toLowerCase() + ' tank, and slow drifts are flagged before they become problems.</p>' +
+    '<section class="fh-sec"><h2>Add a test</h2><div class="fh-form"><label>Date<input type="date" id="tl-d" value="' + today() + '"></label>' + f('a', 'Ammonia (ppm)', '0') + f('n2', 'Nitrite (ppm)', '0') + f('n3', 'Nitrate (ppm)', '20') + f('ph', 'pH', '7.2') +
+    '<label>Hardness units<select id="tl-hu" onchange="TS.testHu=this.value;tsave()"><option value="deg"' + (hu === 'deg' ? ' selected' : '') + '>degrees (dKH, dGH)</option><option value="ppm"' + (hu === 'ppm' ? ' selected' : '') + '>ppm (most strips)</option></select></label>' +
+    f('kh', 'KH', '4') + f('gh', 'GH', '8') + f('cl', 'Chlorine (ppm)', '0') + f('t', 'Temperature (°F)', '77') + '<label>Note<input id="tl-note" placeholder="optional"></label></div>' +
+    '<div class="fh-row" style="margin-top:12px"><button type="button" class="btn btn-pri" onclick="testAdd()">Add test</button><a class="btn" href="#/tools/strip">Not sure what the numbers mean?</a></div></section>' +
+    '<section class="fh-sec" aria-live="polite"><h2>What the trend says</h2><div id="tl-find"></div></section>' +
+    '<section class="fh-sec"><h2>Charts</h2><p class="fh-note">Green band: the target range for this kind of tank. Red dots: readings outside it.</p><div class="fh-minis" id="tl-charts"></div></section>' +
+    '<section class="fh-sec"><h2>All tests</h2><div id="tl-table"></div><div class="fh-row fh-noprint" style="margin-top:10px"><button type="button" class="btn btn-s" onclick="testsCSV()">⬇️ Download as a spreadsheet (.csv)</button></div></section>';
+  show(html, 'Water test log', testsRender);
+}
+function testAdd() {
+  var e = { d: $('#tl-d').value || today() }, hu = $('#tl-hu').value, any = false;
+  ['a', 'n2', 'n3', 'ph', 'kh', 'gh', 'cl', 't'].forEach(function (k) { var v = num($('#tl-' + k).value); if (v != null) { if ((k === 'kh' || k === 'gh') && hu === 'ppm') v = r1(v / 17.9); e[k] = v; any = true; } });
+  var note = $('#tl-note').value.trim(); if (note) e.note = note;
+  if (!any) { toast('Enter at least one reading.'); return; }
+  T().tests.push(e); saveTanks();
+  $$('#main .fh-form input').forEach(function (i) { if (i.id !== 'tl-d') i.value = ''; });
+  testsRender(); toast('Test saved to ' + T().name);
+}
+function testDel(i) { var S = testsSorted(T()), e = S[i]; T().tests = T().tests.filter(function (x) { return x !== e; }); saveTanks(); testsRender(); }
+function testsRender() {
+  var t = T(), f = analyzeTests(t), S = testsSorted(t);
+  $('#tl-find').innerHTML = !S.length ? '<p>Add your first test to start the log.</p>' : f.length ? adviceList(f) : '<div class="fh-callout ok"><b>All steady</b>No problems or drifts in your recent tests.</div>';
+  $('#tl-charts').innerHTML = TEST_P.map(function (p) { return miniChart(t, p); }).join('') || '<p class="fh-note">Charts appear after two tests.</p>';
+  $('#tl-table').innerHTML = S.length ? '<p class="fh-note fh-swipe">Swipe the table sideways to see every reading.</p><div class="fh-tw"><table class="fh-t fh-tests"><thead><tr><th>Date</th>' + TEST_P.map(function (p) { return '<th>' + p.name + '</th>'; }).join('') + '<th>Note</th><th><span class="sr">Delete</span></th></tr></thead><tbody>' +
+    S.map(function (e, i) { return '<tr><td data-label="Date">' + nice(e.d) + '</td>' + TEST_P.map(function (p) { var v = e[p.k]; return '<td data-label="' + p.name + '" class="num' + (v != null && !inBand(t.kind, p.k, v) ? ' off' : '') + '">' + (v == null ? '-' : v) + '</td>'; }).join('') + '<td data-label="Note">' + esc(e.note || '') + '</td><td><button type="button" class="btn btn-s" aria-label="Delete test from ' + nice(e.d) + '" onclick="testDel(' + i + ')">✕</button></td></tr>'; }).reverse().join('') + '</tbody></table></div>' : '';
+}
+function testsCSV() { var S = testsSorted(T()); if (!S.length) { toast('No tests yet'); return; } var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  dlText(T().name.replace(/[^\w]+/g, '-').toLowerCase() + '-water-tests.csv', '﻿' + ['date,ammonia_ppm,nitrite_ppm,nitrate_ppm,ph,kh_dkh,gh_dgh,chlorine_ppm,temp_f,note'].concat(S.map(function (e) { return [e.d, e.a, e.n2, e.n3, e.ph, e.kh, e.gh, e.cl, e.t, e.note].map(q).join(','); })).join('\r\n'), 'text/csv'); }
+// The strip helper can save its readings to the log.
+function stripSave() {
+  var s = TS.strip || {}, e = { d: today() }, any = false;
+  [['ammonia', 'a'], ['nitrite', 'n2'], ['nitrate', 'n3'], ['ph', 'ph'], ['kh', 'kh'], ['gh', 'gh'], ['cl', 'cl'], ['temp', 't']].forEach(function (m) { var v = num(s[m[0]]); if (v != null) { if ((m[1] === 'kh' || m[1] === 'gh') && s.hu === 'ppm') v = r1(v / 17.9); e[m[1]] = v; any = true; } });
+  if (!any) { toast('Enter at least one reading.'); return; }
+  T().tests.push(e); saveTanks(); toast('Saved to ' + T().name + '’s test log');
+}
+
+// ── Tool: dosing calculator (label doses scaled to your water; always check your bottle) ──
+var DOSE_P = [
+  { id: 'prime', name: 'Seachem Prime', role: 'Water conditioner', amt: 5, unit: 'mL', per: 50, basis: 'new', when: 'With every water change, for the new water', note: 'The label allows up to 5 times this dose in an ammonia or nitrite emergency.' },
+  { id: 'stresscoat', name: 'API Stress Coat', role: 'Water conditioner', amt: 5, unit: 'mL', per: 10, basis: 'new', when: 'With every water change, for the new water', note: '' },
+  { id: 'easygreen', name: 'Easy Green', role: 'All-in-one fertilizer', amt: 1, unit: 'pump', per: 10, basis: 'tank', when: 'Once a week', note: 'Start lower in low-light tanks and adjust by plant growth and algae.' },
+  { id: 'flourish', name: 'Seachem Flourish', role: 'Micronutrient fertilizer', amt: 5, unit: 'mL', per: 60, basis: 'tank', when: 'Once or twice a week', note: '' },
+  { id: 'excel', name: 'Seachem Excel', role: 'Liquid carbon', amt: 5, unit: 'mL', per: 50, basis: 'tank', when: 'Daily (the label gives a larger first dose after setup or a big water change)', note: 'Can melt Vallisneria and some mosses; start low with shrimp.' }
+];
+function doseFmt(v, unit) { if (unit === 'pump') return (v < 1 ? fmt(v, 1) : fmt(Math.round(v * 2) / 2, 1)) + ' pump' + (v === 1 ? '' : 's'); if (unit === 'mL') return fmt(v, v < 10 ? 1 : 0) + ' mL' + (v >= 5 ? ' (' + fmt(v / 5, 1) + ' capful' + (Math.abs(v / 5 - 1) < 0.05 ? '' : 's') + ')' : ''); return fmt(v, 1) + ' ' + unit; }
+function viewDose() {
+  var t = T(), v = TS.dose || {}, gal = v.tid === t.id && v.gal ? v.gal : t.gal;
+  var html = toolHead('dose') + tankBar() + '<p class="fh-lead">Label doses scaled to your water. Formulas change, so check your bottle and follow its label if it differs.</p>' +
+    '<section class="fh-sec"><div class="fh-form"><label>Water volume (gallons)<input inputmode="decimal" id="ds-gal" value="' + esc(gal) + '" oninput="doseRun()"></label><label>Water change (%)<input inputmode="decimal" id="ds-pct" value="' + esc(v.pct || 25) + '" oninput="doseRun()"></label></div><div id="ds-vol" class="fh-note"></div></section>' +
+    '<section class="fh-sec" aria-live="polite"><h2>Common products</h2><div id="ds-out"></div></section>' +
+    '<section class="fh-sec"><h2>Raise KH with baking soda</h2><div class="fh-form"><label>KH now (dKH)<input inputmode="decimal" id="ds-kh0" value="' + esc(v.kh0 == null ? '' : v.kh0) + '" oninput="doseRun()"></label><label>KH wanted (dKH)<input inputmode="decimal" id="ds-kh1" value="' + esc(v.kh1 == null ? '' : v.kh1) + '" oninput="doseRun()"></label></div><div id="ds-kh" aria-live="polite"></div></section>' +
+    '<section class="fh-sec"><h2>Raise GH with a remineralizer</h2><div class="fh-form"><label>GH now (dGH)<input inputmode="decimal" id="ds-gh0" value="' + esc(v.gh0 == null ? '' : v.gh0) + '" oninput="doseRun()"></label><label>GH wanted (dGH)<input inputmode="decimal" id="ds-gh1" value="' + esc(v.gh1 == null ? '' : v.gh1) + '" oninput="doseRun()"></label></div><div id="ds-gh" aria-live="polite"></div></section>' +
+    '<section class="fh-sec"><h2>Any other product</h2><p class="fh-note">Copy the dose from the label: amount, unit and how many gallons it treats.</p><div class="fh-form"><label>Label amount<input inputmode="decimal" id="ds-ca" value="' + esc(v.ca || '') + '" oninput="doseRun()"></label><label>Unit<input id="ds-cu" value="' + esc(v.cu || 'mL') + '" oninput="doseRun()"></label><label>Treats (gallons)<input inputmode="decimal" id="ds-cp" value="' + esc(v.cp || '') + '" oninput="doseRun()"></label><label>Dose for<select id="ds-cb" onchange="doseRun()"><option value="tank"' + (v.cb !== 'new' ? ' selected' : '') + '>Whole tank</option><option value="new"' + (v.cb === 'new' ? ' selected' : '') + '>New water only</option></select></label></div><div id="ds-c" aria-live="polite"></div></section>' +
+    '<p class="fh-note">Medications are not included here: their doses and safety with shrimp, snails and plants vary too much. Always follow the medicine’s own label.</p>';
+  show(html, 'Dosing calculator', doseRun);
+}
+function doseRun() {
+  var t = T(), gal = num($('#ds-gal').value) || 0, pct = Math.min(100, Math.max(0, num($('#ds-pct').value) || 0)), neu = gal * pct / 100;
+  TS.dose = { tid: t.id, gal: $('#ds-gal').value, pct: $('#ds-pct').value, kh0: num($('#ds-kh0').value), kh1: num($('#ds-kh1').value), gh0: num($('#ds-gh0').value), gh1: num($('#ds-gh1').value), ca: $('#ds-ca').value, cu: $('#ds-cu').value, cp: $('#ds-cp').value, cb: $('#ds-cb').value }; tsave();
+  $('#ds-vol').textContent = gal ? fmt(gal, 1) + ' gallons (' + fmt(gal * 3.785, 0) + ' L) in the tank; a ' + pct + '% change is ' + fmt(neu, 1) + ' gallons (' + fmt(neu * 3.785, 0) + ' L) of new water.' : 'Enter the water volume.';
+  $('#ds-out').innerHTML = gal ? '<div class="fh-tw"><table class="fh-t fh-stack"><thead><tr><th>Product</th><th>Label dose</th><th>When</th><th>Your dose</th></tr></thead><tbody>' + DOSE_P.map(function (p) { var w = p.basis === 'new' ? neu : gal, d = p.amt * w / p.per;
+    return '<tr><td data-label="Product"><b>' + p.name + '</b><br><small>' + p.role + '</small></td><td data-label="Label dose">' + p.amt + ' ' + p.unit + ' per ' + p.per + ' gal</td><td data-label="When">' + p.when + '</td><td data-label="Your dose"><b>' + doseFmt(d, p.unit) + '</b>' + (p.basis === 'new' ? '<br><small>for ' + fmt(neu, 1) + ' gal of new water</small>' : '') + (p.note ? '<br><small>' + p.note + '</small>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
+  var L = gal * 3.785, kh0 = num($('#ds-kh0').value), kh1 = num($('#ds-kh1').value), gh0 = num($('#ds-gh0').value), gh1 = num($('#ds-gh1').value);
+  if (kh0 != null && kh1 != null && kh1 > kh0 && L) { var g = (kh1 - kh0) * 30 * L / 1000;   // 1 dKH = 17.9 mg/L as CaCO3 = about 30 mg/L sodium bicarbonate
+    $('#ds-kh').innerHTML = '<div class="fh-out"><div class="fh-stat"><small>Baking soda</small><b>' + fmt(g, 1) + ' g</b><i>about ' + fmt(g / 4.8, 1) + ' level teaspoons</i></div></div><p class="fh-note">Dissolve in tank water and add in two or three parts over a day or two, testing in between; pH rises too. Raising by more than 1 or 2 dKH a day can stress fish.</p>'; }
+  else $('#ds-kh').innerHTML = '<p class="fh-note">Enter the KH now and the KH you want (higher).</p>';
+  if (gh0 != null && gh1 != null && gh1 > gh0 && L) { var e = (gh1 - gh0) / 3 * 16 * L / 80;   // Seachem Equilibrium label: 16 g (1 tablespoon) per 80 L raises GH about 3 dGH
+    $('#ds-gh').innerHTML = '<div class="fh-out"><div class="fh-stat"><small>Seachem Equilibrium</small><b>' + fmt(e, 1) + ' g</b><i>about ' + fmt(e / 16, 1) + ' tablespoons</i></div></div><p class="fh-note">Based on the label: 16 g (1 tablespoon) per 80 L (20 gal) raises GH about 3 dGH. For other remineralizers, use “Any other product” below with your label. Dissolve first and add slowly.</p>'; }
+  else $('#ds-gh').innerHTML = '<p class="fh-note">Enter the GH now and the GH you want (higher).</p>';
+  var ca = num($('#ds-ca').value), cp = num($('#ds-cp').value), cu = $('#ds-cu').value.trim() || 'units', cw = $('#ds-cb').value === 'new' ? neu : gal;
+  $('#ds-c').innerHTML = ca && cp ? '<div class="fh-out"><div class="fh-stat"><small>Your dose</small><b>' + fmt(ca * cw / cp, 2) + ' ' + esc(cu) + '</b><i>for ' + fmt(cw, 1) + ' gal</i></div></div>' : '';
+}
+
+// ── Tool: compare species or plants ──
+var CMP = sget(FH.store.compare, []);
+function cmpSave() { sset(FH.store.compare, CMP); }
+function cmpKind(id) { return byId(FH.fish, id) ? 'fish' : byId(FH.plants, id) ? 'plants' : null; }
+function cmpToggle(id) {
+  var i = CMP.indexOf(id);
+  if (i >= 0) { CMP.splice(i, 1); toast('Removed from compare'); }
+  else { if (CMP.length && cmpKind(CMP[0]) !== cmpKind(id)) { CMP = []; } if (CMP.length >= 3) CMP.shift(); CMP.push(id); toast('Added to compare (' + CMP.length + ' of 3)'); }
+  cmpSave(); $$('[data-cmp="' + id + '"]').forEach(function (b) { b.textContent = CMP.indexOf(id) >= 0 ? '⚖️ In compare' : '⚖️ Compare'; b.setAttribute('aria-pressed', CMP.indexOf(id) >= 0); });
+  $$('.fh-cmpbar').forEach(function (b) { b.outerHTML = cmpBar(); });
+}
+function cmpButton(id) { var on = CMP.indexOf(id) >= 0; return '<button type="button" class="btn" data-cmp="' + id + '" aria-pressed="' + on + '" onclick="cmpToggle(\'' + id + '\')">' + (on ? '⚖️ In compare' : '⚖️ Compare') + '</button>'; }
+function cmpBar() { return CMP.length ? '<div class="fh-cmpbar fh-noprint"><span>⚖️ ' + CMP.length + ' in compare</span><a class="btn btn-s btn-pri" href="#/tools/compare">Compare now</a></div>' : '<div class="fh-cmpbar" hidden></div>'; }
+function viewCompare() {
+  var kind = CMP.length ? cmpKind(CMP[0]) : (TS.cmpKind || 'fish'), list = kind === 'plants' ? FH.plants : FH.fish, items = CMP.map(function (id) { return byId(list, id); }).filter(Boolean);
+  var picker = '<div class="fh-form"><label>Compare<select onchange="TS.cmpKind=this.value;tsave();CMP=[];cmpSave();viewCompare()"><option value="fish"' + (kind === 'fish' ? ' selected' : '') + '>Fish and invertebrates</option><option value="plants"' + (kind === 'plants' ? ' selected' : '') + '>Plants</option></select></label>' +
+    '<label>Add<select id="cmp-add" onchange="if(this.value){cmpToggle(this.value);viewCompare();}"><option value="">Choose ' + (kind === 'plants' ? 'a plant' : 'a species') + '…</option>' + list.filter(function (x) { return CMP.indexOf(x.id) < 0; }).map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></label></div>';
+  var rows = kind === 'plants' ? [['Type', function (p) { return PTYPE[p.type]; }], ['Light', function (p) { return PLIGHT[p.light]; }], ['CO2', function (p) { return PCO2[p.co2]; }], ['Growth', function (p) { return p.growth; }], ['Placement', function (p) { return PPLACE[p.place]; }], ['Difficulty', function (p) { return PDIFF[p.diff]; }], ['Feeds', function (p) { return PFEED[p.feed]; }], ['Temperature', function (p) { return p.temp[0] + ' to ' + p.temp[1] + '°F'; }], ['Origin', function (p) { return p.origin; }], ['Care', function (p) { return p.care; }], ['Propagation', function (p) { return p.prop; }], ['Rules', function (p) { return p.warn || 'None noted'; }]]
+    : [['Group', function (f) { return f.group; }], ['Adult size', function (f) { return f.size + ' in'; }], ['Minimum tank', function (f) { return f.tank + ' gal'; }], ['Temperature', function (f) { return f.temp[0] + ' to ' + f.temp[1] + '°F'; }], ['pH', function (f) { return f.ph[0] + ' to ' + f.ph[1]; }], ['Hardness', function (f) { return f.hard; }], ['Temperament', function (f) { return TEMPER[f.temper]; }], ['Group size', function (f) { return f.school > 1 ? f.school + '+' : 'Singly'; }], ['Swims', function (f) { return LEVEL[f.level]; }], ['Shrimp', function (f) { return SHRIMP[f.shrimp]; }], ['Lifespan', function (f) { return f.life; }], ['Beginner', function (f) { return f.beginner ? 'Yes' : 'Better with experience'; }], ['Diet', function (f) { return f.diet; }], ['Care', function (f) { return f.care; }]];
+  var table = items.length ? (items.length > 1 ? '<p class="fh-note fh-swipe">Swipe the table sideways to see every column.</p>' : '') + '<div class="fh-tw fh-cmp"><table class="fh-t"><thead><tr><th><span class="sr">Attribute</span></th>' + items.map(function (x) { return '<th><a href="' + itemHref(x) + '">' + photoBox(x, '', true) + '<b>' + esc(x.name) + '</b></a><br><i>' + esc(x.sci) + '</i><br><button type="button" class="btn btn-s fh-noprint" onclick="cmpToggle(\'' + x.id + '\');viewCompare()">✕ Remove</button></th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + items.map(function (x) { return '<td>' + esc(r[1](x)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : '<p>Pick up to three ' + (kind === 'plants' ? 'plants' : 'species') + ' above, or tap “⚖️ Compare” on any species or plant page.</p>';
+  var together = '';
+  if (kind === 'fish' && items.length > 1) {
+    var tlo = Math.max.apply(null, items.map(function (f) { return f.temp[0]; })), thi = Math.min.apply(null, items.map(function (f) { return f.temp[1]; })), plo = Math.max.apply(null, items.map(function (f) { return f.ph[0]; })), phi = Math.min.apply(null, items.map(function (f) { return f.ph[1]; })), pairs = [];
+    for (var i = 0; i < items.length; i++) for (var j = i + 1; j < items.length; j++) { var A = items[i], B = items[j], w1 = pairProblem(A, B), w2 = pairProblem(B, A), why = w2 ? A.name + ': ' + w2 : w1 ? B.name + ': ' + w1 : 'usually fine together';
+      pairs.push('<li class="' + (w1 || w2 ? 'warn' : 'ok') + '"><b>' + esc(A.name) + ' and ' + esc(B.name) + '</b>' + esc(why) + '</li>'); }
+    together = '<section class="fh-sec"><h2>Together in one tank?</h2><div class="fh-out"><div class="fh-stat ' + (thi - tlo >= 4 ? 'ok' : 'bad') + '"><small>Shared temperature</small><b>' + (thi >= tlo ? tlo + ' to ' + thi + '°F' : 'None') + '</b></div><div class="fh-stat ' + (phi - plo >= 0.3 ? 'ok' : 'bad') + '"><small>Shared pH</small><b>' + (phi >= plo ? plo + ' to ' + phi : 'None') + '</b></div></div><ul class="fh-advice">' + pairs.join('') + '</ul><p class="fh-note">Same rules as the <a href="#/tools/stocking">stocking checker</a>.</p></section>';
+  }
+  show(toolHead('compare') + '<section class="fh-sec">' + picker + '</section>' + table + together, 'Compare', function (m) { fillPhotos(m); });
+}
+
+// ── Tool: shopping list ──
+function shopItems(t) {
+  var g = num(t.gal) || 0, sec = [], fish = t.items.map(function (it) { return { f: byId(FH.fish, it.id), n: it.n }; }).filter(function (x) { return x.f; });
+  function item(key, name, detail, q) { return { key: key, name: name, detail: detail || '', q: q || '' }; }
+  if (t.shop.setup) {
+    var w0 = Math.ceil(g * 3 / 25) * 25, w1 = Math.ceil(g * 5 / 25) * 25, flow = g * 5, cuin = g * 231 / 12 * 2.5;   // rough floor area x 2.5 in of substrate
+    sec.push(['Setting up', [item('tank', 'Tank', fmt(g, 0) + ' gallons', fmt(g, 0) + ' gallon aquarium'), item('stand', 'Stand', 'Rated for a filled ' + fmt(g, 0) + ' gallon tank (about ' + fmt(g * 10, 0) + ' lb)', fmt(g, 0) + ' gallon aquarium stand'), item('lid', 'Lid', 'Many fish jump', fmt(g, 0) + ' gallon aquarium lid'),
+      item('filter', FILTER_NAME[t.filter] === 'None (plants only)' ? 'Filter (optional for plant-only tanks)' : FILTER_NAME[t.filter], 'About ' + fmt(flow, 0) + ' gallons per hour' + (t.filter === 'sponge' ? '; plus a quiet air pump and airline' : ''), t.filter === 'sponge' ? 'aquarium sponge filter' : t.filter === 'canister' ? 'canister filter ' + fmt(g, 0) + ' gallon' : 'hang on back filter ' + fmt(g, 0) + ' gallon'),
+      t.kind === 'cold' ? null : item('heater', 'Heater', w0 + ' to ' + w1 + ' watts, adjustable', 'adjustable aquarium heater ' + w1 + ' watt'), item('thermo', 'Thermometer', '', 'digital aquarium thermometer'),
+      item('light', 'Light and timer', t.light === 'low' ? 'A basic LED is fine for easy plants' : 'A planted-tank LED (' + t.light + ' light)', t.light === 'low' ? 'aquarium led light' : 'planted aquarium led light'),
+      item('substrate', { inert: 'Gravel or sand', soil: 'Aquasoil', capped: 'Soil and gravel cap' }[t.sub], t.sub === 'soil' ? 'About ' + fmt(cuin * 0.016387, 0) + ' liters' : 'About ' + fmt(g, 0) + ' lb for 2 to 3 inches', t.sub === 'soil' ? 'aquasoil planted substrate' : 'aquarium gravel'),
+      t.co2 === 'gas' ? item('co2', 'CO2 system', 'Regulator with solenoid, diffuser, drop checker', 'aquarium co2 regulator solenoid') : null,
+      item('bucket', 'Bucket and gravel vacuum', 'Keep the bucket for the aquarium only', 'aquarium gravel vacuum siphon'), item('net', 'Fish net', '', 'aquarium fish net'), item('ammonia', 'Ammonia for fishless cycling', 'Bottled ammonium chloride', 'dr tims ammonium chloride')].filter(Boolean)]);
+  }
+  var care = [item('conditioner', 'Water conditioner', 'For every water change', 'seachem prime'), item('strips', 'Test strips', 'For quick weekly checks', 'aquarium test strips'), item('liquid', 'Liquid test kit', 'For accurate ammonia and nitrite', 'api freshwater master test kit')];
+  if (t.plants !== 'none' || t.plantsList.length) care.push(item('ferts', 'Liquid fertilizer', 'An all-in-one, weekly', 'easy green aquarium fertilizer'));
+  if (t.plantsList.some(function (x) { var p = byId(FH.plants, x.id); return p && p.feed !== 'water'; }) && t.sub !== 'capped') care.push(item('roottabs', 'Root tabs', 'For root-feeding plants, every 2 to 3 months', 'aquarium root tabs'));
+  if (t.co2 === 'liquid') care.push(item('excel', 'Liquid carbon', '', 'seachem flourish excel'));
+  if (t.kind === 'shrimp' || fish.some(function (x) { return x.f.group === 'Shrimp, snails and others'; })) care.push(item('minerals', 'GH remineralizer', 'Shrimp and snails need minerals in soft water', 'shrimp gh remineralizer'));
+  sec.push(['Water care', care]);
+  var food = [];
+  if (fish.some(function (x) { return x.f.group !== 'Shrimp, snails and others'; })) food.push(item('flake', 'Quality flake or micro pellets', 'Staple food', 'tropical fish micro pellets'));
+  if (fish.some(function (x) { return x.f.level === 'bottom' && x.f.group !== 'Shrimp, snails and others'; })) food.push(item('sinking', 'Sinking wafers or pellets', 'For bottom-dwellers', 'sinking wafers bottom feeders'));
+  if (fish.some(function (x) { return /algae|wood|vegetable/i.test(x.f.diet); })) food.push(item('algae', 'Algae wafers', 'For plecos, otos and snails', 'algae wafers'));
+  if (fish.some(function (x) { return x.f.id === 'betta'; })) food.push(item('betta', 'Betta pellets', '', 'betta pellets'));
+  if (fish.some(function (x) { return /shrimp/i.test(x.f.name) && x.f.group === 'Shrimp, snails and others'; })) food.push(item('shrimpfood', 'Shrimp food', '', 'shrimp food'));
+  if (fish.some(function (x) { return /frozen|live/i.test(x.f.diet); })) food.push(item('frozen', 'Frozen foods', 'Brine shrimp, bloodworms or daphnia, a few times a week', 'frozen brine shrimp'));
+  if (food.length) sec.push(['Food', food]);
+  if (fish.length) sec.push(['Fish and invertebrates', fish.map(function (x) { return item('f-' + x.f.id, x.f.name, '× ' + x.n + (x.f.school > 1 && x.n < x.f.school ? ' (keep at least ' + x.f.school + ')' : ''), ''); })]);
+  var pl = t.plantsList.map(function (x) { var p = byId(FH.plants, x.id); return p ? item('p-' + p.id, p.name, x.n > 1 ? '× ' + x.n : '', '') : null; }).filter(Boolean);
+  if (pl.length) sec.push(['Plants', pl]);
+  if (t.shop.extra.length) sec.push(['My own items', t.shop.extra.map(function (e, i) { return item('x-' + i, e, '', ''); })]);
+  return sec;
+}
+function viewShop() {
+  var t = T();
+  var html = toolHead('shop') + tankBar() + '<p class="fh-lead">Everything for ' + esc(t.name) + ', from its stocking plan, plants and settings. Tick items off as you buy them.</p>' +
+    '<section class="fh-sec fh-noprint"><label class="ck"><input type="checkbox"' + (t.shop.setup ? ' checked' : '') + ' onchange="T().shop.setup=this.checked;saveTanks();viewShop()"> I am setting up this tank (add the tank, filter, heater and other equipment)</label>' +
+    '<div class="fh-form" style="margin-top:10px"><label>Add your own item<input id="sh-x" placeholder="e.g. driftwood"></label><button type="button" class="btn" onclick="shopAdd()">Add</button></div>' +
+    '<div class="fh-row" style="margin-top:10px"><button type="button" class="btn btn-s" onclick="window.print()">🖨️ Print</button><button type="button" class="btn btn-s" onclick="shopCopy()">📋 Copy as text</button><button type="button" class="btn btn-s" onclick="confirmTap(this,\'Tap again to untick all\',function(){T().shop.done={};saveTanks();viewShop();})">Untick all</button>' + (t.shop.extra.length ? '<button type="button" class="btn btn-s" onclick="confirmTap(this,\'Tap again to remove\',function(){T().shop.extra=[];saveTanks();viewShop();})">Remove my own items</button>' : '') + '</div></section>' +
+    shopItems(t).map(function (s) { return '<section class="fh-sec"><h2>' + s[0] + '</h2><ul class="fh-shop">' + s[1].map(function (it) { var on = !!t.shop.done[it.key];
+      return '<li class="' + (on ? 'done' : '') + '"><label><input type="checkbox"' + (on ? ' checked' : '') + ' onchange="shopTick(\'' + it.key + '\',this)"> <span><b>' + esc(it.name) + '</b>' + (it.detail ? '<small>' + esc(it.detail) + '</small>' : '') + '</span></label>' + (it.q ? '<a class="fh-noprint" href="' + esc(amazonSearch(it.q)) + '" target="_blank" rel="noopener sponsored">Amazon ↗</a>' : '') + '</li>'; }).join('') + '</ul></section>'; }).join('') +
+    (!t.items.length && !t.plantsList.length ? '<p class="fh-note">Add fish with the <a href="#/tools/stocking">stocking checker</a> and plants from the <a href="#/plants/db">plant database</a> to fill in the rest.</p>' : '') +
+    '<p class="fh-note">Amazon links are searches and examples, not endorsements; buy fish and plants from a store or seller you trust.' + (AMAZON_TAG ? ' As an Amazon Associate this site earns from qualifying purchases.' : '') + '</p>';
+  show(html, 'Shopping list');
+}
+function shopTick(k, el) { var d = T().shop.done; if (el.checked) d[k] = 1; else delete d[k]; el.closest('li').classList.toggle('done', el.checked); saveTanks(); }
+function shopAdd() { var v = $('#sh-x').value.trim(); if (!v) return; T().shop.extra.push(v); saveTanks(); viewShop(); }
+function shopCopy() {
+  var t = T(), txt = 'Shopping list: ' + t.name + '\n' + shopItems(t).map(function (s) { return '\n' + s[0] + '\n' + s[1].map(function (it) { return (t.shop.done[it.key] ? '[x] ' : '[ ] ') + it.name + (it.detail ? ' (' + it.detail + ')' : ''); }).join('\n'); }).join('\n');
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('Copied'); }, function () { toast('Could not copy'); }); else toast('Copy is not available in this browser');
+}
+
+// ── wire the new tools into the app ──
+TOOLS.unshift({ id: 'tanks', icon: '🐠', name: 'My tanks', blurb: 'Your tanks, their fish, plants, tests and what is due.', href: '#/tanks' });
+TOOLS.push({ id: 'tests', icon: '📊', name: 'Water test log', blurb: 'Every test, charted, with warnings about slow drifts.' },
+  { id: 'dose', icon: '💧', name: 'Dosing calculator', blurb: 'Conditioner, fertilizer, KH and GH doses for your water.' },
+  { id: 'compare', icon: '⚖️', name: 'Compare', blurb: 'Up to three species or plants side by side.' },
+  { id: 'shop', icon: '🛒', name: 'Shopping list', blurb: 'Gear, food, fish and plants for a tank, ready to tick off.' });
+TOOL_VIEWS.tests = viewTests; TOOL_VIEWS.dose = viewDose; TOOL_VIEWS.compare = viewCompare; TOOL_VIEWS.shop = viewShop; TOOL_VIEWS.tanks = viewTanks;
+NAVMAP.tanks = 'tanks';
+</script>
+<script data-file="js/start.js">
+// ─── start (after every module has loaded) ───
 $('#fh-ver').textContent = FH.version;
 fhThemeIcons();
 route();
