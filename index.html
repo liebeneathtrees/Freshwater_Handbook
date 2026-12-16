@@ -358,6 +358,41 @@ textarea{font:inherit;font-size:16px}
 .qz-cert-medals figcaption{color:#2c3a3c}
 .qz-cert-foot{font-size:.85rem;color:#4a5a5c!important;margin-top:14px!important}
 @media print{.qz-cert{box-shadow:none;padding:0}.qz-cert-in{min-height:90vh;display:flex;flex-direction:column;justify-content:center}}
+
+/* v1.4: medication table, starter setups, care sheets */
+.md-t td.md-c{white-space:nowrap;font-weight:700}
+.md-bad{color:var(--bad)}.md-warn{color:var(--warn)}.md-ok{color:var(--leaf)}.md-na{color:var(--ink3)}
+.md-t small{color:var(--ink3)}
+.su-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.su-card{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.su-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.su-bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.su-bd small{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+.su-bd h2{margin:0;font-size:1.2rem}.su-bd h3{margin:8px 0 2px;font-size:.95rem}
+.su-bd p,.su-bd ul{margin:0}.su-bd .btn{align-self:flex-start;margin-top:auto}
+.su-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}.su-list li{margin:0}
+.su-check{font-size:.88rem;font-weight:600;padding:6px 10px;border-radius:8px;margin:8px 0 2px!important}
+.su-check.ok{background:var(--leaf-pale)}.su-check.warn{background:var(--warn-pale)}
+.cs-notelabel{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;color:var(--ink2);margin-top:10px}
+.cs-sheet{background:#fff;color:#14272b;max-width:8in;margin:0 auto 20px;padding:.4in;border-radius:8px;box-shadow:var(--shadow);font-size:10.5pt;line-height:1.45}
+.cs-sheet h1{font-size:21pt;margin:0;color:#0d3a44}.cs-sheet h2{font-size:12.5pt;margin:0 0 .35em;color:#0d5c6e}
+.cs-top{display:flex;gap:.3in;align-items:flex-start;border-bottom:2px solid #0d5c6e;padding-bottom:.15in;margin-bottom:.18in}
+.cs-t{flex:1;min-width:0}.cs-t p{margin:.2em 0}
+.cs-k{font-size:8.5pt!important;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#2b6f39}
+.cs-latin{font-style:italic;color:#4a6267}.cs-from{font-size:9.5pt;color:#4a6267}
+.cs-photo{width:2in;flex-shrink:0}.cs-photo .fh-ph{border-radius:6px;background:#e6efee}.cs-photo .fh-credit{font-size:6.5pt}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:.18in .3in}
+.cs-grid p{margin:.25em 0}.cs-grid ol,.cs-sheet ul{margin:.2em 0 0;padding-left:1.2em}.cs-sheet li{margin:.15em 0}
+.cs-water{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cs-w{border:1px solid #c9dadb;border-radius:6px;padding:5px 6px;text-align:center}
+.cs-w b{display:block;font-size:10.5pt;color:#0d3a44}.cs-w span{font-size:7.5pt;color:#4a6267;text-transform:uppercase;letter-spacing:.05em}
+.cs-small{font-size:9.5pt}
+.cs-warn{background:#fdf3e2;border:1px solid #f0d59a;border-radius:6px;padding:.1in .14in;margin-top:.18in}.cs-warn h2{color:#8a4b00}
+.cs-note{background:#e8f2f3;border-radius:6px;padding:.1in .14in;margin-top:.15in}
+.cs-foot{display:flex;gap:.25in;align-items:center;margin-top:.2in;padding-top:.15in;border-top:1px solid #c9dadb;font-size:9.5pt;color:#4a6267;overflow-wrap:anywhere}
+#cs-qr{width:1in;height:1in;flex-shrink:0}#cs-qr img,#cs-qr canvas{width:1in!important;height:1in!important}
+@media (max-width:640px){.cs-grid{grid-template-columns:1fr}.cs-top{flex-direction:column-reverse}.cs-photo{width:100%}.cs-sheet{padding:.2in}.cs-water{grid-template-columns:repeat(2,1fr)}}
+@media print{@page{size:letter;margin:.45in}body.fh-care{background:#fff}body.fh-care main{padding:0!important;max-width:none}body.fh-care .cs-sheet{box-shadow:none;padding:0;margin:0;max-width:none}body.fh-care .cs-grid{grid-template-columns:1fr 1fr}body.fh-care .cs-top{flex-direction:row}body.fh-care .cs-photo{width:2in}}
 /* tools */
 .fh-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px 14px;align-items:end}
 .fh-form label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;color:var(--ink2);min-width:0}
@@ -447,6 +482,8 @@ textarea{font:inherit;font-size:16px}
   <button type="button" onclick="fhMore(false);nav('#/substrate')"><span>🪨</span>Substrate</button>
   <button type="button" onclick="fhMore(false);nav('#/maintenance')"><span>🧽</span>Maintenance 101</button>
   <button type="button" onclick="fhMore(false);nav('#/trouble')"><span>🩺</span>Troubleshooting</button>
+  <button type="button" onclick="fhMore(false);nav('#/meds')"><span>💊</span>Medication safety</button>
+  <button type="button" onclick="fhMore(false);nav('#/tools/setups')"><span>🧩</span>Starter setups</button>
   <button type="button" onclick="fhMore(false);nav('#/fish/db')"><span>🐟</span>Species database</button>
   <button type="button" onclick="fhMore(false);nav('#/plants/db')"><span>🌿</span>Plant database</button>
   <button type="button" onclick="fhMore(false);nav('#/critters')"><span>🔬</span>Hitchhikers and algae</button>
@@ -461,7 +498,7 @@ textarea{font:inherit;font-size:16px}
 <script data-file="data/content.js">
 // The Freshwater Handbook content and databases. Generated by gen_content.py; edit there, not here.
 var FH = {
-"version": "1.3.0",
+"version": "1.4.0",
 "built": "2026-12-16",
 "pages": {
 "setup": {
@@ -736,6 +773,54 @@ var FH = {
 "html": "<div class=\"fh-tw\"><table class=\"fh-t\"><thead><tr><th>Signs</th><th>Probably</th><th>First steps</th></tr></thead><tbody><tr><td>White salt-like spots on body and fins, flashing (rubbing)</td><td>Ich (white spot)</td><td>Treat the whole tank with an ich medicine (follow the label; many are not safe for invertebrates). A gradual temperature increase speeds the parasite life cycle; continue treatment several days after spots vanish.</td></tr><tr><td>Fins ragged, edges white or red</td><td>Fin rot (bacterial), often from poor water or nipping</td><td>Test and fix water; clean water often cures mild cases; check for fin-nipping tankmates; medicate if it spreads.</td></tr><tr><td>Gold or rusty dust on skin, fish lethargic</td><td>Velvet</td><td>Dim the lights and treat with a velvet medicine promptly; it moves fast.</td></tr><tr><td>Cottony patches, saddle-shaped pale marks, fast decline</td><td>Columnaris or fungus</td><td>Urgent: isolate if possible and use an antibacterial treatment; check water.</td></tr><tr><td>Swollen body, scales sticking out like a pinecone</td><td>Dropsy (a sign of organ failure)</td><td>Isolate; often hard to save. Check water and stocking for other fish.</td></tr><tr><td>Floating sideways or struggling to swim down</td><td>Swim bladder trouble</td><td>Fast for a day or two, then feed small amounts of sinking food; common in fancy goldfish and bettas.</td></tr><tr><td>Gasping at the surface</td><td>Low oxygen, ammonia or nitrite, or too much CO2</td><td>Test now; increase surface movement; water change; turn off CO2.</td></tr><tr><td>Sudden deaths in a new tank</td><td>New tank syndrome (ammonia or nitrite)</td><td>Test; water changes; stop adding fish; see <a href=\"#/setup\">Setup and cycling</a>.</td></tr></tbody></table></div><p class=\"fh-note\">This is general guidance, not a diagnosis. For valuable or persistent cases, an aquatic veterinarian can examine fish and prescribe.</p>"
 }
 ]
+},
+"meds": {
+"title": "Medication safety",
+"icon": "💊",
+"lead": "Which common treatments are safe with shrimp, snails, plants, scaleless fish and the filter bacteria, and how to treat sick fish without losing everything else.",
+"src": [
+"ifas-copper",
+"seachem-inverts",
+"seachem-metroplex",
+"hikari-prazipro",
+"hikari-ichx",
+"api-algaefix",
+"ncsu-salt",
+"coop-salt",
+"aquariumscience-planaria"
+],
+"sections": [
+{
+"id": "first",
+"h": "Before you treat anything",
+"html": "<ol class=\"fh-steps\"><li><b>Test the water first.</b> Ammonia, nitrite, a pH crash or a temperature swing cause most sick fish, and no medicine fixes them. See <a href=\"#/trouble/first\">Troubleshooting</a>.</li><li><b>Be as sure as you can of the cause.</b> Many problems look alike. A clear photo and an aquatic veterinarian or experienced store can save the wrong treatment.</li><li><b>Read the whole label</b>, including the small print about invertebrates, plants, scaleless fish and filters. The label dose is the only dose to use; this guide gives none on purpose.</li><li><b>Take out activated carbon and chemical media</b> (such as Purigen) during treatment, or they remove the medicine. Turn off UV sterilizers if the label says so.</li><li><b>Never mix medicines</b> unless a label or a veterinarian says they can be combined.</li><li><b>Add extra aeration.</b> Many treatments lower oxygen or stress gills.</li></ol>"
+},
+{
+"id": "where",
+"h": "Hospital tank, medicated food or the main tank",
+"html": "<ul><li><b>A hospital tank is safest.</b> A bare 5 to 10 gallon tank with a heater, an air-driven sponge filter (ideally one kept running in the main tank so it carries bacteria) and a hiding place. Shrimp, snails, plants and your main filter stay out of harm’s way, and you use far less medicine.</li><li><b>Medicated food</b> treats only the fish that eat it. Seachem recommends a medicated food mix, rather than dosing the water, when the tank holds plants or invertebrates.</li><li><b>Move the invertebrates</b> to a tub or spare tank with some of the tank’s water if the whole display must be treated.</li><li><b>Treating the whole tank</b> makes sense when every fish is exposed, as with ich, as long as the medicine suits everything living in it.</li></ul>"
+},
+{
+"id": "table",
+"h": "Safety at a glance",
+"html": "[[diag:medtable]]<p class=\"fh-note\">✗ means avoid, ⚠ means risky or disputed: use a hospital tank or check carefully, ✓ means usually tolerated at the label dose. Reports vary and individual animals differ; the label always wins. Brand names are examples of products containing that ingredient.</p>"
+},
+{
+"id": "labels",
+"h": "Reading a medicine label",
+"html": "<ul><li><b>Copper</b> appears as copper, cupric, copper sulfate or chelated copper. Avoid it in any tank with shrimp, crayfish or snails.</li><li><b>\"Not for use with invertebrates\" or \"remove invertebrates\"</b> means exactly that, even if a forum post says otherwise.</li><li><b>\"Remove carbon\" and \"may stain\"</b> are clues the product will also affect filter media and silicone.</li><li><b>Active ingredients</b> are what matter. Many differently named products contain the same few: formalin, malachite green, copper, praziquantel, metronidazole, antibiotics or salt.</li></ul>"
+},
+{
+"id": "after",
+"h": "After treatment",
+"html": "<ul><li>Do a large water change and put fresh activated carbon in the filter to remove what is left, unless the label says otherwise.</li><li>Test ammonia and nitrite daily for a week: some medicines set back the filter bacteria and a mini-cycle can follow.</li><li><b>Copper lingers.</b> It binds to substrate, rocks and decorations and can be released later, especially if pH drops. Many keepers never return shrimp or snails to a tank that has had copper in it.</li><li>Snails may not return safely for weeks after fenbendazole, until water changes and carbon have cleared it.</li></ul>"
+},
+{
+"id": "pests",
+"h": "Treatments for pests, not fish",
+"html": "<p>Hydra and planaria are often treated with fenbendazole (a dog dewormer) or praziquantel; both are discussed in the table. Fenbendazole works well on hydra and planaria but kills most snails. Praziquantel is gentler and is often preferred in shrimp tanks. Feeding less helps either way. See <a href=\"#/critters/hydra\">hydra</a> and <a href=\"#/critters/planaria\">planaria</a>.</p>"
+}
+]
 }
 },
 "params": [
@@ -938,7 +1023,7 @@ var FH = {
 "origin": "Slow, soft, acidic blackwater streams of the Rio Negro and Orinoco basins in Brazil, Colombia and Venezuela. Many are still wild caught, a fishery that supports local communities.",
 "life": "About 5 years, sometimes much longer",
 "about": "Like a neon tetra, but the red covers the whole lower body from head to tail.",
-"care": "Needs warmer water than neons (78 to 82°F, a good match for discus and rams) and soft water for best health. Keep a large group in a planted tank with gentle flow.",
+"care": "Needs warmer water than neons (78 to 82°F, a good match for rams) and soft water for best health. Keep a large group in a planted tank with gentle flow.",
 "breed": "Rarely bred at home; needs very soft, acidic water. Females are deeper bodied."
 },
 {
@@ -2949,6 +3034,1215 @@ var FH = {
 "about": "A small, fully aquatic frog with webbed hind feet; floats at the surface with legs spread.",
 "care": "Slow eaters: target-feed frozen foods with tongs so fish do not steal it. Needs a lid. Do not confuse with African clawed frogs, which have claws and grow much larger.",
 "breed": "Males hum at night and develop small glands behind the front legs."
+},
+{
+"id": "glowlight",
+"name": "Glowlight tetra",
+"sci": "Hemigrammus erythrozonus",
+"group": "Tetras",
+"size": 1.5,
+"tank": 15,
+"temp": [
+74,
+80
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore: small flakes, frozen foods",
+"note": "A glowing orange-red line on a clear body; calm and hardy.",
+"beginner": true,
+"flags": [],
+"origin": "The Essequibo River basin in Guyana.",
+"life": "About 5 years",
+"about": "A slim, translucent tetra with a glowing orange-red line from nose to tail and red-tipped fins.",
+"care": "Peaceful and hardy. Looks best in a planted tank with dim light and a dark substrate. Keep a group of 6 or more.",
+"breed": "Egg scatterer in soft, acidic water; adults eat the eggs."
+},
+{
+"id": "black-neon",
+"name": "Black neon tetra",
+"sci": "Hyphessobrycon herbertaxelrodi",
+"group": "Tetras",
+"size": 1.5,
+"tank": 15,
+"temp": [
+73,
+81
+],
+"ph": [
+5.5,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore",
+"note": "Not a neon at all: a black band under a bright green-white stripe. Hardier than neons.",
+"beginner": true,
+"flags": [],
+"origin": "The Taquari River basin in Mato Grosso, Brazil.",
+"life": "About 5 years",
+"about": "A dark lower band under a bright green-white stripe, with a red top to the eye.",
+"care": "Hardier and more forgiving than true neons. Groups of 6 or more in a planted tank.",
+"breed": "Egg scatterer among fine plants."
+},
+{
+"id": "bleeding-heart",
+"name": "Bleeding heart tetra",
+"sci": "Hyphessobrycon erythrostigma",
+"group": "Tetras",
+"size": 3,
+"tank": 30,
+"temp": [
+72,
+80
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "Deep-bodied with a red spot like a heart; a calm, larger schooling tetra.",
+"beginner": false,
+"flags": [],
+"origin": "The upper Amazon basin in Peru, Colombia and Brazil.",
+"life": "About 5 years",
+"about": "A tall, rosy-silver tetra with a red spot on the side; males grow a long dorsal fin.",
+"care": "Peaceful but larger; keep a group in at least 30 gallons with plants and open water.",
+"breed": "Rarely bred at home."
+},
+{
+"id": "diamond-tetra",
+"name": "Diamond tetra",
+"sci": "Moenkhausia pittieri",
+"group": "Tetras",
+"size": 2.5,
+"tank": 20,
+"temp": [
+75,
+82
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "mostly",
+"bulk": 1,
+"diet": "Omnivore; may nibble soft plants",
+"note": "Scales sparkle like glitter as they mature; males grow long fins.",
+"beginner": true,
+"flags": [],
+"origin": "Lake Valencia and nearby rivers in Venezuela.",
+"life": "About 5 years",
+"about": "Scales gain a sparkling, glittery shine with age; males develop long, flowing fins.",
+"care": "Peaceful and hardy; may nibble soft plants. Group of 6 or more.",
+"breed": "Egg scatterer among fine plants."
+},
+{
+"id": "penguin-tetra",
+"name": "Penguin tetra",
+"sci": "Thayeria boehlkei",
+"group": "Tetras",
+"size": 2.5,
+"tank": 20,
+"temp": [
+72,
+82
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore",
+"note": "Swims at a tail-down angle with a black stripe into the lower tail; lively, can be nippy in small groups.",
+"beginner": true,
+"flags": [],
+"origin": "The Amazon basin in Peru and Brazil.",
+"life": "About 5 years",
+"about": "Silver with a black stripe that runs down into the lower tail fin; swims tilted, tail down.",
+"care": "Active and lively; keep a good-sized group to keep it from nipping.",
+"breed": "Egg scatterer; easy to spawn."
+},
+{
+"id": "xray-tetra",
+"name": "X-ray tetra",
+"sci": "Pristella maxillaris",
+"group": "Tetras",
+"size": 2,
+"tank": 15,
+"temp": [
+75,
+82
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to hard",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore",
+"note": "See-through body with yellow, black and white fins; very adaptable to water.",
+"beginner": true,
+"flags": [],
+"origin": "Coastal rivers of northeastern South America, including Guyana, Suriname and Brazil.",
+"life": "About 5 years",
+"about": "A see-through body with yellow, black and white banded fins.",
+"care": "One of the most adaptable tetras for water hardness; peaceful and hardy.",
+"breed": "Egg scatterer."
+},
+{
+"id": "buenos-aires",
+"name": "Buenos Aires tetra",
+"sci": "Hyphessobrycon anisitsi",
+"group": "Tetras",
+"size": 3,
+"tank": 30,
+"temp": [
+64,
+82
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to hard",
+"temper": "semi",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "no",
+"bulk": 2,
+"diet": "Omnivore; eats soft plants",
+"note": "Very hardy and tolerates cool water, but eats plants and nips fins.",
+"beginner": true,
+"flags": [
+"nipper"
+],
+"origin": "The Paraná basin in Argentina, Paraguay and Brazil.",
+"life": "5 years or more",
+"about": "Silver with red fins and a black diamond on the tail.",
+"care": "Very hardy and tolerates cooler water, but eats soft plants and nips fins. Best with fast, robust fish and tough plants.",
+"breed": "Easy egg scatterer."
+},
+{
+"id": "head-tail-light",
+"name": "Head and tail light tetra",
+"sci": "Hemigrammus ocellifer",
+"group": "Tetras",
+"size": 2,
+"tank": 15,
+"temp": [
+72,
+82
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore",
+"note": "Gold spots glow near the eye and tail, like car lights; hardy and easy.",
+"beginner": true,
+"flags": [],
+"origin": "The Amazon basin and the Guianas.",
+"life": "About 5 years",
+"about": "A clear-bodied tetra with gold spots near the eye and at the base of the tail.",
+"care": "Hardy, peaceful and easy; good for beginners in groups of 6 or more.",
+"breed": "Egg scatterer."
+},
+{
+"id": "lambchop",
+"name": "Lambchop rasbora",
+"sci": "Trigonostigma espei",
+"group": "Rasboras and danios",
+"size": 1.25,
+"tank": 10,
+"temp": [
+73,
+82
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 8,
+"level": "mid",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore",
+"note": "Like a slimmer harlequin with a lambchop-shaped black mark; peaceful nano schooler.",
+"beginner": true,
+"flags": [],
+"origin": "Thailand and Cambodia.",
+"life": "3 to 5 years",
+"about": "Coppery orange with a thin black wedge shaped like a lambchop.",
+"care": "Peaceful nano schooler; planted tanks with gentle flow.",
+"breed": "Lays eggs on the underside of leaves, like the harlequin."
+},
+{
+"id": "scissortail",
+"name": "Scissortail rasbora",
+"sci": "Rasbora trilineata",
+"group": "Rasboras and danios",
+"size": 4,
+"tank": 30,
+"temp": [
+72,
+79
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "top",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "Silvery with black-and-white tail tips that open and close like scissors; a jumper.",
+"beginner": true,
+"flags": [
+"jumper"
+],
+"origin": "Southeast Asia: Malaysia, Thailand, Cambodia, Borneo and Sumatra.",
+"life": "5 years or more",
+"about": "Silvery with a dark line and black-and-white tail tips that flick like scissors.",
+"care": "Active upper-level schooler; needs a long tank and a tight lid.",
+"breed": "Egg scatterer."
+},
+{
+"id": "giant-danio",
+"name": "Giant danio",
+"sci": "Devario aequipinnatus",
+"group": "Rasboras and danios",
+"size": 4,
+"tank": 40,
+"temp": [
+72,
+79
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to hard",
+"temper": "peaceful",
+"school": 6,
+"level": "top",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "Fast, active and blue-gold striped; can rush slow, shy fish. Needs a long tank and a lid.",
+"beginner": true,
+"flags": [
+"jumper"
+],
+"origin": "Streams in India, Nepal, Sri Lanka and Thailand.",
+"life": "About 5 years",
+"about": "Blue-gold horizontal stripes on a long, fast body; grows to about 4 inches.",
+"care": "Very active; keep a group in a long tank with current and a lid. Can overwhelm slow, shy fish.",
+"breed": "Egg scatterer."
+},
+{
+"id": "three-spot",
+"name": "Three-spot (blue) gourami",
+"sci": "Trichopodus trichopterus",
+"group": "Gouramis and bettas",
+"size": 6,
+"tank": 30,
+"temp": [
+72,
+82
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to hard",
+"temper": "semi",
+"school": 1,
+"level": "top",
+"shrimp": "no",
+"plants": "yes",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "Hardy and sold in blue, gold and opaline forms; some males get pushy with other gouramis.",
+"beginner": true,
+"flags": [],
+"origin": "Southeast Asia, from Thailand to Indonesia.",
+"life": "5 to 10 years",
+"about": "One spot on the side and one at the tail (the eye is the third). Blue, gold and opaline forms.",
+"care": "Hardy and adaptable. Males can be territorial with other gouramis; give space and plants.",
+"breed": "Bubble nest builder; males guard eggs."
+},
+{
+"id": "kissing-gourami",
+"name": "Kissing gourami",
+"sci": "Helostoma temminckii",
+"group": "Gouramis and bettas",
+"size": 12,
+"tank": 75,
+"temp": [
+72,
+82
+],
+"ph": [
+6.5,
+8.0
+],
+"hard": "soft to hard",
+"temper": "semi",
+"school": 1,
+"level": "mid",
+"shrimp": "no",
+"plants": "mostly",
+"bulk": 3,
+"diet": "Omnivore; grazes algae and soft plants",
+"note": "The \"kissing\" is a jaw-locking contest. Sold small but grows to about a foot.",
+"beginner": false,
+"flags": [],
+"origin": "Southeast Asia, from Thailand to Indonesia.",
+"life": "Over 10 years",
+"about": "Pink or green; famous for lip-locking, which is a contest, not affection.",
+"care": "Grows to about 12 inches; needs a large tank and can eat soft plants.",
+"breed": "Scatters floating eggs; rarely bred at home."
+},
+{
+"id": "sterbai-cory",
+"name": "Sterbai corydoras",
+"sci": "Corydoras sterbai",
+"group": "Catfish and plecos",
+"size": 2.5,
+"tank": 20,
+"temp": [
+75,
+82
+],
+"ph": [
+6.0,
+7.6
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "bottom",
+"shrimp": "yes",
+"plants": "yes",
+"bulk": 2,
+"diet": "Sinking pellets and wafers, frozen foods",
+"note": "White-spotted with orange fins; one of the few corys that likes warmer water, a good match for rams.",
+"beginner": true,
+"flags": [],
+"origin": "The Guaporé River in Brazil and Bolivia.",
+"life": "5 to 10 years",
+"about": "Dark with white spots and bright orange pectoral fins.",
+"care": "Tolerates warmer water than most corys. Group on sand.",
+"breed": "Lays sticky eggs on glass."
+},
+{
+"id": "julii-cory",
+"name": "False julii corydoras",
+"sci": "Corydoras trilineatus",
+"group": "Catfish and plecos",
+"size": 2.5,
+"tank": 20,
+"temp": [
+72,
+79
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "bottom",
+"shrimp": "yes",
+"plants": "yes",
+"bulk": 2,
+"diet": "Sinking foods",
+"note": "Most \"julii\" corys sold are this species; maze-like spots and a black line.",
+"beginner": true,
+"flags": [],
+"origin": "Amazon tributaries in Peru, Ecuador, Brazil and Colombia.",
+"life": "5 to 10 years",
+"about": "Maze-like spots and a dark line along the side.",
+"care": "Hardy group fish for sand bottoms.",
+"breed": "Lays sticky eggs on glass."
+},
+{
+"id": "peppered-cory",
+"name": "Peppered corydoras",
+"sci": "Corydoras paleatus",
+"group": "Catfish and plecos",
+"size": 2.75,
+"tank": 20,
+"temp": [
+64,
+77
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to hard",
+"temper": "peaceful",
+"school": 6,
+"level": "bottom",
+"shrimp": "yes",
+"plants": "yes",
+"bulk": 2,
+"diet": "Sinking foods",
+"note": "A cooler-water cory with peppered gray-green markings; very hardy.",
+"beginner": true,
+"flags": [],
+"origin": "The Paraná and La Plata basins in Argentina, Uruguay and Brazil.",
+"life": "5 to 10 years or more",
+"about": "Gray-green with peppered dark blotches; an albino form is common.",
+"care": "Prefers cooler water; a good match for unheated or cool tropical tanks.",
+"breed": "One of the easiest corys to breed."
+},
+{
+"id": "upside-down-cat",
+"name": "Upside-down catfish",
+"sci": "Synodontis nigriventris",
+"group": "Catfish and plecos",
+"size": 4,
+"tank": 30,
+"temp": [
+72,
+79
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 3,
+"level": "all",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 2,
+"diet": "Omnivore: sinking foods, frozen foods",
+"note": "Really does swim belly-up under leaves and wood; most active at dusk.",
+"beginner": true,
+"flags": [],
+"origin": "The Congo River basin in Central Africa.",
+"life": "10 years or more",
+"about": "Spotted brown catfish with a darker belly that swims upside down.",
+"care": "Peaceful; keep a small group with caves and floating cover. Active at dusk.",
+"breed": "Rarely bred at home."
+},
+{
+"id": "pictus-cat",
+"name": "Pictus catfish",
+"sci": "Pimelodus pictus",
+"group": "Catfish and plecos",
+"size": 5,
+"tank": 55,
+"temp": [
+72,
+79
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "semi",
+"school": 1,
+"level": "bottom",
+"shrimp": "no",
+"plants": "yes",
+"bulk": 2,
+"diet": "Carnivore: sinking pellets, frozen foods",
+"note": "Silver with black spots and long whiskers; very active at night and eats small fish. Spines snag in nets.",
+"beginner": false,
+"flags": [
+"eatsSmall"
+],
+"origin": "The Amazon and Orinoco basins.",
+"life": "About 8 years",
+"about": "Silver with black spots and very long whiskers.",
+"care": "Very active at night; needs room and eats small fish. Net carefully: spines snag.",
+"breed": "Not bred at home."
+},
+{
+"id": "zebra-pleco",
+"name": "Zebra pleco",
+"sci": "Hypancistrus zebra",
+"group": "Catfish and plecos",
+"size": 3.5,
+"tank": 30,
+"temp": [
+79,
+86
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 1,
+"level": "bottom",
+"shrimp": "yes",
+"plants": "yes",
+"bulk": 2,
+"diet": "Carnivore-leaning: frozen foods, sinking pellets",
+"note": "Bold black-and-white stripes. Wild export from Brazil is banned; buy captive-bred. Needs warm, clean, fast water.",
+"beginner": false,
+"flags": [],
+"origin": "The Rio Xingu in Brazil; endangered in the wild and protected from export.",
+"life": "10 years or more",
+"about": "Crisp black-and-white stripes; stays small.",
+"care": "Needs warm, clean, oxygen-rich water with flow and caves. Feeds more on protein than algae.",
+"breed": "Males guard eggs in caves; captive breeding supplies the hobby."
+},
+{
+"id": "hillstream",
+"name": "Hillstream loach",
+"sci": "Sewellia lineolata",
+"group": "Loaches",
+"size": 2.5,
+"tank": 20,
+"temp": [
+68,
+75
+],
+"ph": [
+6.5,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 3,
+"level": "bottom",
+"shrimp": "yes",
+"plants": "yes",
+"bulk": 1,
+"diet": "Biofilm, algae, small frozen foods",
+"note": "Flat like a tiny stingray; grips rocks in fast water. Needs cool, strong flow and lots of oxygen.",
+"beginner": false,
+"flags": [],
+"origin": "Fast mountain streams in Vietnam and Laos.",
+"life": "About 8 years",
+"about": "Flat and patterned like a tiny stingray; clings to rocks.",
+"care": "Cool water, strong flow, smooth rocks with biofilm and lots of oxygen.",
+"breed": "Occasionally breeds in mature setups."
+},
+{
+"id": "dwarf-chain-loach",
+"name": "Dwarf chain loach",
+"sci": "Ambastaia sidthimunki",
+"group": "Loaches",
+"size": 2.25,
+"tank": 30,
+"temp": [
+75,
+82
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "bottom",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore; eats snails",
+"note": "A tiny, sociable loach with a chain pattern; rare in the wild, mostly farm-bred.",
+"beginner": false,
+"flags": [
+"snailEater"
+],
+"origin": "Thailand; rare in the wild, most are farm-bred.",
+"life": "5 to 10 years",
+"about": "A tiny loach with a chain-like black pattern.",
+"care": "Keep a group; eats snails. Soft sand and plants.",
+"breed": "Farm-bred with hormones; rarely at home."
+},
+{
+"id": "zebra-loach",
+"name": "Zebra loach",
+"sci": "Botia striata",
+"group": "Loaches",
+"size": 3.5,
+"tank": 30,
+"temp": [
+73,
+79
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 5,
+"level": "bottom",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 2,
+"diet": "Omnivore; eats snails",
+"note": "One of the smaller, calmer botia loaches; thin stripes and a big appetite for snails.",
+"beginner": true,
+"flags": [
+"snailEater"
+],
+"origin": "The Western Ghats of India.",
+"life": "About 10 years",
+"about": "Thin dark stripes over a pale body.",
+"care": "Keep a group; one of the calmer botia loaches. Eats snails.",
+"breed": "Not bred at home."
+},
+{
+"id": "discus",
+"name": "Discus",
+"sci": "Symphysodon aequifasciatus",
+"group": "Cichlids",
+"size": 6,
+"tank": 75,
+"temp": [
+82,
+88
+],
+"ph": [
+5.5,
+7.0
+],
+"hard": "soft",
+"temper": "peaceful",
+"school": 5,
+"level": "mid",
+"shrimp": "no",
+"plants": "yes",
+"bulk": 3,
+"diet": "Carnivore-leaning: discus pellets, frozen foods",
+"note": "The \"king of the aquarium\": needs very warm, soft, spotless water and frequent large water changes.",
+"beginner": false,
+"flags": [],
+"photo": {
+"wiki": "Discus (fish)",
+"inat": "Symphysodon"
+},
+"origin": "Slow, soft blackwater rivers and flooded forests of the Amazon basin.",
+"life": "10 years or more",
+"about": "Round, flat cichlids in many bred colors and patterns, from wild-type brown and blue to solid red and white.",
+"care": "Needs very warm (82 to 88°F), soft, spotlessly clean water and large, frequent water changes. Keep a group of five or more in a tall tank of 75 gallons or more. Few fish share that heat; German blue rams do, and the tankmates list below shows others.",
+"breed": "Pairs spawn on flat surfaces; the parents feed the fry on mucus from their skin."
+},
+{
+"id": "yellow-lab",
+"name": "Yellow lab (electric yellow cichlid)",
+"sci": "Labidochromis caeruleus",
+"group": "Cichlids",
+"size": 4,
+"tank": 55,
+"temp": [
+74,
+82
+],
+"ph": [
+7.5,
+8.5
+],
+"hard": "hard",
+"temper": "semi",
+"school": 1,
+"level": "all",
+"shrimp": "no",
+"plants": "no",
+"bulk": 2,
+"diet": "Omnivore: cichlid pellets, some vegetable matter",
+"note": "The calmest of the Lake Malawi rock cichlids (mbuna). Needs hard, alkaline water and lots of rock.",
+"beginner": false,
+"flags": [],
+"origin": "Rocky shores of Lake Malawi in East Africa.",
+"life": "About 10 years",
+"about": "Bright lemon-yellow with black-edged fins.",
+"care": "Needs hard, alkaline water (crushed coral or aragonite helps), plenty of stacked rock with caves, and a group of its own kind or other mbuna. Not for community tanks or planted tanks.",
+"breed": "Mouthbrooder: the female carries eggs and young fry in her mouth for about three weeks."
+},
+{
+"id": "demasoni",
+"name": "Demasoni cichlid",
+"sci": "Pseudotropheus demasoni",
+"group": "Cichlids",
+"size": 3,
+"tank": 55,
+"temp": [
+75,
+82
+],
+"ph": [
+7.6,
+8.6
+],
+"hard": "hard",
+"temper": "aggressive",
+"school": 12,
+"level": "all",
+"shrimp": "no",
+"plants": "no",
+"bulk": 2,
+"diet": "Herbivore-leaning: spirulina-based foods",
+"note": "Small but fierce; kept in large groups so aggression spreads out. For experienced keepers.",
+"beginner": false,
+"flags": [],
+"origin": "Rocky shores of Lake Malawi on the Tanzanian coast.",
+"life": "About 10 years",
+"about": "Small, with bold blue and black vertical bars.",
+"care": "Very territorial. Kept in large groups (a dozen or more) in heavy rockwork so aggression spreads out. For experienced keepers.",
+"breed": "Mouthbrooder."
+},
+{
+"id": "firemouth",
+"name": "Firemouth cichlid",
+"sci": "Thorichthys meeki",
+"group": "Cichlids",
+"size": 6,
+"tank": 40,
+"temp": [
+75,
+86
+],
+"ph": [
+6.5,
+8.0
+],
+"hard": "medium to hard",
+"temper": "semi",
+"school": 1,
+"level": "bottom",
+"shrimp": "no",
+"plants": "mostly",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "Flares a bright red throat to bluff rivals; one of the calmer Central American cichlids.",
+"beginner": true,
+"flags": [],
+"origin": "Slow rivers of the Yucatán in Mexico, Guatemala and Belize.",
+"life": "10 years or more",
+"about": "Gray-blue body with a bright red throat that flares to bluff rivals.",
+"care": "A medium tank with sand, caves and robust tankmates. Calmer than most Central American cichlids, but territorial when breeding.",
+"breed": "Pairs spawn on stones and guard the fry."
+},
+{
+"id": "blue-acara",
+"name": "Electric blue acara",
+"sci": "Andinoacara pulcher",
+"group": "Cichlids",
+"size": 6,
+"tank": 40,
+"temp": [
+72,
+82
+],
+"ph": [
+6.5,
+8.0
+],
+"hard": "soft to hard",
+"temper": "semi",
+"school": 1,
+"level": "bottom",
+"shrimp": "no",
+"plants": "mostly",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "The electric blue form of the blue acara: a calmer medium cichlid that still eats small fish.",
+"beginner": true,
+"flags": [
+"eatsSmall"
+],
+"origin": "The wild blue acara lives in Trinidad, Venezuela and Colombia; the electric blue form is bred.",
+"life": "About 10 years",
+"about": "Bright electric blue all over.",
+"care": "One of the calmer medium cichlids, but still eats small fish. Sand, caves and tankmates too big to swallow.",
+"breed": "Pairs spawn on flat stones and guard the fry."
+},
+{
+"id": "jack-dempsey",
+"name": "Jack Dempsey",
+"sci": "Rocio octofasciata",
+"group": "Cichlids",
+"size": 10,
+"tank": 55,
+"temp": [
+72,
+86
+],
+"ph": [
+6.5,
+8.0
+],
+"hard": "medium to hard",
+"temper": "aggressive",
+"school": 1,
+"level": "all",
+"shrimp": "no",
+"plants": "no",
+"bulk": 3,
+"diet": "Carnivore-leaning: cichlid pellets",
+"note": "Dark with iridescent blue-green spots; territorial and strong. Keep with large, robust cichlids only.",
+"beginner": false,
+"flags": [
+"eatsSmall"
+],
+"origin": "The Atlantic slope of Central America from Mexico to Honduras.",
+"life": "10 to 15 years",
+"about": "Dark body covered in iridescent blue-green spots.",
+"care": "Territorial and strong. Needs a large tank with caves and only large, robust tankmates.",
+"breed": "Pairs spawn on stones and guard eggs and fry fiercely."
+},
+{
+"id": "multies",
+"name": "Shell dweller (multies)",
+"sci": "Neolamprologus multifasciatus",
+"group": "Cichlids",
+"size": 1.75,
+"tank": 10,
+"temp": [
+75,
+80
+],
+"ph": [
+7.5,
+9.0
+],
+"hard": "hard",
+"temper": "semi",
+"school": 3,
+"level": "bottom",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Small frozen and live foods, micro pellets",
+"note": "The smallest cichlid: colonies live in empty snail shells on sand and fiercely defend them.",
+"beginner": false,
+"flags": [],
+"origin": "Shell beds of Lake Tanganyika in East Africa.",
+"life": "About 8 years",
+"about": "The smallest cichlid: pale with thin vertical stripes.",
+"care": "Sand and plenty of empty snail shells in hard, alkaline water. A colony can live in a 10 to 20 gallon tank.",
+"breed": "Breeds inside the shells; colonies grow on their own."
+},
+{
+"id": "gold-barb",
+"name": "Gold barb",
+"sci": "Barbodes semifasciolatus",
+"group": "Barbs",
+"size": 3,
+"tank": 30,
+"temp": [
+64,
+75
+],
+"ph": [
+6.0,
+8.0
+],
+"hard": "soft to hard",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "babies",
+"plants": "mostly",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "A hardy, golden, peaceful barb that is happy at cooler room temperatures.",
+"beginner": true,
+"flags": [],
+"origin": "Southern China and northern Vietnam (the gold form is bred).",
+"life": "About 5 years",
+"about": "Golden with scattered dark spots; males show red fins when breeding.",
+"care": "Hardy, peaceful and happy at cool room temperatures. Groups of 6 or more.",
+"breed": "Easy egg scatterer."
+},
+{
+"id": "denison-barb",
+"name": "Denison barb (roseline shark)",
+"sci": "Sahyadria denisonii",
+"group": "Barbs",
+"size": 6,
+"tank": 55,
+"temp": [
+60,
+77
+],
+"ph": [
+6.8,
+7.8
+],
+"hard": "medium",
+"temper": "peaceful",
+"school": 6,
+"level": "mid",
+"shrimp": "no",
+"plants": "yes",
+"bulk": 2,
+"diet": "Omnivore",
+"note": "Red stripe, black line and yellow-black tail; fast and needs a long tank. Endangered in the wild; buy captive-bred.",
+"beginner": false,
+"flags": [],
+"origin": "Rivers of the Western Ghats in India; endangered in the wild.",
+"life": "About 10 years",
+"about": "A red stripe over a black line, with a yellow-and-black tail.",
+"care": "Fast and active: needs a long tank, current, oxygen and a group. Buy captive-bred fish.",
+"breed": "Rarely bred at home; captive-bred stock is now available."
+},
+{
+"id": "threadfin",
+"name": "Threadfin rainbowfish",
+"sci": "Iriatherina werneri",
+"group": "Rainbowfish",
+"size": 2,
+"tank": 20,
+"temp": [
+75,
+84
+],
+"ph": [
+6.0,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 6,
+"level": "top",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Micro foods, small frozen foods",
+"note": "Males trail long, lacy fin threads. Slow eaters: keep with gentle fish only.",
+"beginner": false,
+"flags": [
+"longfin"
+],
+"origin": "Swamps and streams of New Guinea and northern Australia.",
+"life": "2 to 3 years",
+"about": "Males trail long, lacy fin threads and display them to each other.",
+"care": "Slow, gentle eaters: tiny foods and calm tankmates only.",
+"breed": "Lays eggs on fine plants or moss."
+},
+{
+"id": "sae",
+"name": "Siamese algae eater",
+"sci": "Crossocheilus oblongus",
+"group": "Other tropical fish",
+"size": 6,
+"tank": 30,
+"temp": [
+75,
+79
+],
+"ph": [
+6.5,
+8.0
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 1,
+"level": "bottom",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 2,
+"diet": "Algae (including black beard algae), wafers, leftovers",
+"note": "One of the few fish that eats black beard algae; often confused with the Chinese algae eater and flying fox.",
+"beginner": true,
+"flags": [],
+"origin": "Streams of Thailand, Malaysia and Indonesia.",
+"life": "About 10 years",
+"about": "Gold-tan with a black stripe running all the way through the tail.",
+"care": "Eats many algae, including black beard algae. Grows to about 6 inches; may squabble with its own kind.",
+"breed": "Not bred at home."
+},
+{
+"id": "bichir",
+"name": "Senegal bichir",
+"sci": "Polypterus senegalus",
+"group": "Other tropical fish",
+"size": 12,
+"tank": 75,
+"temp": [
+77,
+82
+],
+"ph": [
+6.5,
+7.5
+],
+"hard": "soft to medium",
+"temper": "semi",
+"school": 1,
+"level": "bottom",
+"shrimp": "no",
+"plants": "yes",
+"bulk": 3,
+"diet": "Carnivore: sinking pellets, frozen foods",
+"note": "A living fossil that breathes air and escapes through tiny gaps. Eats any fish it can swallow.",
+"beginner": false,
+"flags": [
+"eatsSmall",
+"jumper"
+],
+"origin": "Rivers and lakes of West and Central Africa, including the Nile, Niger and Lake Chad.",
+"life": "10 to 15 years or more",
+"about": "Long, armored and gray with a row of small dorsal finlets; breathes air.",
+"care": "Large tank with a tight lid (it escapes through small gaps) and tankmates too big to swallow.",
+"breed": "Rarely bred at home."
+},
+{
+"id": "medaka",
+"name": "Medaka (Japanese ricefish)",
+"sci": "Oryzias latipes",
+"group": "Coldwater fish",
+"size": 1.5,
+"tank": 10,
+"temp": [
+64,
+82
+],
+"ph": [
+6.5,
+8.0
+],
+"hard": "medium to hard",
+"temper": "peaceful",
+"school": 6,
+"level": "top",
+"shrimp": "babies",
+"plants": "yes",
+"bulk": 1,
+"diet": "Omnivore: small flakes, micro foods",
+"note": "Hardy, peaceful and happy unheated; bred in many colors. Great for patio tubs in summer.",
+"beginner": true,
+"flags": [],
+"origin": "Rice paddies and ponds of Japan, Korea, China and Taiwan.",
+"life": "2 to 4 years",
+"about": "Small, slender and bred in many colors, from orange to blue and metallic.",
+"care": "Hardy and fine unheated; great for patio tubs in warm months.",
+"breed": "Females carry eggs briefly, then attach them to plants; easy to raise."
+},
+{
+"id": "crystal-red",
+"name": "Crystal red shrimp",
+"sci": "Caridina logemanni",
+"group": "Shrimp, snails and others",
+"size": 1.25,
+"tank": 10,
+"temp": [
+68,
+74
+],
+"ph": [
+5.8,
+6.8
+],
+"hard": "soft",
+"temper": "peaceful",
+"school": 10,
+"level": "bottom",
+"shrimp": "yes",
+"plants": "yes",
+"bulk": 0.2,
+"diet": "Biofilm, shrimp foods",
+"note": "Red-and-white banded shrimp that need soft, acidic water, usually aquasoil and remineralized RO water. See The Shrimp Shelf.",
+"beginner": false,
+"flags": [],
+"origin": "Bred in Japan from wild bee shrimp of southern China.",
+"life": "About 1 to 2 years",
+"about": "Bold red-and-white bands; graded by how solid the white is.",
+"care": "Needs soft, acidic water: usually aquasoil and RO water remineralized for shrimp. More demanding than cherry shrimp. See The Shrimp Shelf.",
+"breed": "Females carry eggs under the tail; babies hatch fully formed."
+},
+{
+"id": "bamboo-shrimp",
+"name": "Bamboo shrimp",
+"sci": "Atyopsis moluccensis",
+"group": "Shrimp, snails and others",
+"size": 3,
+"tank": 20,
+"temp": [
+72,
+82
+],
+"ph": [
+6.5,
+7.5
+],
+"hard": "soft to medium",
+"temper": "peaceful",
+"school": 1,
+"level": "mid",
+"shrimp": "yes",
+"plants": "yes",
+"bulk": 0.5,
+"diet": "Filter feeder: catches fine particles with its fans",
+"note": "A peaceful filter feeder that waves fan-like hands in the current. Needs flow and a mature tank.",
+"beginner": false,
+"flags": [],
+"origin": "Streams in Southeast Asia.",
+"life": "1 to 2 years or more",
+"about": "Brown to reddish, with fan-like hands it holds open in the current.",
+"care": "Needs flow and a mature tank with fine particles to catch. If it picks at the bottom, it may be underfed: add powdered foods near it.",
+"breed": "Larvae need brackish water; not bred in freshwater tanks."
 }
 ],
 "plants": [
@@ -3760,6 +5054,542 @@ var FH = {
 "origin": "Australia and New Zealand.",
 "about": "Tiny paired bright green leaves on creeping stems.",
 "care": "Needs strong light and CO2 to stay low; without them it grows upward.",
+"prop": "Runners."
+},
+{
+"id": "riccia",
+"name": "Riccia",
+"sci": "Riccia fluitans",
+"type": "floating",
+"light": "medium",
+"co2": "helps",
+"growth": "fast",
+"place": "float",
+"diff": "easy",
+"feed": "water",
+"temp": [
+68,
+82
+],
+"note": "Bright green floating mats of forked threads; tied to stone with CO2 it makes a glowing carpet.",
+"warn": "",
+"origin": "Fresh water worldwide.",
+"about": "A floating liverwort of fine, forked bright green threads that forms mats.",
+"care": "Float it in calm water, or tie it to stone or mesh for a carpet (with CO2 and good light). Thin it often; the fragments end up everywhere.",
+"prop": "Breaks apart into new plants."
+},
+{
+"id": "bolbitis",
+"name": "African water fern",
+"sci": "Bolbitis heudelotii",
+"type": "epiphyte",
+"light": "medium",
+"co2": "helps",
+"growth": "slow",
+"place": "attach",
+"diff": "medium",
+"feed": "water",
+"temp": [
+68,
+79
+],
+"note": "Dark, translucent, finely cut fronds; loves current. Attach to wood or rock.",
+"warn": "",
+"origin": "Streams of tropical West and Central Africa.",
+"about": "Dark green, translucent, finely cut fronds on a creeping rhizome.",
+"care": "Attach to wood or rock in a spot with current; never bury the rhizome. Slow at first, then steady.",
+"prop": "Divide the rhizome."
+},
+{
+"id": "subwassertang",
+"name": "Subwassertang",
+"sci": "Lomariopsis lineata",
+"type": "moss",
+"light": "low",
+"co2": "none",
+"growth": "slow",
+"place": "attach",
+"diff": "easy",
+"feed": "water",
+"temp": [
+68,
+82
+],
+"note": "Lacy, flat clumps of a tiny fern stage; tuck into wood or rock crevices.",
+"warn": "",
+"origin": "Tropical Asia (the plant is the young stage of a fern).",
+"about": "Flat, lacy, lobed clumps that look like seaweed.",
+"care": "Tuck into crevices or tie loosely; grows slowly in low light.",
+"prop": "Pull apart clumps."
+},
+{
+"id": "flame-moss",
+"name": "Flame moss",
+"sci": "Taxiphyllum sp. Flame",
+"type": "moss",
+"light": "low",
+"co2": "none",
+"growth": "slow",
+"place": "attach",
+"diff": "easy",
+"feed": "water",
+"temp": [
+68,
+82
+],
+"note": "Grows upward in twisting flame-shaped tufts.",
+"warn": "",
+"photo": {
+"wiki": "Taxiphyllum",
+"inat": "Taxiphyllum"
+},
+"origin": "Asia; its exact species is unclear.",
+"about": "Dark green tufts that grow straight up and twist like flames.",
+"care": "Attach to wood or rock; slow, upright growth in low to medium light.",
+"prop": "Divide tufts and reattach."
+},
+{
+"id": "weeping-moss",
+"name": "Weeping moss",
+"sci": "Vesicularia ferriei",
+"type": "moss",
+"light": "low",
+"co2": "helps",
+"growth": "slow",
+"place": "attach",
+"diff": "easy",
+"feed": "water",
+"temp": [
+68,
+82
+],
+"note": "Fronds droop downward like a weeping willow; lovely on branches.",
+"warn": "",
+"origin": "China.",
+"about": "Branching fronds that droop downward, creating a weeping effect.",
+"care": "Attach to branches or overhangs; benefits from good flow and CO2.",
+"prop": "Divide and reattach."
+},
+{
+"id": "crypt-lutea",
+"name": "Cryptocoryne lutea",
+"sci": "Cryptocoryne walkeri",
+"type": "rosette",
+"light": "low",
+"co2": "none",
+"growth": "slow",
+"place": "middle",
+"diff": "easy",
+"feed": "roots",
+"temp": [
+72,
+82
+],
+"note": "Bright green, narrow-leaved crypt; very hardy and forgiving.",
+"warn": "",
+"origin": "Sri Lanka.",
+"about": "Narrow, bright green leaves; often sold as Cryptocoryne wendtii 'Lutea' but usually C. walkeri.",
+"care": "Very forgiving root feeder; may melt after planting, then regrows. Root tabs help.",
+"prop": "Runners."
+},
+{
+"id": "crypt-balansae",
+"name": "Cryptocoryne balansae",
+"sci": "Cryptocoryne crispatula var. balansae",
+"type": "rosette",
+"light": "medium",
+"co2": "helps",
+"growth": "slow",
+"place": "back",
+"diff": "easy",
+"feed": "roots",
+"temp": [
+68,
+82
+],
+"note": "Tall, narrow, crinkled leaves for the background; handles harder water.",
+"warn": "",
+"origin": "Thailand, Vietnam and southern China.",
+"about": "Long, narrow, crinkled leaves in green to bronze.",
+"care": "A background crypt that tolerates harder water. Root tabs and patience.",
+"prop": "Runners."
+},
+{
+"id": "crypt-undulata",
+"name": "Cryptocoryne undulata",
+"sci": "Cryptocoryne undulata",
+"type": "rosette",
+"light": "low",
+"co2": "none",
+"growth": "slow",
+"place": "middle",
+"diff": "easy",
+"feed": "roots",
+"temp": [
+72,
+82
+],
+"note": "Wavy-edged green to bronze leaves; a tough midground crypt.",
+"warn": "",
+"origin": "Sri Lanka.",
+"about": "Wavy-edged leaves from green to reddish brown.",
+"care": "Hardy midground crypt; root feeder.",
+"prop": "Runners."
+},
+{
+"id": "ozelot-sword",
+"name": "Ozelot sword",
+"sci": "Echinodorus hybrid Ozelot",
+"type": "rosette",
+"light": "medium",
+"co2": "none",
+"growth": "medium",
+"place": "back",
+"diff": "easy",
+"feed": "roots",
+"temp": [
+68,
+82
+],
+"note": "A bred sword with red-spotted leaves; smaller than the Amazon sword.",
+"warn": "",
+"photo": {
+"wiki": "Echinodorus",
+"inat": "Echinodorus"
+},
+"origin": "A bred hybrid of Echinodorus (South American swords).",
+"about": "Green leaves heavily spotted with red-brown.",
+"care": "Root feeder that needs tabs in gravel or sand; more compact than an Amazon sword.",
+"prop": "Grows plantlets on flower stalks."
+},
+{
+"id": "pygmy-chain",
+"name": "Pygmy chain sword",
+"sci": "Helanthium tenellum",
+"type": "carpet",
+"light": "medium",
+"co2": "helps",
+"growth": "medium",
+"place": "front",
+"diff": "easy",
+"feed": "roots",
+"temp": [
+68,
+82
+],
+"note": "Grassy foreground plant that runs into a lawn; easier than most carpets.",
+"warn": "",
+"origin": "The Americas, from the eastern United States to South America.",
+"about": "Narrow, grass-like leaves that spread by runners into a low lawn.",
+"care": "Plant small clumps in front; more light and root tabs make it spread faster.",
+"prop": "Runners."
+},
+{
+"id": "lilaeopsis",
+"name": "Brazilian micro sword",
+"sci": "Lilaeopsis brasiliensis",
+"type": "carpet",
+"light": "medium",
+"co2": "helps",
+"growth": "slow",
+"place": "front",
+"diff": "medium",
+"feed": "roots",
+"temp": [
+64,
+79
+],
+"note": "Short, flat, bright green blades forming a dense lawn.",
+"warn": "",
+"origin": "South America.",
+"about": "Short, flat, bright green blades.",
+"care": "Slow to start, then forms a dense lawn; CO2 helps.",
+"prop": "Runners."
+},
+{
+"id": "dhg",
+"name": "Dwarf baby tears",
+"sci": "Hemianthus callitrichoides",
+"type": "carpet",
+"light": "high",
+"co2": "needed",
+"growth": "medium",
+"place": "front",
+"diff": "advanced",
+"feed": "both",
+"temp": [
+68,
+79
+],
+"note": "The tiniest-leaved carpet; needs strong light, CO2 and a fine substrate.",
+"warn": "",
+"origin": "Cuba.",
+"about": "The tiniest leaves of any common aquarium plant.",
+"care": "Needs strong light, CO2 and a fine soil; plant tiny portions.",
+"prop": "Spreads; trim and replant."
+},
+{
+"id": "temple-plant",
+"name": "Temple plant",
+"sci": "Hygrophila corymbosa",
+"type": "stem",
+"light": "medium",
+"co2": "none",
+"growth": "fast",
+"place": "back",
+"diff": "easy",
+"feed": "both",
+"temp": [
+72,
+82
+],
+"note": "Large-leaved fast stem plant; an easy background filler. (Not the illegal dwarf hygrophila.)",
+"warn": "",
+"origin": "Southeast Asia.",
+"about": "Large, light green leaves on thick stems; some forms blush bronze.",
+"care": "Easy and fast; trim tops and replant. Not to be confused with dwarf hygrophila (Hygrophila polysperma), which is illegal in the US.",
+"prop": "Stem cuttings."
+},
+{
+"id": "octopus",
+"name": "Pogostemon \"Octopus\"",
+"sci": "Pogostemon stellatus",
+"type": "stem",
+"light": "medium",
+"co2": "helps",
+"growth": "fast",
+"place": "back",
+"diff": "medium",
+"feed": "both",
+"temp": [
+72,
+82
+],
+"note": "Whorls of narrow leaves like octopus arms; soft and flowing.",
+"warn": "",
+"origin": "Southeast Asia and Australia.",
+"about": "Whorls of long, narrow leaves that wave like octopus arms.",
+"care": "Fast with fertilizer; trim to keep bushy.",
+"prop": "Stem cuttings."
+},
+{
+"id": "moneywort",
+"name": "Moneywort",
+"sci": "Bacopa monnieri",
+"type": "stem",
+"light": "medium",
+"co2": "none",
+"growth": "medium",
+"place": "back",
+"diff": "easy",
+"feed": "both",
+"temp": [
+68,
+82
+],
+"note": "Small, round, succulent leaves on upright stems; very adaptable.",
+"warn": "",
+"origin": "Warm wetlands worldwide.",
+"about": "Small, round, thick leaves in pairs on upright stems.",
+"care": "Very adaptable; tolerates cooler water.",
+"prop": "Stem cuttings."
+},
+{
+"id": "pearlweed",
+"name": "Pearlweed",
+"sci": "Micranthemum glomeratum",
+"type": "stem",
+"light": "medium",
+"co2": "helps",
+"growth": "fast",
+"place": "middle",
+"diff": "easy",
+"feed": "water",
+"temp": [
+68,
+82
+],
+"note": "Tiny bright leaves on bushy stems; trims into hedges. Often sold under older names.",
+"warn": "",
+"origin": "Southeastern United States and the Caribbean.",
+"about": "Tiny, bright green leaves on dense, bushy stems.",
+"care": "Fast; trim often into hedges or let it creep. Sold under several names, including Hemianthus micranthemoides.",
+"prop": "Stem cuttings."
+},
+{
+"id": "rotala-wallichii",
+"name": "Rotala wallichii",
+"sci": "Rotala wallichii",
+"type": "stem",
+"light": "high",
+"co2": "needed",
+"growth": "fast",
+"place": "back",
+"diff": "advanced",
+"feed": "water",
+"temp": [
+72,
+82
+],
+"note": "Needle-fine leaves with pink-red tips; a showpiece for high-tech tanks.",
+"warn": "",
+"origin": "Southeast Asia.",
+"about": "Needle-fine whorled leaves with pink to red tips.",
+"care": "Needs strong light, CO2 and nutrients; melts in low-tech tanks.",
+"prop": "Stem cuttings."
+},
+{
+"id": "ammannia",
+"name": "Ammannia gracilis",
+"sci": "Ammannia gracilis",
+"type": "stem",
+"light": "high",
+"co2": "needed",
+"growth": "medium",
+"place": "back",
+"diff": "advanced",
+"feed": "both",
+"temp": [
+72,
+82
+],
+"note": "Long orange-red leaves; needs strong light, CO2 and iron.",
+"warn": "",
+"origin": "West Africa.",
+"about": "Long, narrow orange to red leaves.",
+"care": "Strong light, CO2 and iron for full color.",
+"prop": "Stem cuttings."
+},
+{
+"id": "onion-plant",
+"name": "Onion plant",
+"sci": "Crinum calamistratum",
+"type": "bulb",
+"light": "medium",
+"co2": "none",
+"growth": "slow",
+"place": "back",
+"diff": "medium",
+"feed": "roots",
+"temp": [
+72,
+82
+],
+"note": "Very long, crinkled ribbon leaves from a bulb; tough leaves even plant-eaters leave alone.",
+"warn": "",
+"origin": "Coastal West Africa (it tolerates slightly brackish water).",
+"about": "Very long, tough, crinkled ribbon leaves from an onion-like bulb.",
+"care": "Plant the bulb with roots buried and the top exposed. Leaves are too tough for most plant-eating fish.",
+"prop": "Offshoots from the bulb."
+},
+{
+"id": "aponogeton-ulvaceus",
+"name": "Aponogeton ulvaceus",
+"sci": "Aponogeton ulvaceus",
+"type": "bulb",
+"light": "medium",
+"co2": "none",
+"growth": "fast",
+"place": "back",
+"diff": "easy",
+"feed": "roots",
+"temp": [
+72,
+82
+],
+"note": "Broad, wavy, translucent green leaves from a bulb; a quick centerpiece.",
+"warn": "",
+"origin": "Madagascar.",
+"about": "Broad, wavy, translucent leaves.",
+"care": "Rest the bulb on the substrate; may rest for a few months.",
+"prop": "Seeds occasionally."
+},
+{
+"id": "pennywort",
+"name": "Brazilian pennywort",
+"sci": "Hydrocotyle leucocephala",
+"type": "stem",
+"light": "low",
+"co2": "none",
+"growth": "fast",
+"place": "back",
+"diff": "easy",
+"feed": "water",
+"temp": [
+68,
+82
+],
+"note": "Round leaves on trailing stems; plant it or let it float across the surface.",
+"warn": "",
+"origin": "South and Central America.",
+"about": "Round, scalloped leaves along trailing stems.",
+"care": "Very easy; plant it or let it trail and float.",
+"prop": "Stem cuttings."
+},
+{
+"id": "guppy-grass",
+"name": "Guppy grass",
+"sci": "Najas guadalupensis",
+"type": "stem",
+"light": "low",
+"co2": "none",
+"growth": "fast",
+"place": "back",
+"diff": "easy",
+"feed": "water",
+"temp": [
+64,
+82
+],
+"note": "Fine, fast, tangled stems; a superb nutrient sponge and fry hideout.",
+"warn": "",
+"origin": "Native to North and South America, including much of the United States.",
+"about": "Fine, branching, bright green stems that tangle.",
+"care": "Float or plant; grows fast and soaks up nutrients; thin often.",
+"prop": "Any piece grows."
+},
+{
+"id": "mosaic-plant",
+"name": "Mosaic plant",
+"sci": "Ludwigia sedioides",
+"type": "floating",
+"light": "high",
+"co2": "none",
+"growth": "medium",
+"place": "float",
+"diff": "medium",
+"feed": "roots",
+"temp": [
+72,
+86
+],
+"note": "Rooted plant with floating diamond-patterned rosettes; needs an open top and strong light.",
+"warn": "",
+"origin": "Central and South America.",
+"about": "Rooted stems carrying floating rosettes of red and green diamond-shaped leaves.",
+"care": "Needs an open-top tank, strong light and still water.",
+"prop": "Rosettes on runners."
+},
+{
+"id": "jungle-val",
+"name": "Jungle vallisneria",
+"sci": "Vallisneria americana var. gigantea",
+"type": "rosette",
+"light": "low",
+"co2": "none",
+"growth": "fast",
+"place": "back",
+"diff": "easy",
+"feed": "roots",
+"temp": [
+64,
+82
+],
+"note": "Very long, wide ribbons that can reach several feet; trails across the surface of tall tanks.",
+"warn": "",
+"origin": "North America (the giant form of American eelgrass).",
+"about": "Very long, wide, ribbon leaves.",
+"care": "Best in tall tanks; root tabs; avoid liquid carbon.",
 "prop": "Runners."
 }
 ],
@@ -5035,11 +6865,560 @@ var FH = {
 ],
 "why": "The share rises fast with pH and temperature; the test strip helper works it out for you.",
 "link": "#/tools/strip"
+},
+{
+"level": 2,
+"q": "Which of these starter tanks needs no heater?",
+"a": "A fancy goldfish tank",
+"w": [
+"A betta tank",
+"A neon tetra tank",
+"A discus tank"
+],
+"why": "Goldfish are coldwater fish that like 64 to 72°F. Bettas, neons and discus all need heat.",
+"link": "#/tools/setups"
+},
+{
+"level": 3,
+"q": "Lake Malawi cichlids like yellow labs need water that is…",
+"a": "Hard and alkaline",
+"w": [
+"Soft and acidic",
+"Salty like the ocean",
+"Close to freezing"
+],
+"why": "Crushed coral or aragonite helps keep their water hard and alkaline.",
+"link": "#/fish/db/yellow-lab"
+},
+{
+"level": 3,
+"q": "Crystal red shrimp need water that is…",
+"a": "Soft and acidic",
+"w": [
+"Hard and alkaline",
+"Brackish",
+"Unfiltered"
+],
+"why": "They are usually kept on aquasoil with remineralized RO water; cherry shrimp are far more forgiving.",
+"link": "#/fish/db/crystal-red"
+},
+{
+"level": 5,
+"q": "What temperature do discus need?",
+"a": "Very warm: about 82 to 88°F",
+"w": [
+"Cool: about 64 to 70°F",
+"Room temperature with no heater",
+"Exactly 72°F"
+],
+"why": "Few community fish share that heat; cardinals and sterbai corys are among those that do.",
+"link": "#/fish/db/discus"
+},
+{
+"level": 5,
+"q": "Which fish is known for eating black beard algae?",
+"a": "Siamese algae eater",
+"w": [
+"Neon tetra",
+"Betta",
+"Fancy goldfish"
+],
+"why": "It is often confused with the Chinese algae eater and flying fox, which do not do the job as well.",
+"link": "#/fish/db/sae"
+},
+{
+"level": 5,
+"q": "Why should you buy captive-bred zebra plecos?",
+"a": "They are endangered in the wild and protected from export",
+"w": [
+"Wild ones are poisonous",
+"Wild ones are too small",
+"Captive-bred ones never need food"
+],
+"why": "Zebra plecos come from the Rio Xingu in Brazil.",
+"link": "#/fish/db/zebra-pleco"
+},
+{
+"level": 5,
+"q": "How does a bamboo shrimp feed?",
+"a": "It catches fine particles from the current with fan-like hands",
+"w": [
+"It hunts small fish",
+"It eats only plants",
+"It does not need to eat"
+],
+"why": "Give it flow and a mature tank; picking at the bottom can mean it is hungry.",
+"link": "#/fish/db/bamboo-shrimp"
+},
+{
+"level": 6,
+"q": "Why should copper medicines never go in a tank with shrimp or snails?",
+"a": "Most invertebrates will not survive copper",
+"w": [
+"Copper turns the water green",
+"Copper only works in salt water",
+"Copper feeds algae"
+],
+"why": "Copper also binds to substrate and decor and can be released later.",
+"link": "#/meds/table"
+},
+{
+"level": 6,
+"q": "Fenbendazole is used against hydra and planaria. What does it also kill?",
+"a": "Most snails",
+"w": [
+"Plants",
+"Filter bacteria only",
+"Nothing else at all"
+],
+"why": "Remove nerites, mystery snails and others before treating.",
+"link": "#/meds/pests"
+},
+{
+"level": 6,
+"q": "Why use methylene blue only in a bare hospital tank or as a dip?",
+"a": "It harms the filter bacteria and stains silicone, decor and plants",
+"w": [
+"It only works in the dark",
+"It is too weak in big tanks",
+"It makes fish grow"
+],
+"why": "In a display tank it can crash the biological filter.",
+"link": "#/meds/table"
+},
+{
+"level": 6,
+"q": "The AlgaeFix label warns against using it with…",
+"a": "Shrimp, crabs and crayfish",
+"w": [
+"Plants",
+"Goldfish",
+"Gravel"
+],
+"why": "It is an algaecide; fixing the light and nutrient balance is the lasting cure.",
+"link": "#/meds/table"
+},
+{
+"level": 6,
+"q": "When fish need medicine in a tank full of shrimp and plants, what does Seachem suggest?",
+"a": "A medicated food mix instead of dosing the water",
+"w": [
+"Doubling the dose",
+"Removing the filter for a week",
+"Adding salt with the medicine"
+],
+"why": "Only the fish eat it, so the shrimp and plants stay out of harm’s way.",
+"link": "#/meds/where"
+},
+{
+"level": 6,
+"q": "Which treatment is widely regarded as gentle on shrimp, snails, plants and the filter?",
+"a": "Praziquantel",
+"w": [
+"Copper",
+"Methylene blue",
+"Erythromycin"
+],
+"why": "Hikari reports PraziPro nontoxic to plants with no known harm to established filtration.",
+"link": "#/meds/table"
 }
 ],
 "per": 10,
 "pass_": 8
 },
+"setups": [
+{
+"id": "betta-5",
+"name": "5 gallon betta tank",
+"level": "Beginner",
+"gal": 5,
+"kind": "tropical",
+"filter": "sponge",
+"plants": "heavy",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "A heated, planted home for one betta, with a pair of ramshorn snails to tidy up.",
+"items": [
+[
+"betta",
+1
+],
+[
+"ramshorn",
+2
+]
+],
+"plantsList": [
+"anubias",
+"java-fern",
+"frogbit",
+"java-moss"
+],
+"why": [
+"A sponge filter keeps flow gentle for long fins.",
+"Floating frogbit gives the betta shade and a place to build a bubble nest.",
+"Anubias and Java fern grow in low light and need no CO2.",
+"Ramshorn snails eat leftovers; their numbers follow the food supply, so feed lightly.",
+"Bettas live alone: add no other fish."
+]
+},
+{
+"id": "shrimp-10",
+"name": "10 gallon shrimp nano",
+"level": "Beginner",
+"gal": 10,
+"kind": "shrimp",
+"filter": "sponge",
+"plants": "heavy",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "A colony of cherry shrimp in a moss-and-floater jungle.",
+"items": [
+[
+"cherry-shrimp",
+10
+],
+[
+"nerite",
+1
+]
+],
+"plantsList": [
+"java-moss",
+"anubias",
+"crypt-wendtii",
+"hornwort",
+"frogbit"
+],
+"why": [
+"A sponge filter is shrimp-safe and full of biofilm to graze.",
+"Moss and frogbit roots hide baby shrimp.",
+"Start with ten shrimp; a mature tank fills itself.",
+"For everything shrimp, see The Shrimp Shelf."
+]
+},
+{
+"id": "nano-10",
+"name": "10 gallon nano community",
+"level": "Beginner",
+"gal": 10,
+"kind": "planted",
+"filter": "sponge",
+"plants": "heavy",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "A glowing school of ember tetras over a shrimp colony.",
+"items": [
+[
+"ember-tetra",
+8
+],
+[
+"cherry-shrimp",
+10
+]
+],
+"plantsList": [
+"java-fern",
+"crypt-wendtii",
+"dwarf-sag",
+"java-moss",
+"frogbit"
+],
+"why": [
+"Ember tetras are small enough to leave adult shrimp alone.",
+"Dense plants and moss let some baby shrimp survive.",
+"Low light and easy plants keep it simple."
+]
+},
+{
+"id": "community-20",
+"name": "20 gallon long community",
+"level": "Beginner",
+"gal": 20,
+"kind": "planted",
+"filter": "hob",
+"plants": "heavy",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "Embers in midwater, pygmy corydoras below, and a honey gourami near the top.",
+"items": [
+[
+"ember-tetra",
+10
+],
+[
+"pygmy-cory",
+8
+],
+[
+"honey-gourami",
+1
+],
+[
+"nerite",
+2
+]
+],
+"plantsList": [
+"crypt-wendtii",
+"java-fern",
+"vallisneria",
+"anubias",
+"frogbit"
+],
+"why": [
+"Every level of the tank is used: top, middle and bottom.",
+"All three fish are small and peaceful and share 73 to 78°F.",
+"Sand or smooth gravel protects the corydoras’ barbels."
+]
+},
+{
+"id": "planted-29",
+"name": "29 gallon planted community",
+"level": "Beginner",
+"gal": 29,
+"kind": "planted",
+"filter": "hob",
+"plants": "heavy",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "A classic: a school of neons over panda corydoras, in an easy low-tech planted tank.",
+"items": [
+[
+"neon-tetra",
+10
+],
+[
+"panda-cory",
+6
+],
+[
+"nerite",
+2
+]
+],
+"plantsList": [
+"amazon-sword",
+"crypt-wendtii",
+"vallisneria",
+"java-fern",
+"wisteria",
+"frogbit"
+],
+"why": [
+"Add neons only once the tank has run for a few months.",
+"Root tabs feed the sword, crypts and Vallisneria in gravel.",
+"Room to add a honey gourami later; the stocking checker shows how full it is."
+]
+},
+{
+"id": "livebearer-29",
+"name": "29 gallon livebearer tank",
+"level": "Beginner",
+"gal": 29,
+"kind": "livebearer",
+"filter": "hob",
+"plants": "some",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "Colorful platies in hard water, with plenty of cover for the babies they will have.",
+"items": [
+[
+"platy",
+6
+],
+[
+"nerite",
+2
+]
+],
+"plantsList": [
+"vallisneria",
+"anubias",
+"hornwort",
+"java-fern",
+"frogbit"
+],
+"why": [
+"Platies like the harder, alkaline water many taps provide.",
+"Hornwort and frogbit hide fry from the adults.",
+"Keep more females than males, and plan for the babies."
+]
+},
+{
+"id": "goldfish-40",
+"name": "40 gallon fancy goldfish tank",
+"level": "Beginner",
+"gal": 40,
+"kind": "cold",
+"filter": "canister",
+"plants": "some",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "Two fancy goldfish with the space and filtration they really need.",
+"items": [
+[
+"fancy-goldfish",
+2
+]
+],
+"plantsList": [
+"anubias",
+"java-fern",
+"marimo"
+],
+"why": [
+"No heater: goldfish like it cool, 64 to 72°F.",
+"Goldfish uproot and eat most plants; Anubias and Java fern attached to wood survive them.",
+"Strong filtration and weekly water changes handle their heavy waste."
+]
+},
+{
+"id": "mbuna-55",
+"name": "55 gallon Lake Malawi tank",
+"level": "Next step",
+"gal": 55,
+"kind": "livebearer",
+"filter": "canister",
+"plants": "none",
+"light": "low",
+"co2": "none",
+"sub": "inert",
+"blurb": "A species group of yellow labs among piles of rock: bright color in hard, alkaline water.",
+"items": [
+[
+"yellow-lab",
+6
+]
+],
+"plantsList": [],
+"why": [
+"Lake Malawi cichlids need hard, alkaline water; crushed coral or aragonite sand helps.",
+"Stack plenty of rock with caves so every fish can claim a spot.",
+"Yellow labs are among the calmest mbuna; still, keep them in their own tank, away from community fish."
+]
+}
+],
+"medtable": [
+[
+"Copper",
+"Seachem Cupramine; many ich and parasite remedies; some snail killers",
+"Ich, velvet and other external parasites",
+"x",
+"x",
+"c",
+"c",
+"c",
+"Most invertebrates will not survive a copper treatment. It binds to substrate and decor and can be released later. Hospital tank only if you keep invertebrates."
+],
+[
+"Formalin and malachite green",
+"Hikari Ich-X, Kordon Rid-Ich+, Seachem ParaGuard",
+"Ich, velvet, fungus, external parasites",
+"c",
+"c",
+"c",
+"o",
+"c",
+"Hikari says Ich-X is safe for scaleless fish; Seachem advises against ParaGuard in tanks with plants or invertebrates. Stains silicone and decor blue-green. Extra aeration helps."
+],
+[
+"Aquarium salt (sodium chloride)",
+"API Aquarium Salt and others",
+"Some parasites, nitrite protection, stress",
+"c",
+"x",
+"x",
+"c",
+"-",
+"Most live plants and snails do not tolerate treatment levels. Many keepers avoid salt with scaleless fish such as corydoras and loaches, though a study found bronze corydoras tolerated low levels. Never use table salt with additives."
+],
+[
+"Praziquantel",
+"Hikari PraziPro, fluke and tapeworm treatments",
+"Flukes, tapeworms, some flatworms",
+"o",
+"o",
+"o",
+"o",
+"o",
+"Hikari reports it nontoxic to plants with no known harm to established filtration, and safe for scaleless fish. Widely used with shrimp and snails."
+],
+[
+"Fenbendazole",
+"Safe-Guard and Panacur dewormers; shrimp-shop \"bendazole\" products",
+"Hydra, planaria, some internal worms",
+"c",
+"x",
+"o",
+"-",
+"-",
+"Kills most snails, including nerites and mystery snails. Generally tolerated by cherry shrimp, but some sensitive shrimp species are lost."
+],
+[
+"Metronidazole",
+"Seachem MetroPlex, API General Cure (with praziquantel)",
+"Internal protozoa (Hexamita), hole in the head, some bacteria",
+"c",
+"c",
+"-",
+"o",
+"o",
+"Seachem: remove all invertebrates when dosing it in water, or feed it in food instead. Seachem says it does not adversely affect the filter bed."
+],
+[
+"Antibiotics (erythromycin and others)",
+"API E.M. Erythromycin, Maracyn and others",
+"Bacterial infections",
+"c",
+"c",
+"c",
+"c",
+"x",
+"Can kill the nitrifying bacteria and cause an ammonia spike. Use a hospital tank, and only for a confirmed bacterial infection."
+],
+[
+"Methylene blue",
+"Kordon Methylene Blue and others",
+"Baths and dips, fungus on eggs, nitrite poisoning support",
+"c",
+"c",
+"x",
+"c",
+"x",
+"Harms the biological filter and stains silicone, decor and plants. Use as a short bath or in a bare hospital tank, never in the display."
+],
+[
+"Polyquaternium algaecide",
+"API AlgaeFix (freshwater)",
+"Algae",
+"x",
+"c",
+"o",
+"-",
+"-",
+"The label says not to use it with crustaceans: shrimp, crabs and crayfish. Fixing the light and nutrient balance is the lasting cure for algae."
+],
+[
+"Liquid carbon (glutaraldehyde)",
+"Seachem Excel and similar",
+"Plant carbon; spot-treating black beard algae",
+"c",
+"o",
+"c",
+"-",
+"-",
+"Can melt Vallisneria and some mosses. Large spot doses can harm shrimp. See Plants: CO2."
+]
+],
 "gear": [
 {
 "cat": "Water testing",
@@ -5534,6 +7913,69 @@ var FH = {
 "publisher": "beneathtrees.org",
 "url": "https://beneathtrees.org/The_Shrimp_Shelf/",
 "note": "Sister guide for keeping and breeding freshwater shrimp."
+},
+{
+"id": "ifas-copper",
+"title": "Use of Copper in Marine Aquaculture and Aquarium Systems (FA165)",
+"publisher": "UF/IFAS Extension, University of Florida (Yanong, revised 2024)",
+"url": "https://ask.ifas.ufl.edu/publication/FA165",
+"note": "Most invertebrates will not survive a copper treatment; copper binds to substrate and can be released later."
+},
+{
+"id": "seachem-inverts",
+"title": "Are there any Seachem medications I can use on my shrimp, snails, plants or corals?",
+"publisher": "Seachem Laboratories support",
+"url": "https://seachem.zendesk.com/hc/en-us/articles/360044104214-FAQ-Are-there-any-Seachem-medications-that-I-can-use-on-my-shrimp-snails-plants-or-corals",
+"note": "None are recommended for plants or invertebrates; medicated food is suggested instead."
+},
+{
+"id": "seachem-metroplex",
+"title": "MetroPlex",
+"publisher": "Seachem Laboratories",
+"url": "https://seachem.com/metroplex.php",
+"note": "Remove invertebrates when dosing in water; medicated food suits tanks with invertebrates."
+},
+{
+"id": "hikari-prazipro",
+"title": "Aquarium Solutions Liquid PraziPro product data sheet",
+"publisher": "Hikari Sales USA",
+"url": "https://www.hikariusa.com/img/pds/PDS_PraziPro.pdf",
+"note": "Nontoxic to aquatic plants; no known detrimental effects on established biological filtration."
+},
+{
+"id": "hikari-ichx",
+"title": "Ich-X product information",
+"publisher": "Hikari Sales USA",
+"url": "https://hikariusa.com/water_quality_folder/ich_x.html",
+"note": "Formalin and malachite green; stated safe for scaleless fish."
+},
+{
+"id": "api-algaefix",
+"title": "AlgaeFix label (EPA registration correspondence)",
+"publisher": "US Environmental Protection Agency",
+"url": "https://www3.epa.gov/pesticides/chem_search/ppls/008709-00008-20020827.pdf",
+"note": "Caution: do not use AlgaeFix with crustaceans, including crabs, shrimp and freshwater lobsters."
+},
+{
+"id": "ncsu-salt",
+"title": "Salt Tolerance in the Callichthyid Catfish (Corydoras aeneus)",
+"publisher": "Murphy and Lewbart, NC State College of Veterinary Medicine (IAAAM 1995)",
+"url": "https://www.vin.com/apputil/content/defaultadv1.aspx?id=3981357&pid=11114",
+"note": "A study questioning the belief that corydoras cannot tolerate low salt levels."
+},
+{
+"id": "coop-salt",
+"title": "Aquarium Salt: When and How to Use It Properly",
+"publisher": "Aquarium Co-Op",
+"url": "https://aquariumcoop.com/pages/how-to-quarantine-fish",
+"note": "Salt cannot be used with most live plants and snails; overdosing is easy."
+},
+{
+"id": "aquariumscience-planaria",
+"title": "Planaria",
+"publisher": "AquariumScience.org",
+"url": "https://aquariumscience.org/index.php/10-13-3-planaria",
+"note": "Praziquantel preferred in shrimp tanks; fenbendazole kills planaria but is deadly to some snails and sensitive shrimp."
 }
 ],
 "family": [
@@ -5575,7 +8017,7 @@ var FH = {
 ]
 ]
 };
-FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v2', gallery: 'fh.gallery.v1', picks: 'fh.photopicks.v1', tanks: 'fh.tanks.v1', compare: 'fh.compare.v1', quiz: 'fh.quiz.v1' };
+FH.store = { theme: 'fh.theme.v1', cycle: 'fh.cycle.v1', stock: 'fh.stock.v1', log: 'fh.log.v1', tools: 'fh.tools.v1', photos: 'fh.photos.v2', gallery: 'fh.gallery.v1', picks: 'fh.photopicks.v1', tanks: 'fh.tanks.v1', compare: 'fh.compare.v1', quiz: 'fh.quiz.v1', care: 'fh.care.v1' };
 // To earn Amazon Associates commission on Gear links, set your tracking ID here (for example 'yourtag-20'). Leave blank for plain links.
 var AMAZON_TAG = '';
 </script>
@@ -5960,6 +8402,7 @@ function route() {
     if (v === 'home') viewHome();
     else if (v === 'learn') viewLearn();
     else if ((v === 'plants' || v === 'fish') && parts[1] === 'db') { if (parts[2]) (v === 'plants' ? viewPlant(parts[2]) : viewAnimal(parts[2])); else (v === 'plants' ? viewPlantDB() : viewFishDB()); }
+    else if (v === 'care') viewCare(parts[1]);
     else if (v === 'quiz') { if (parts[1] === 'certificate') viewCertificate(); else if (parts[1]) viewQuizLevel(+parts[1]); else viewQuiz(); }
     else if (v === 'tanks') { if (parts[1]) viewTank(parts[1], parts[2]); else viewTanks(); }
     else if (v === 'critters') { if (parts[1]) viewCritter(parts[1]); else viewCritters(); }
@@ -6006,7 +8449,7 @@ function viewHome() {
 }
 function homeTank() {
   var t = T(), used = t.items.length || t.plantsList.length || t.tests.length || t.cycle.entries.length || t.log.hist.length || TANKS.list.length > 1;
-  if (!used) return '<section class="fh-sec fh-hometank"><h2>🐠 My tanks</h2><p>Save your tank once: its fish, plants, water tests and maintenance stay together, and every tool fills itself in. Nothing leaves this device.</p><div class="fh-row"><a class="btn btn-pri" href="#/tanks/' + t.id + '/edit">Set up my tank</a><a class="btn" href="#/tanks">What is this?</a></div></section>';
+  if (!used) return '<section class="fh-sec fh-hometank"><h2>🐠 My tanks</h2><p>Save your tank once: its fish, plants, water tests and maintenance stay together, and every tool fills itself in. Nothing leaves this device.</p><div class="fh-row"><a class="btn btn-pri" href="#/tanks/' + t.id + '/edit">Set up my tank</a><a class="btn" href="#/tools/setups">🧩 Start from a ready-made setup</a><a class="btn" href="#/tanks">What is this?</a></div></section>';
   var f = analyzeTests(t), due = t.log.tasks.filter(function (x) { return x.last && logDue(x).d <= 0; }).length;
   return '<section class="fh-sec fh-hometank"><h2>🐠 ' + esc(t.name) + '</h2>' + latestGrid(t) + (f.length ? adviceList(f.slice(0, 2)) : '') + '<div class="fh-row"><a class="btn btn-pri" href="#/tanks/' + t.id + '">Open tank page</a><a class="btn" href="#/tools/tests">🧪 Add a test</a>' + (due ? '<a class="btn" href="#/tools/log">' + due + ' task' + (due > 1 ? 's' : '') + ' due</a>' : '') + (TANKS.list.length > 1 ? '<a class="btn" href="#/tanks">All ' + TANKS.list.length + ' tanks</a>' : '') + '</div></section>';
 }
@@ -6059,7 +8502,7 @@ function viewPage(k) {
   if (k === 'water') extra = '<h2 id="s-params" style="margin-top:8px">Each reading explained</h2><div class="fh-params">' + FH.params.map(paramCard).join('') + '</div>';
   if (k === 'plants') extra = dbButtons(null, ['plants']) + '<p class="fh-row fh-noprint"><a class="btn btn-s" href="#/tools/plants">💡 Plan light and fertilizer</a><a class="btn btn-s" href="#/fish/db">🐟 Species database</a></p>';
   if (k === 'fish') extra = dbButtons(null, ['fish', 'critters']) + '<p class="fh-row fh-noprint"><a class="btn btn-s" href="#/tools/stocking">🐠 Check a stocking plan</a></p>';
-  if (k === 'trouble') extra = '<p class="fh-note">Something tiny moving on the glass, or a new kind of algae? Each has a photo card:</p>' + dbButtons(null, ['critters']);
+  if (k === 'trouble') extra = '<div class="fh-callout warn"><b>Thinking of medicating?</b>Check which treatments are safe with your shrimp, snails and plants first: <a href="#/meds">Medication safety</a>.</div><p class="fh-note">Something tiny moving on the glass, or a new kind of algae? Each has a photo card:</p>' + dbButtons(null, ['critters']);
   var top = (k === 'plants' || k === 'fish' || k === 'trouble') ? extra : '';
   var html = crumb([['Learn', '#/learn'], [p.title, '']]) + '<h1>' + p.icon + ' ' + esc(p.title) + '</h1><p class="fh-lead">' + esc(p.lead) + '</p>' + top +
     '<div class="fh-jump" aria-label="On this page">' + p.sections.map(function (s) { return '<a class="fh-chip" href="#/' + k + '/' + s.id + '">' + esc(s.h) + '</a>'; }).join('') + (k === 'water' ? '<a class="fh-chip" href="#/water/params">Each reading</a>' : '') + '</div>' +
@@ -6166,7 +8609,7 @@ function viewAnimal(id) {
     (!f.beginner ? '<div class="fh-callout warn"><b>Not a first fish</b>Better once you have kept a tank for a while, because of its size, sensitivity or temperament.</div>' : '') +
     '<div class="fh-grid2"><section class="fh-sec"><h2>About</h2>' + para(f.about) + para(f.note) + '</section><section class="fh-sec"><h2>In the wild</h2>' + para(f.origin) + '</section></div>' +
     '<section class="fh-sec"><h2>Care</h2>' + para(f.care) + '<p><b>Diet:</b> ' + esc(f.diet) + '</p>' + (f.flags.length ? '<ul>' + f.flags.map(function (x) { return flags[x] ? '<li>' + flags[x] + '</li>' : ''; }).join('') + '</ul>' : '') +
-    '<div class="fh-row fh-noprint"><button type="button" class="btn btn-pri" onclick="tankAddFish(\'' + f.id + '\')">➕ Add to ' + esc(T().name) + '</button>' + cmpButton(f.id) + '<a class="btn" href="#/tools/stocking">🐠 Stocking checker</a>' + (isShrimp(f) ? '<a class="btn" href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a>' : '') + '</div></section>' +
+    '<div class="fh-row fh-noprint"><button type="button" class="btn btn-pri" onclick="tankAddFish(\'' + f.id + '\')">➕ Add to ' + esc(T().name) + '</button>' + cmpButton(f.id) + '<a class="btn" href="#/care/' + f.id + '">📄 Care sheet</a><a class="btn" href="#/tools/stocking">🐠 Stocking checker</a>' + (isShrimp(f) ? '<a class="btn" href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener">The Shrimp Shelf ↗</a>' : '') + '</div></section>' +
     '<section class="fh-sec"><h2>Breeding</h2>' + para(f.breed) + '</section>' +
     '<section class="fh-sec"><h2>Tankmates</h2><p class="fh-note">Worked out from the same rules as the <a href="#/tools/stocking">stocking checker</a>: shared temperature and pH, size, temperament, fins, and shrimp and snail safety. Always watch new additions.</p>' +
       (tm.good.length ? '<h3>Usually good with</h3><div class="fh-jump">' + tm.good.map(function (o) { return '<a class="fh-chip" href="#/fish/db/' + o.id + '">' + esc(o.name) + '</a>'; }).join('') + '</div>' : '<p>Best kept on its own or in a species tank.</p>') +
@@ -6209,7 +8652,7 @@ function viewPlant(id) {
       fact('Light', PLIGHT[p.light]) + fact('CO2', PCO2[p.co2]) + fact('Growth', p.growth.charAt(0).toUpperCase() + p.growth.slice(1)) + fact('Placement', PPLACE[p.place]) + fact('Difficulty', PDIFF[p.diff]) + fact('Feeds', PFEED[p.feed]) + fact('Temperature', p.temp[0] + ' to ' + p.temp[1] + '°F (' + fToC(p.temp[0]) + ' to ' + fToC(p.temp[1]) + '°C)')) +
     (p.warn ? '<div class="fh-callout warn"><b>Check the rules</b>' + esc(p.warn) + '</div>' : '') +
     '<div class="fh-grid2"><section class="fh-sec"><h2>About</h2>' + para(p.about) + para(p.note) + '</section><section class="fh-sec"><h2>In the wild</h2>' + para(p.origin) + '</section></div>' +
-    '<section class="fh-sec"><h2>Care</h2>' + para(p.care) + '<div class="fh-row fh-noprint">' + (p.warn && /Noxious/.test(p.warn) ? '' : '<button type="button" class="btn btn-pri" onclick="tankAddPlant(\'' + p.id + '\')">➕ Add to ' + esc(T().name) + '</button>') + cmpButton(p.id) + '</div><p class="fh-noprint"><a href="#/plants/planting">How to plant each type</a> · <a href="#/plants/fert">Fertilizer</a> · <a href="#/tools/plants">Plant planner</a></p></section>' +
+    '<section class="fh-sec"><h2>Care</h2>' + para(p.care) + '<div class="fh-row fh-noprint">' + (p.warn && /Noxious/.test(p.warn) ? '' : '<button type="button" class="btn btn-pri" onclick="tankAddPlant(\'' + p.id + '\')">➕ Add to ' + esc(T().name) + '</button>') + cmpButton(p.id) + '<a class="btn" href="#/care/' + p.id + '">📄 Care sheet</a></div><p class="fh-noprint"><a href="#/plants/planting">How to plant each type</a> · <a href="#/plants/fert">Fertilizer</a> · <a href="#/tools/plants">Plant planner</a></p></section>' +
     '<section class="fh-sec"><h2>Propagation</h2>' + para(p.prop) + '</section>' +
     (similar.length ? '<section class="fh-sec"><h2>Similar plants</h2><div class="fh-jump">' + similar.map(function (o) { return '<a class="fh-chip" href="#/plants/db/' + o.id + '">' + esc(o.name) + '</a>'; }).join('') + '</div></section>' : '') +
     galSection(p);
@@ -6918,7 +9361,7 @@ TOOL_VIEWS.tests = viewTests; TOOL_VIEWS.dose = viewDose; TOOL_VIEWS.compare = v
 NAVMAP.tanks = 'tanks';
 </script>
 <script data-file="js/quiz.js">
-// ═══ Aquarium Quiz (v1.3.0): six levels, unlocked in order. 10 questions a round drawn from 15; 8 correct passes.
+// ═══ Aquarium Quiz (v1.3.0): six levels, unlocked in order. 10 questions a round drawn from the level (15 to 21 each); 8 correct passes.
 // Medals: 8 bronze, 9 silver, 10 gold. Each passed level earns a title and a badge; all six earn the certificate; all gold earns a bonus title.
 // Progress (best scores, medals, chosen title, certificate name and any round in progress) lives in fh.quiz.v1.
 var QZ = sget(FH.store.quiz, null) || { levels: {}, run: null, title: '', name: '' };
@@ -7038,6 +9481,126 @@ function viewCertificate() {
 // ── wire into the app ──
 NAVMAP.quiz = 'learn';
 var ICON_SVG = (document.querySelector('.fh-brand svg') || { outerHTML: '' }).outerHTML.replace('<svg', '<svg class="qz-cert-logo"');
+</script>
+<script data-file="js/v14.js">
+// ═══ v1.4: medication safety table, starter setups, printable care sheets ═══
+
+// ── Medication safety page: the table is drawn from FH.medtable ──
+PAGE_ORDER.push('meds');
+NAVMAP.meds = 'learn';
+var MED_MARK = { x: ['✗', 'Avoid', 'bad'], c: ['⚠', 'Caution', 'warn'], o: ['✓', 'Usually OK', 'ok'], '-': ['–', 'Unknown or varies', 'na'] };
+DIAG.medtable = function () {
+  var cols = ['Shrimp and crayfish', 'Snails', 'Plants', 'Scaleless fish', 'Filter bacteria'];
+  return '<div class="fh-tw"><table class="fh-t fh-stack md-t"><thead><tr><th>Treatment</th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '<th>Notes</th></tr></thead><tbody>' +
+    FH.medtable.map(function (r) { return '<tr><td data-label="Treatment"><b>' + esc(r[0]) + '</b><br><small>' + esc(r[1]) + '</small><br><small><i>Used for: ' + esc(r[2]) + '</i></small></td>' +
+      [3, 4, 5, 6, 7].map(function (k, i) { var m = MED_MARK[r[k]]; return '<td data-label="' + cols[i] + '" class="md-c md-' + m[2] + '"><span aria-hidden="true">' + m[0] + '</span> ' + m[1] + '</td>'; }).join('') +
+      '<td data-label="Notes">' + esc(r[8]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+};
+
+// ── Starter setups ──
+function setupCheck(s) {
+  var items = s.items.map(function (x) { return { f: byId(FH.fish, x[0]), n: x[1] }; }), issues = [];
+  var t = { gal: s.gal, filter: s.filter, plants: s.plants, items: s.items.map(function (x) { return { id: x[0], n: x[1] }; }) };
+  var tlo = Math.max.apply(null, items.map(function (x) { return x.f.temp[0]; })), thi = Math.min.apply(null, items.map(function (x) { return x.f.temp[1]; }));
+  items.forEach(function (a, i) {
+    if (a.f.tank > s.gal) issues.push(a.f.name + ' needs at least ' + a.f.tank + ' gallons');
+    if (a.f.school > 1 && a.n < a.f.school) issues.push('too few ' + a.f.name);
+    items.forEach(function (b, j) { if (j <= i) return; var w = pairProblem(a.f, b.f) || pairProblem(b.f, a.f); if (w) issues.push(a.f.name + ' and ' + b.f.name + ': ' + w); });
+  });
+  var pct = stockLoad(t); if (pct > 85) issues.push('stocking ' + pct + '%');
+  return { pct: pct, tlo: tlo, thi: thi, issues: issues };
+}
+function viewSetups() {
+  var html = toolHead('setups') + '<p class="fh-lead">Ready-made tanks that work: fish, invertebrates and plants that suit each other and the tank size. Tap “Start this tank” to create it in My tanks, with its shopping list ready.</p>' +
+    '<div class="su-grid">' + FH.setups.map(function (s) {
+      var c = setupCheck(s), pics = s.items.map(function (x) { return byId(FH.fish, x[0]); }).concat(s.plantsList.slice(0, 2).map(function (id) { return byId(FH.plants, id); })).slice(0, 3);
+      return '<article class="su-card" id="s-' + s.id + '"><div class="su-pics" aria-hidden="true">' + pics.map(function (p) { return photoBox(p, '', true); }).join('') + '</div><div class="su-bd"><small>' + esc(s.level) + ' · ' + s.gal + ' gallons (' + Math.round(s.gal * 3.785) + ' L)</small><h2>' + esc(s.name) + '</h2><p>' + esc(s.blurb) + '</p>' +
+        '<h3>Animals</h3><ul class="su-list">' + s.items.map(function (x) { var f = byId(FH.fish, x[0]); return '<li><a href="#/fish/db/' + f.id + '">' + esc(f.name) + '</a> × ' + x[1] + '</li>'; }).join('') + '</ul>' +
+        (s.plantsList.length ? '<h3>Plants</h3><div class="fh-jump">' + s.plantsList.map(function (id) { var p = byId(FH.plants, id); return '<a class="fh-chip" href="#/plants/db/' + id + '">' + esc(p.name) + '</a>'; }).join('') + '</div>' : '') +
+        '<h3>Why it works</h3><ul>' + s.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
+        '<p class="su-check ' + (c.issues.length ? 'warn' : 'ok') + '">' + (c.issues.length ? '⚠ ' + esc(c.issues.join('; ')) : '✓ Checked with the stocking rules: ' + c.pct + '% stocked · shared temperature ' + c.tlo + ' to ' + c.thi + '°F') + '</p>' +
+        '<p class="fh-note">' + KIND_NAME[s.kind] + ' · ' + FILTER_NAME[s.filter] + ' · ' + PLANTS_NAME[s.plants] + '</p>' +
+        '<button type="button" class="btn btn-pri" onclick="setupStart(\'' + s.id + '\')">➕ Start this tank</button></div></article>';
+    }).join('') + '</div>';
+  show(html, 'Starter setups');
+}
+function setupStart(id) {
+  var s = byId(FH.setups, id), t = newTank(s.name);
+  ['gal', 'kind', 'filter', 'plants', 'light', 'co2', 'sub'].forEach(function (k) { t[k] = s[k]; });
+  t.items = s.items.map(function (x) { return { id: x[0], n: x[1] }; });
+  t.plantsList = s.plantsList.map(function (p) { return { id: p, n: 1 }; });
+  t.shop.setup = true;
+  t.notes = 'Started from the "' + s.name + '" setup on ' + nice(today()) + '. Cycle the tank before adding the animals, and add them a few at a time.';
+  TANKS.list.push(t); TANKS.active = t.id; bindTank(); saveTanks();
+  toast('Created ' + s.name); nav('#/tanks/' + t.id);
+}
+TOOLS.splice(1, 0, { id: 'setups', icon: '🧩', name: 'Starter setups', blurb: 'Ready-made tanks that work, from a betta tank to a planted community.' });
+TOOL_VIEWS.setups = viewSetups;
+
+// ── Printable care sheets (like The Shrimp Shelf's buyer care sheet, built into the page) ──
+var CARE = sget(FH.store.care, {}) || {};
+var SITE_URL = 'https://beneathtrees.org/Freshwater_Handbook/';
+function careSave() { CARE = { seller: $('#cs-seller').value.trim(), contact: $('#cs-contact').value.trim(), note: $('#cs-note').value.trim() }; sset(FH.store.care, CARE); }
+var PLANT_STEPS = {
+  floating: ['Float it right side up in calm water; never bury it.', 'Keep the leaves dry on top: avoid strong splashing and leave a small air gap under the lid.', 'Give it light and a gentle surface; a ring of airline tubing keeps it out of the filter flow.', 'Thin it every week or two so plants below still get light.'],
+  epiphyte: ['Tie it with cotton thread or fix it with gel superglue to wood or rock.', 'Never bury the rhizome (the thick horizontal stem); it rots in the substrate.', 'Low light is fine; keep it out of strong direct light to avoid algae spots.'],
+  moss: ['Spread a thin layer over wood or rock and tie it on with thread, or use gel superglue.', 'Trim it to keep it neat; loose pieces start new patches.'],
+  rosette: ['Bury the roots but keep the crown (where leaves meet roots) just above the substrate.', 'In gravel or sand, push a root tab near the roots every 2 to 3 months.', 'Some leaves may melt after moving; leave the roots in place and new leaves follow.'],
+  stem: ['Strip the bottom inch of leaves and plant each stem separately, an inch or two apart.', 'Trim the tops when they grow tall and replant them to make it bushier.'],
+  carpet: ['Split it into tiny portions and plant each with tweezers in a soft, fine substrate.', 'Strong light and CO2 make it spread faster.'],
+  bulb: ['Rest the bulb on the substrate, half buried at most, growing tip up.', 'It may rest for a few months after a strong season; leave the bulb in place.']
+};
+function viewCare(id) {
+  var p = ITEM(id); if (!p || itemKind(p) === 'hitchhiker') { show('<h1>Care sheet</h1><p>Care sheets are available for every fish, invertebrate and plant. Open one from its page.</p><a class="btn" href="#/fish/db">Species database</a> <a class="btn" href="#/plants/db">Plant database</a>', 'Care sheet'); return; }
+  var kind = itemKind(p), back = itemHref(p);
+  var html = '<div class="fh-noprint">' + crumb([[kind === 'plant' ? 'Plant database' : 'Species database', kind === 'plant' ? '#/plants/db' : '#/fish/db'], [p.name, back], ['Care sheet', '']]) +
+    '<h1>📄 Care sheet: ' + esc(p.name) + '</h1><p class="fh-lead">A one-page handout to send home with ' + (kind === 'plant' ? 'plants' : 'animals') + ' you sell or give away. Everything comes from this guide, with a QR code back to the full page. Your details are remembered on this device.</p>' +
+    '<section class="fh-sec"><div class="fh-form"><label>Your name or shop<input id="cs-seller" maxlength="50" value="' + esc(CARE.seller || '') + '" oninput="careSave();careRender()"></label><label>Contact (optional)<input id="cs-contact" maxlength="60" value="' + esc(CARE.contact || '') + '" placeholder="email, phone or @handle" oninput="careSave();careRender()"></label>' +
+    '<label>How many (optional)<input id="cs-qty" inputmode="numeric" placeholder="' + (kind === 'plant' ? 'e.g. 6 plants' : 'e.g. 6') + '" oninput="careRender()"></label><label>Date<input id="cs-date" type="date" value="' + today() + '" oninput="careRender()"></label></div>' +
+    '<label class="cs-notelabel">A note for the buyer (optional)<textarea id="cs-note" rows="2" maxlength="300" placeholder="' + (kind === 'plant' ? 'e.g. Grown under LED in a tank with GH 8, pH 7.4' : 'e.g. Raised in GH 8, KH 3, pH 7.4 tap water') + '" oninput="careSave();careRender()">' + esc(CARE.note || '') + '</textarea></label>' +
+    '<div class="fh-row" style="margin-top:10px"><button type="button" class="btn btn-pri" onclick="window.print()">🖨️ Print or save as PDF</button><a class="btn" href="' + back + '">Back to ' + esc(p.name) + '</a></div></section></div>' +
+    '<div class="cs-sheet" id="cs-sheet" data-id="' + p.id + '"></div>';
+  show(html, p.name + ' care sheet', function () { document.body.classList.add('fh-care'); careRender(); });
+}
+function careRender() {
+  var box = $('#cs-sheet'); if (!box) return;
+  var p = ITEM(box.getAttribute('data-id')), kind = itemKind(p), qty = $('#cs-qty').value.trim(), date = $('#cs-date').value || today();
+  var link = SITE_URL + itemHref(p), d = new Date(date + 'T12:00:00');
+  var from = [CARE.seller ? 'From ' + esc(CARE.seller) : '', CARE.contact ? esc(CARE.contact) : '', qty ? esc(qty) + (kind === 'plant' ? '' : ' ' + (p.school > 1 || /shrimp|snail/i.test(p.name) ? '' : '')) : '', d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })].filter(Boolean).join(' · ');
+  function w(v, k) { return '<div class="cs-w"><b>' + v + '</b><span>' + k + '</span></div>'; }
+  var body;
+  if (kind === 'animal') {
+    var inv = p.group === 'Shrimp, snails and others', tm = tankmates(p);
+    body = '<div class="cs-grid"><div><h2>Keep the water here</h2><div class="cs-water">' + w(p.temp[0] + '–' + p.temp[1] + '°F', fToC(p.temp[0]) + '–' + fToC(p.temp[1]) + '°C') + w(p.ph[0] + '–' + p.ph[1], 'pH') + w(esc(p.hard), 'hardness') + w(p.tank + ' gal', 'smallest tank') + w(p.school > 1 ? p.school + '+' : 'Single OK', 'group size') + w(esc(TEMPER[p.temper]), 'temperament') + '</div>' +
+      '<p class="cs-small">Steady beats perfect: a tank that holds still is far safer than one that swings. Ammonia and nitrite must read 0.</p></div>' +
+      '<div><h2>The first hour: acclimation</h2><ol>' + (inv ? '<li>Float the closed bag for 15 to 20 minutes to match temperature. Keep the lights low.</li><li>Drip-acclimate: drip tank water into the bag or a small container over 30 to 60 minutes.</li><li>Net them into the tank. Do not pour in the bag water.</li><li>Give them a quiet day.</li>' :
+        '<li>Float the closed bag for about 15 minutes to match temperature.</li><li>Add a little tank water to the bag every few minutes for 15 to 30 minutes.</li><li>Net the fish into the tank. Do not pour in the bag water.</li><li>Lights off for the rest of the day; skip feeding until tomorrow.</li>') + '</ol></div>' +
+      '<div><h2>Feeding</h2><p><b>' + esc(p.diet) + '.</b></p><p class="cs-small">' + (inv ? 'Feed small amounts and remove what is not eaten in a couple of hours. Overfeeding is the most common way tanks go wrong.' : 'Once or twice a day, only what is eaten in a minute or two. A day without food each week does adult fish no harm.') + '</p></div>' +
+      '<div><h2>Good to know</h2><p>' + esc(p.care) + '</p>' + (tm.good.length ? '<p class="cs-small"><b>Usually good with:</b> ' + tm.good.slice(0, 6).map(function (o) { return esc(o.name); }).join(', ') + '.</p>' : '') + (tm.bad.length ? '<p class="cs-small"><b>Avoid with:</b> ' + tm.bad.slice(0, 4).map(function (x) { return esc(x.o.name); }).join(', ') + '.</p>' : '') + '</div></div>' +
+      '<div class="cs-warn"><h2>Never</h2><ul>' + (inv ? '<li><b>Copper.</b> It kills shrimp and snails. It is in many fish medicines and some plant fertilizers: read every label.</li>' : '<li>Medicines without reading the label: many harm shrimp, snails and plants.</li>') +
+        '<li>Untreated tap water or big, sudden water changes. Always use a water conditioner.</li><li>Release into ponds, streams or drains. Rehome instead; released animals can become invasive.</li>' + (p.flags.indexOf('jumper') >= 0 ? '<li>An open top: it jumps.</li>' : '') + (p.flags.indexOf('solitaryMale') >= 0 ? '<li>Two males together: they fight.</li>' : '') + '</ul></div>';
+  } else {
+    var steps = PLANT_STEPS[p.type] || [];
+    body = '<div class="cs-grid"><div><h2>What it needs</h2><div class="cs-water">' + w(esc(PLIGHT[p.light]), 'light') + w(esc(PCO2[p.co2]), 'CO2') + w(p.temp[0] + '–' + p.temp[1] + '°F', fToC(p.temp[0]) + '–' + fToC(p.temp[1]) + '°C') + w(esc(PPLACE[p.place]), 'placement') + w(esc(PDIFF[p.diff]), 'difficulty') + w(esc(p.growth.charAt(0).toUpperCase() + p.growth.slice(1)), 'growth') + '</div></div>' +
+      '<div><h2>Before it goes in</h2><ol><li>Rinse it gently in dechlorinated or tank water.</li><li>Look it over for snails, eggs and tiny hitchhikers; pick off anything you do not want.</li><li>Trim any damaged or melting leaves.</li></ol></div>' +
+      '<div><h2>Planting</h2><ol>' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
+      '<div><h2>Care</h2><p>' + esc(p.care) + '</p><p class="cs-small"><b>Feeding:</b> ' + esc(PFEED[p.feed]) + '. ' + (p.feed === 'roots' ? 'Root tabs every 2 to 3 months in gravel or sand.' : 'An all-in-one liquid fertilizer once a week helps; pale leaves mean it is hungry.') + '</p><p class="cs-small"><b>More plants:</b> ' + esc(p.prop) + '</p></div></div>' +
+      (p.warn ? '<div class="cs-note"><b>Check the rules:</b> ' + esc(p.warn) + '</div>' : '') + '<div class="cs-warn"><h2>Never</h2><ul><li>Release plants or trimmings into ponds, streams or drains. Put trimmings in the trash or compost.</li><li>Use garden or houseplant fertilizer in the aquarium; some contain copper or ammonia.</li></ul></div>';
+  }
+  box.innerHTML = '<div class="cs-top"><div class="cs-t"><p class="cs-k">The Freshwater Handbook · care sheet</p><h1>Your new ' + esc(p.name.replace(/\s*\(.*\)$/, '')) + '</h1><p class="cs-latin">' + esc(p.sci) + '</p><p class="cs-from">' + from + '</p><p>' + esc(p.about) + '</p></div><div class="cs-photo">' + photoBox(p, '') + '</div></div>' + body +
+    (CARE.note ? '<div class="cs-note"><b>From your seller:</b> ' + esc(CARE.note) + '</div>' : '') +
+    '<div class="cs-foot"><div id="cs-qr" aria-label="QR code linking to the guide page"></div><div>Everything about ' + esc(p.name) + ', with photos and more, is in the free guide <b>The Freshwater Handbook</b>:<br>' + esc(link) + '</div></div>';
+  fillPhotos(box); careQR(link);
+}
+// QR code: the same small library The Shrimp Shelf uses (qrcodejs from cdnjs), loaded only when a care sheet opens.
+var QR_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js', qrLoading = null;
+function careQR(link) {
+  function draw() { var el = $('#cs-qr'); if (!el || !window.QRCode) return; el.innerHTML = ''; try { new QRCode(el, { text: link, width: 192, height: 192, correctLevel: QRCode.CorrectLevel.M }); } catch (e) { el.style.display = 'none'; } }
+  if (window.QRCode) { draw(); return; }
+  if (!qrLoading) qrLoading = new Promise(function (res) { var s = document.createElement('script'); s.src = QR_SRC; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+  qrLoading.then(draw);
+}
+window.addEventListener('hashchange', function () { if (!/^#\/care\//.test(location.hash)) document.body.classList.remove('fh-care'); });
 </script>
 <script data-file="js/start.js">
 // ─── start (after every module has loaded) ───
